@@ -1,4 +1,5 @@
 import { loadPublicServiceMenu } from './helpers/public-service-menu.mjs'
+import { loadAlternateBookingPhones } from './helpers/alternate-booking-phones.mjs'
 import test from 'node:test'
 import * as brandLoading from './helpers/brand-loading.mjs'
 import assert from 'node:assert/strict'
@@ -46,6 +47,7 @@ const publicServiceMenu = await loadPublicServiceMenu({ Icon: icon.Icon })
 const cover = await load('business-cover-photo', { '../lib/business-cover-photo.mjs': businessCover,
   '../lib/discovery-photo-presentation.mjs': publicPhotoPresentation })
 const shared = {
+  './alternate-booking-phones': await loadAlternateBookingPhones(),
   './booking-button-content': bookingButtonContent,
   './icon': icon, './service-thumbnail': { ...thumbnail, IllustrativeServicePhotoNote: noop }, './business-cover-photo': cover,
   './business-photo-gallery': { BusinessPhotoGallery: ({ photos, fallback }) => photos?.length ? createElement('div', { 'data-real-cover': photos[0].src }) : fallback },

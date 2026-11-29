@@ -33,7 +33,9 @@ test('partners are all published active GoRez businesses, including beyond the d
     assert.deepEqual(call.orders, ['name', 'id'])
     const allowedProfileFields = 'latitude:public_profile->latitude,longitude:public_profile->longitude,location_kind:public_profile->>location_kind,'
     assert.ok(call.fields.includes(allowedProfileFields))
-    assert.doesNotMatch(call.fields.replace(allowedProfileFields, ''), /\*|owner_id|contact_email|public_profile|token|bot_instructions|customers|appointments/)
+    const allowedPhoneProjection = 'booking_phones:public_profile->booking_phones,'
+    assert.ok(call.fields.includes(allowedPhoneProjection))
+    assert.doesNotMatch(call.fields.replace(allowedProfileFields, '').replace(allowedPhoneProjection, ''), /\*|owner_id|contact_email|public_profile|token|bot_instructions|customers|appointments/)
   }
 })
 

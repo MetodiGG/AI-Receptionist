@@ -202,13 +202,16 @@ test('the directory exposes only valid public coordinate pairs, not guessed loca
   assert.deepEqual(directoryCoordinates(verifiedNativeFixture({ city_ekatte: '68134' }, origin)), { latitude: origin.latitude, longitude: origin.longitude })
   for (const row of [{}, { latitude: null, longitude: null }, { latitude: 42, longitude: null }, { latitude: '42', longitude: '23' }, { latitude: Infinity, longitude: 23 }, { latitude: 91, longitude: 23 }]) assert.equal(directoryCoordinates(row), null)
 })
-test('public map point selection encodes only two JSON scalars, retaining publication filters and rate-safe own-data reads', async () => {
+test('public directory selects explicit map and booking contact fields, retaining publication filters and rate-safe own-data reads', async () => {
   let called
   const db = createClient('https://project.example.com', 'test-public-fixture', { global: { fetch: async (url, init) => { called = new URL(url); return Response.json([], { headers: { 'Content-Range': '0-0/0' } }) } } })
   assert.deepEqual(await readDirectoryRows(db), [])
   const fields = called.searchParams.get('select')
   assert.match(fields, /latitude:public_profile->latitude,longitude:public_profile->longitude/)
-  assert.doesNotMatch(fields.replace('latitude:public_profile->latitude,longitude:public_profile->longitude,location_kind:public_profile->>location_kind,', ''), /public_profile|owner_id|contact_email|customers|appointments|token/)
+  assert.match(fields, /(?:^|,)booking_phones:public_profile->booking_phones,/)
+  const remaining = fields.replace('latitude:public_profile->latitude,longitude:public_profile->longitude,location_kind:public_profile->>location_kind,', '')
+    .replace('booking_phones:public_profile->booking_phones,', '')
+  assert.doesNotMatch(remaining, /public_profile|owner_id|contact_email|customers|appointments|token/)
   assert.equal(called.searchParams.get('active'), 'eq.true'); assert.equal(called.searchParams.get('platform_status'), 'eq.enabled')
 })
 test('both partner booking modes retain fixed first-party entry points and current booking revalidation', () => {

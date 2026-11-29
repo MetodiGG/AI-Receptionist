@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { lstatSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import receipt from './fixtures/business-onboarding-sofia-approval.json' with { type: 'json' }
+import { businessSignupHoursPriorSource } from './business-signup-hours-scope.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const sha = source => createHash('sha256').update(source).digest('hex')
@@ -19,7 +20,7 @@ function exactCurrent(path, expected) {
   if (typeof expected !== 'string' || !digest.test(expected)) return false
   try {
     const file = new URL('../' + path, import.meta.url), info = lstatSync(file)
-    return info.isFile() && !(info.mode & 0o111) && sha(readFileSync(file)) === expected
+    return info.isFile() && !(info.mode & 0o111) && sha(businessSignupHoursPriorSource(path, readFileSync(file))) === expected
   } catch { return false }
 }
 
@@ -33,6 +34,7 @@ export const businessOnboardingSofiaAllowsPath = path => businessOnboardingSofia
 // Supplied AND on-disk bytes, regular-file mode and immutable predecessor must
 // all match. Current functional onboarding tests never use this history layer.
 export function businessOnboardingSofiaPriorSource(path, source) {
+  source = businessSignupHoursPriorSource(path, source)
   if (!changedPaths.has(path) || !Object.hasOwn(receipt.changed, path)) return source
   const { before, after } = receipt.changed[path]
   if (!digest.test(before ?? '') || !businessOnboardingSofiaAllowsFileChange(path) || sha(source) !== after) return source

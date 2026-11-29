@@ -12,6 +12,7 @@ import * as templates from '../lib/industry-templates.mjs'
 import * as media from '../lib/business-media.mjs'
 import * as servicePricing from '../lib/service-pricing.mjs'
 import * as profileUi from '../lib/business-profile-ui.mjs'
+import * as signupPhone from '../lib/signup-phone.mjs'
 import { businessApplicationSchema } from '../lib/business-application.mjs'
 import { SOFIA_CITY_CODE } from '../lib/sofia-location-scope.mjs'
 
@@ -41,10 +42,12 @@ const controls = Object.fromEntries([
   'Icon', 'BusinessLocationFields', 'WeeklyScheduleFields', 'DurationInput',
   'PhotoPicker', 'BookingModeFields', 'OpeningHoursEditor',
   'CatalogueBusinessLookup', 'CatalogueImportReview', 'ServicePricingFields', 'ServiceNameInput',
+  'SignupWeeklyHours', 'SignupServiceSuggestions',
 ].map(name => [name, Object.defineProperty(() => null, 'name', { value: name })]))
 const stubs = {
   react: hooks,
   'next/link': () => null,
+  'next/dynamic': loader => String(loader).includes('signup-weekly-hours')?controls.SignupWeeklyHours:controls.SignupServiceSuggestions,
   '../lib/supabase': { supabase: { from() { throw Error('A local UI test must not access a database') } } },
   './icon': controls,
   './business-location-fields': controls,
@@ -59,6 +62,7 @@ const stubs = {
   './service-name-input': controls,
   '../lib/service-pricing.mjs': servicePricing,
   '../lib/business-profile-ui.mjs': profileUi,
+  '../lib/signup-phone.mjs': signupPhone,
   '../lib/onboarding-catalogue-draft.mjs': draftHelpers,
   '../lib/business-location.mjs': locations,
   '../lib/business-schedule.mjs': schedules,
@@ -152,7 +156,7 @@ function advanceToReview(h,{alreadyOnServices=false}={}) {
   if (!alreadyOnServices) h.next()
   assert.ok(h.field('service-0'), 'services step')
   assert.ok(h.find(node => node.props.className === 'staff-row' || node.props.className === 'repeat-row staff-row').length === 0, 'empty staff remains optional in external mode')
-  assert.ok(h.control('OpeningHoursEditor'),'external opening hours remain separate from the native schedule')
+  assert.equal(h.control('SignupWeeklyHours').props.kind,'opening-hours','external opening hours remain separate from the native schedule')
   assert.equal(h.control('WeeklyScheduleFields'),undefined)
   h.next()
   assert.ok(h.find(node => node.props.className === 'review-grid').length, 'review follows services directly')
@@ -170,29 +174,31 @@ async function save(h) {
   await button.props.onClick(); h.render()
 }
 
-for (const locale of ['bg', 'en']) test(`${locale}: choosing a suggested service name preserves the entire imported pricing/duration draft`, () => {
+for (const locale of ['bg', 'en']) test(`${locale}: signup name edits and separate suggestions preserve existing imported prices and duration`, () => {
   const h = harness({ locale })
   accept(h, candidate('QA name suggestion studio', {}, [{ name: 'Existing service', price: '25.00', currency: 'EUR', duration_min: '45', description: 'Actual owner conditions', price_details: { kind: 'from', unit: 'visit' } }]))
   addRequiredBusinessFields(h); h.next(); chooseBookingMode(h,'external')
-  const field = h.field('service-0'), before = h.control('ServicePricingFields').props.value
-  assert.equal(field.type, controls.ServiceNameInput)
-  assert.equal(field.props.industry, 'beauty'); assert.equal(field.props.locale, locale)
+  const field = h.field('service-0'), suggestions=h.control('SignupServiceSuggestions')
+  assert.equal(suggestions.props.locale,locale); assert.deepEqual(suggestions.props.existingNames,['Existing service'])
+  assert.equal(h.control('ServicePricingFields'),undefined)
   assert.equal(field.props.maxLength, 120)
-  field.props.onChange(locale === 'bg' ? 'Боядисване на коса' : 'Hair colouring'); h.render()
-  const after = h.control('ServicePricingFields').props.value
-  assert.deepEqual({ ...after, name: before.name }, before, 'only the name changes; imported fields and real amounts are not reset')
+  const edited=locale==='bg'?'Боядисване на коса':'Hair colouring'
+  h.edit('service-0',edited)
+  h.control('SignupServiceSuggestions').props.onAdd('New distinct service');h.render()
+  assert.equal(h.field('service-0').props.value,edited)
+  assert.equal(h.field('service-1').props.value,'New distinct service')
   assert.equal(h.field('price-0').props.value, '25.00'); assert.equal(h.field('duration-0').props.value, '45')
+  assert.equal(h.find(node=>node.type==='textarea'&&node.props.value==='Actual owner conditions').length,1)
   h.dispose()
 })
 
-for (const locale of ['bg','en']) test(`${locale}: public signup starts with the website and fixed Sofia scope, and rejects stale out-of-area catalogue selections`,()=>{
+for (const locale of ['bg','en']) test(`${locale}: public signup uses a fixed Sofia scope and Bulgarian phone prefix with no general website field`,()=>{
   const h=harness({locale})
   const tabs=h.find(node=>node.props.className?.startsWith('step-item'))
   assert.equal(tabs.length,3)
   assert.equal(tabs[0].props['aria-current'],'step')
-  const initialControls=h.find(node=>node.type===controls.CatalogueBusinessLookup||node.props.className?.includes('signup-website-field'))
-  assert.match(initialControls[0].props.className,/signup-website-field/)
-  assert.equal(initialControls[1].type,controls.CatalogueBusinessLookup)
+  assert.equal(h.find(node=>node.type==='input'&&node.props.type==='url').length,0)
+  assert.equal(h.field('signup-phone-prefix').props.children,'+359')
   assert.equal(h.control('BusinessLocationFields').props.fixedCityCode,SOFIA_CITY_CODE)
   assert.equal(h.control('BusinessLocationFields').props.cityCode,SOFIA_CITY_CODE)
   assert.equal(h.control('CatalogueBusinessLookup').props.cityCode,SOFIA_CITY_CODE)
@@ -284,7 +290,7 @@ for (const application of [true, false]) for (const mode of ['gorez', 'external'
 }
 
 test('three explicit imports never overwrite manually entered phone/address/website/type, even when source values coincide', () => {
-  const h = harness()
+  const h = harness({application:false})
   h.edit('business-phone', '+359881111111')
   h.edit('business-address', 'Manually entered address')
   h.edit('business-industry', 'consulting')
@@ -314,7 +320,7 @@ test('LocationFields manual patch provenance survives three source imports, incl
 })
 
 test('untouched source fields refresh on a later explicit choice; manually edited imported fields do not', () => {
-  const h = harness()
+  const h = harness({application:false})
   accept(h, candidate('First'))
   h.edit('business-phone', '+359889999999')
   accept(h, candidate('Second', { phone: '+359883333333', address: 'Second address', neighborhood: 'Лагера', website: 'https://second.example.com' }))
@@ -366,9 +372,7 @@ test('atomic provenance records only fields actually supplied, replays purely an
 test('dirty service names, zero prices and duration-only edits require explicit confirmation; cancel preserves the actual draft', () => {
   for (const [field, value] of [['service-0', 'My service'], ['price-0', '0'], ['duration-0', '30']]) {
     const h = harness(); addRequiredBusinessFields(h); h.next()
-    if (field === 'duration-0' || field === 'service-0') h.field(field).props.onChange(value)
-    else h.field(field).props.onChange({ target: { value } })
-    h.render(); h.backToBusiness(); h.choose(candidate('Different studio'))
+    h.edit(field,value); h.backToBusiness(); h.choose(candidate('Different studio'))
     assert.equal(h.control('CatalogueImportReview').props.replace, true, field)
     assert.equal(h.control('CatalogueBusinessLookup').props.value, 'Owner studio', 'pending import must not change business name')
     h.control('CatalogueImportReview').props.onCancel(); h.render()
@@ -406,8 +410,12 @@ for(const locale of ['bg','en'])test(`${locale}: known native prices move straig
   assert.deepEqual([0,1,2].map(index=>h.field(`price-${index}`).props.value),['25','35','20'])
   assert.equal(h.find(node=>node.props.role==='alert').length,0)
   assert.ok(h.field('staff-0'),'native team is grouped with services')
-  assert.ok(h.control('WeeklyScheduleFields'),'native hours are still configured')
+  const hours=h.control('SignupWeeklyHours')
+  assert.equal(hours.props.kind,'schedule')
+  assert.ok(hours.props.value.every(day=>!day.enabled&&!day.open&&!day.close),'no fictitious hours')
   addRequiredPhoto(h);h.edit('staff-0','Test team member')
+  h.next();assert.equal(h.find(node=>node.props.className==='review-grid').length,0,'native signup requires a working day')
+  hours.props.onChange(hours.props.value.map(day=>day.weekday===1?{...day,enabled:true,open:'09:37',close:'18:13'}:day));h.render()
   h.next()
   assert.ok(h.find(node=>node.props.className==='review-grid').length,'valid imported prices do not force another setup step')
 })
@@ -437,7 +445,7 @@ for (const locale of ['bg', 'en']) test(`${locale}: signed-in owners have an exp
   assert.equal(h.field('setup-account-email').props.readOnly, true)
   assert.equal(h.field('setup-account-password'), undefined)
   assert.equal(h.field('setup-account-current').props['aria-pressed'], true)
-  assert.match(h.field('setup-account-new').props.children, locale === 'bg' ? /Регистрирай с друг имейл/ : /Register with another email/)
+  assert.equal(h.field('setup-account-new').props.children, locale === 'bg' ? 'С друг имейл' : 'Another email')
   chooseAccount(h, 'new')
   assert.equal(h.field('setup-account-email').props.readOnly, false)
   assert.equal(h.field('setup-account-email').props.value, '', 'do not prefill the admin identity as the new owner')
@@ -598,7 +606,7 @@ test('phone registration skips staff/calendar setup and posts actual imported pr
  try{
   const h=harness({preview:false});accept(h,candidate('Phone catalogue fixture',{},[{name:'Known price service',price:'25.00',duration_min:'',currency:'EUR',price_details:{kind:'from'},description:'Actual price conditions.'}]));addRequiredBusinessFields(h)
   h.next();chooseBookingMode(h,'phone');addRequiredPhoto(h);assert.ok(h.field('service-0'));assert.equal(h.field('price-0').props.value,'25.00')
-  assert.equal(h.control('DurationInput').props.required,false);h.next();assert.ok(h.find(node=>node.props.className==='review-grid').length,'go directly from services to review');assert.equal(h.control('WeeklyScheduleFields'),undefined);assert.equal(h.control('OpeningHoursEditor'),undefined)
+  assert.equal(h.control('DurationInput').props.required,false);assert.equal(h.control('SignupWeeklyHours').props.kind,'opening-hours');h.next();assert.ok(h.find(node=>node.props.className==='review-grid').length,'go directly from services to review');assert.equal(h.control('WeeklyScheduleFields'),undefined);assert.equal(h.control('OpeningHoursEditor'),undefined)
   checkConsents(h);await save(h);assert.equal(calls.length,1);const payload=JSON.parse(calls[0].body.get('payload'));assert.equal(payload.business.booking_mode,'phone');assert.deepEqual(payload.staff,[]);assert.deepEqual(payload.schedule,[]);assert.equal(payload.services[0].price,'25.00');assert.equal(payload.services[0].duration_min,null);assert.deepEqual(payload.services[0].price_details,{kind:'from'});assert.equal(businessApplicationSchema.safeParse(payload).success,true)
  }finally{globalThis.fetch=previousFetch}
 })

@@ -7,15 +7,16 @@ export function BookingModeFields({mode,url,consent,onChange,locale='bg',present
   const groupId=useId()
   const cardMode=presentation==='cards'
   const choices=[
-    {mode:'external', icon:'external', label:en?'On my own booking page':'През моята страница', hint:en?'Customers book on your page. GoRez does not sync that calendar.':'Клиентите запазват час на твоята страница. Няма синхронизация с GoRez.'},
-    {mode:'gorez', icon:'calendar', label:en?'Through GoRez':'През GoRez', hint:en?'Set up services, your team and schedule in GoRez.':'Настрой услугите, екипа и графика си в GoRez.'},
-    {mode:'phone', icon:'phone', label:en?'By phone':'По телефон', hint:en?'Customers call you directly to arrange an appointment.':'Клиентите ти звънят директно, за да уговорят час.'},
+    {mode:'gorez', icon:'calendar', label:en?'Through GoRez':'През GoRez', hint:en?'Bookings in GoRez':'Записване в GoRez'},
+    {mode:'external', icon:'external', label:en?'My booking page':'Моята страница', hint:en?'Link to your booking page':'Твоят линк за записване'},
+    {mode:'phone', icon:'phone', label:en?'By phone':'По телефон', hint:en?'Customers call you':'Клиентите ти звънят'},
   ]
   return <fieldset className={`booking-mode-fields full${cardMode?' booking-mode-cards':''}`}>
-    <legend>{cardMode?(en?'How do customers book?':'Как приемаш резервации?'):(en?'Booking method':'Начин на резервация')}</legend>
+    <legend>{en?'Booking method':'Начин на резервация'}</legend>
     {cardMode ? <div className="booking-mode-options">{choices.map(choice=><label className="booking-mode-choice booking-mode-option" key={choice.mode}>
+      <span className="signup-choice-icon" aria-hidden="true"><Icon name={choice.icon}/></span>
+      <span className="signup-choice-copy"><strong>{choice.label}</strong><small>{choice.hint}</small></span>
       <input type="radio" name={`booking-mode-${groupId}`} checked={mode===choice.mode} onChange={()=>onChange({mode:choice.mode,consent:false})}/>
-      <span><strong>{choice.label}</strong><small>{choice.hint}</small></span><Icon name={choice.icon}/>
     </label>)}</div> : <>
       <label className="booking-mode-choice"><input type="checkbox" checked={external} onChange={e=>onChange({mode:e.target.checked?'external':'gorez',consent:false})}/><strong>{en?'I already use my own booking calendar':'Вече използвам собствен календар за резервации'}</strong></label>
       <label className="booking-mode-choice"><input type="checkbox" checked={mode==='phone'} onChange={e=>onChange({mode:e.target.checked?'phone':'gorez',consent:false})}/><strong>{en?'I want to receive bookings only by phone':'Желая да получавам резервации само по телефонен номер'}</strong></label>

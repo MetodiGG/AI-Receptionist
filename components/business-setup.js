@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import { supabase } from '../lib/supabase'
 import { Icon } from './icon'
 import { getIndustryServiceTemplate } from '../lib/industry-templates.mjs'
@@ -25,7 +26,11 @@ import { applicationServiceSchema } from '../lib/service-pricing.mjs'
 import { profileServicePrice } from '../lib/business-profile-ui.mjs'
 import { emptyOnboardingService, hasServiceDraftEdits, selectCatalogueBusinessDraft, editOnboardingBusinessDraft, normalizeImportedServices, servicesForApplication } from '../lib/onboarding-catalogue-draft.mjs'
 import { SOFIA_CITY_CODE } from '../lib/sofia-location-scope.mjs'
+import { signupLocalPhone, signupPhone } from '../lib/signup-phone.mjs'
 import '../app/business-signup-refresh.css'
+
+const SignupWeeklyHours=dynamic(()=>import('./signup-weekly-hours').then(mod=>mod.SignupWeeklyHours),{loading:()=> <div className="signup-hours-loading" aria-hidden="true"/>})
+const SignupServiceSuggestions=dynamic(()=>import('./signup-service-suggestions').then(mod=>mod.SignupServiceSuggestions))
 
 const WEEK = {
   bg: [
@@ -42,12 +47,12 @@ const WEEK = {
   ],
 }
 
-function createInitialSchedule(locale) {
+function createInitialSchedule(locale, blank=false) {
   return WEEK[locale].map((day) => ({
   ...day,
-  enabled: day.weekday <= 5,
-  open: day.weekday <= 5 ? '09:00' : '10:00',
-  close: day.weekday <= 5 ? '18:00' : '14:00',
+    enabled: !blank&&day.weekday <= 5,
+    open: blank?'':day.weekday <= 5 ? '09:00' : '10:00',
+    close: blank?'':day.weekday <= 5 ? '18:00' : '14:00',
   breakEnabled: false, breakStart: '12:00', breakEnd: '13:00',
   }))
 }
@@ -77,7 +82,9 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
   const [services, setServices] = useState(()=>[emptyOnboardingService()])
   const [catalogueImport,setCatalogueImport]=useState(null),[catalogueLoaded,setCatalogueLoaded]=useState(null)
   const [staff, setStaff] = useState([{ name: '' }])
-  const [schedule, setSchedule] = useState(() => createInitialSchedule(locale))
+  const [schedule, setSchedule] = useState(() => createInitialSchedule(locale,application))
+  const [closedScheduleDays,setClosedScheduleDays]=useState([]),[closedOpeningDays,setClosedOpeningDays]=useState([])
+  const [hoursPending,setHoursPending]=useState(false)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const pageNonce = useRef(null)
@@ -94,6 +101,7 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
   const displayStep=visibleSteps.indexOf(step)+1
   function goToStep(index) {
     moveFocus.current=application&&step!==index
+    if(application&&index!==1)setHoursPending(false)
     setStep(index)
   }
   useEffect(()=>{
@@ -111,13 +119,13 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
     ['Services and prices', ''],
     ['Your team', ''],
     ['Working hours', ''],
-    ['Review and send', application ? 'Your profile goes to GoRez for approval.' : 'Public booking starts after GoRez approval.'],
+    ['Review and send', application ? 'Check what you’ll send for approval.' : 'Public booking starts after GoRez approval.'],
   ] : [
     ['Твоят бизнес', ''],
     ['Услуги и цени', ''],
     ['Твоят екип', ''],
     ['Работно време', ''],
-    ['Преглед и изпращане', application ? 'Профилът се изпраща за одобрение от GoRez.' : 'Публичното записване започва след одобрение от GoRez.'],
+    [application?'Преглед на заявката':'Преглед и изпращане', application ? 'Провери какво ще изпратиш за одобрение.' : 'Публичното записване започва след одобрение от GoRez.'],
   ]
 
   useEffect(() => {
@@ -135,6 +143,13 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
     setter((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, [field]: value } : row))
   }
   function updateService(index, patch) { setServices(current => current.map((row, position) => position === index ? { ...row, ...patch } : row)) }
+  function addSignupService(name) {
+    setServices(current=>{
+      const free=current.findIndex(row=>!row.name.trim())
+      if (free!==-1) return current.map((row,i)=>i===free?{...row,name}:row)
+      return current.length<40?[...current,{...emptyOnboardingService(),name}]:current
+    })
+  }
 
   function applyCatalogueDraft(draft,indexes) {
     if(application&&(draft.business.city_ekatte??draft.business.cityCode)!==SOFIA_CITY_CODE){setError(APPLICATION_REGION_NOTE[en?'en':'bg']);return}
@@ -175,13 +190,14 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
     if(currentStep===bookingStep&&!businessPhotos.length)return en?'Add at least one photo of your business to continue.':'Добави поне една снимка на бизнеса, за да продължиш.'
     if(currentStep===1&&offsite)return ''
     if(currentStep===2&&offsite)return staff.some(p=>!p.name.trim())?(en?'Enter team names or remove optional empty rows.':'Въведи имената или премахни празните редове за екип.') : ''
+    if(currentStep===3&&application&&hoursPending)return en?'Finish choosing the start and end times for the day you are editing.':'Довърши началния и крайния час на деня, който редактираш.'
     if(currentStep===3&&offsite)return openingHoursSchema.safeParse(business.opening_hours).success?'':(en?'Check all seven days and non-overlapping opening periods.':'Провери седемте дни и неприпокриващите се периоди.')
     if (currentStep === 0 && (business.name.trim().length<2||business.name.trim().length>120)) return en ? 'Use a business name of 2–120 characters.' : 'Името на бизнеса трябва да е между 2 и 120 знака.'
     if (currentStep === 0 && application && business.city_ekatte!==SOFIA_CITY_CODE) return APPLICATION_REGION_NOTE[en?'en':'bg']
     if (currentStep === 0 && !findCity(business.city_ekatte)) return en ? 'Choose your business city from the list.' : 'Избери града на бизнеса от списъка.'
     if (currentStep === 0 && !business.neighborhood.trim()) return en ? 'Choose or enter the neighbourhood of your business.' : 'Избери или въведи квартала на бизнеса.'
     if (currentStep === 0 && !offsite && !validDuration(business.default_duration_min)) return en ? 'Enter a whole number of minutes from 5 to 1440.' : 'Въведи цял брой минути от 5 до 1440.'
-    if((application||offsite)&&currentStep===0&&(!/^[+()\d .-]{7,32}$/.test(business.phone)||!/^\S+@\S+\.\S+$/.test(business.contact_email)||business.address.trim().length<2))return en?'Add a valid phone, booking email and street address.':'Добави валиден телефон, имейл за резервации и адрес.'
+    if((application||offsite)&&currentStep===0&&(!(application?signupPhone(business.phone):/^[+()\d .-]{7,32}$/.test(business.phone))||!/^\S+@\S+\.\S+$/.test(business.contact_email)||business.address.trim().length<2))return en?'Add a valid phone, booking email and street address.':'Добави валиден телефон, имейл за резервации и адрес.'
     if(currentStep===0&&business.address.trim().length<2)return en?'Enter the street and number of your business.':'Въведи улицата и номера на бизнеса.'
     if (currentStep === 1 && services.length>40) return en ? 'Keep up to 40 services in this application.' : 'Остави до 40 услуги в заявката.'
     if (currentStep === 1 && services.some((service) => service.price === '' || service.price == null || !validDuration(service.duration_min))) return en ? 'Add the missing amounts or durations (5–1440 minutes).' : 'Попълни липсващите суми или продължителности (5–1440 минути).'
@@ -202,7 +218,7 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
       const validationError=validateCurrentStep(index)
       if(validationError){
         if(index===2&&teamFields.current)teamFields.current.open=true
-        if(index===3&&scheduleFields.current)scheduleFields.current.open=true
+        if(index===3&&scheduleFields.current){if(application)scheduleFields.current.focus({preventScroll:true});else scheduleFields.current.open=true}
         setError(validationError);return
       }
     }
@@ -227,7 +243,8 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
       selectedPhotos=selectedPhotos.map((row,index)=>({...row,file:fitted[index]}))
       if (preview) { setPassword('');onComplete({ business, services:servicesForApplication(services), staff, schedule }); return }
       if(application||offsite) {
-        const payload=JSON.stringify({business:offsite?Object.fromEntries(Object.entries(business).filter(([key])=>!['default_duration_min','booking_slot_minutes'].includes(key))):business,services:servicesForApplication(services),staff:staff.map(({name,bio})=>({name,...(bio?{bio}:{})})),schedule:offsite?[]:schedule.map(({weekday,enabled,open,close,breakEnabled,breakStart,breakEnd})=>({weekday,enabled,open,close,breakEnabled,breakStart,breakEnd})),account:{email:loginEmail,password:currentAccount?'':password},consent:application?consent:true,company,locale})
+        const applicationBusiness=application?{...business,phone:signupPhone(business.phone)}:business
+        const payload=JSON.stringify({business:offsite?Object.fromEntries(Object.entries(applicationBusiness).filter(([key])=>!['default_duration_min','booking_slot_minutes'].includes(key))):applicationBusiness,services:servicesForApplication(services),staff:staff.map(({name,bio})=>({name,...(bio?{bio}:{})})),schedule:offsite?[]:schedule.map(({weekday,enabled,open,close,breakEnabled,breakStart,breakEnd})=>({weekday,enabled,open,close,breakEnabled,breakStart,breakEnd})),account:{email:loginEmail,password:currentAccount?'':password},consent:application?consent:true,company,locale})
         let body=payload
         if(selectedPhotos.length){body=new FormData();body.append('payload',payload);body.append('photoConsent','true');selectedPhotos.forEach(row=>body.append(row.key,row.file))}
         const response=await fetch('/api/public/business-applications',{method:'POST',headers:{...(!selectedPhotos.length?{'Content-Type':'application/json'}:{}),...(currentAccount&&session?.access_token?{Authorization:`Bearer ${session.access_token}`}:{})},body})
@@ -306,11 +323,10 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
   }
 
   const photoPicker=<div className="field full business-signup-photo"><PhotoPicker files={businessPhotos} onChange={setBusinessPhotos} locale={locale} disabled={saving} onProcessing={photoProcessing} required label={en?'Business photos *':'Снимки на бизнеса *'}/></div>
-  const bookingFields=<BookingModeFields presentation={application?'cards':'classic'} mode={business.booking_mode} url={business.external_booking_url} consent={business.external_booking_consent} locale={locale} onChange={patch=>{applyBooking(patch);if(['external','phone'].includes(patch.mode)){if(staff.length===1&&!staff[0].name.trim())setStaff([]);setServices(current=>current.map(service=>service.name.trim()?service:{...service,price:'',duration_min:''}))}}}/>
-  const websiteField=<label className={`field full${application?' signup-website-field':''}`}>
-    <span>{application&&<Icon name="external"/>}{en?'Business website':'Уебсайт на бизнеса'} {application?<small>{en?'Optional':'По желание'}</small>:en?'(optional)':'(по желание)'}</span>
+  const bookingFields=<BookingModeFields presentation={application?'cards':'classic'} mode={business.booking_mode} url={business.external_booking_url} consent={business.external_booking_consent} locale={locale} onChange={patch=>{applyBooking(patch);if(application&&'mode'in patch&&patch.mode!==business.booking_mode)setHoursPending(false);if(['external','phone'].includes(patch.mode)){if(staff.length===1&&!staff[0].name.trim())setStaff([]);setServices(current=>current.map(service=>service.name.trim()?service:{...service,price:'',duration_min:''}))}else if(application&&patch.mode==='gorez'&&!staff.length)setStaff([{name:''}])}}/>
+  const websiteField=<label className="field full">
+    <span>{en?'Business website (optional)':'Уебсайт на бизнеса (по желание)'}</span>
     <input type="url" className="text-input" autoComplete="url" maxLength={2048} placeholder="https://" value={business.website_url} onChange={e=>updateBusiness('website_url',e.target.value)}/>
-    {application&&<small>{en?'Customers will see this separate link on your public profile. It is not your booking link.':'Клиентите ще виждат този отделен линк в публичния ти профил. Той не е линкът за резервации.'}</small>}
   </label>
   const progress=<aside className="steps-card" aria-label={en ? 'Setup steps' : 'Стъпки за настройка'}>
         {visibleSteps.map((index,position) => (
@@ -322,10 +338,39 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
       </aside>
   const Heading=application?'h2':'h3'
   const publicStepContent=step===0
-    ? [en?'Tell us about your business':'Разкажи ни за бизнеса си',en?'Start with your website and basic details.':'Започни със сайта и основните данни.']
+    ? [en?'Business details':'Данни за бизнеса',en?'How customers will find and reach you.':'Данните, по които клиентите ще те намират.']
     : step===1
-      ? [en?'Services and bookings':'Услуги и резервации',en?'Show what you offer and choose how customers book.':'Покажи какво предлагаш и избери къде клиентите запазват час.']
+      ? [en?'Services and bookings':'Услуги и резервации',en?'Choose how customers book and when you work.':'Избери как клиентите да се записват и кога работиш.']
       : stepContent[step]
+  const serviceEditor=step===1&&<div className={application?'signup-service-panel':undefined}>
+    {application&&<SignupServiceSuggestions locale={locale} disabled={saving||(services.length>=40&&services.every(row=>row.name.trim()))} existingNames={services.map(row=>row.name)} onAdd={addSignupService}/>}
+    {catalogueLoaded?<p className="catalogue-loaded" role="status"><Icon name="check"/>{en?`${catalogueLoaded.count} services loaded from ${catalogueLoaded.name}.`:`Заредени ${catalogueLoaded.count} услуги от ${catalogueLoaded.name}.`}</p>:!application&&<details className="onboarding-extra onboarding-templates"><summary>{en?'Use a service template':'Използвай примерни услуги'}<Icon name="chevronDown"/></summary><button type="button" className="secondary-button" onClick={()=>{if(hasServiceDraftEdits(services))return;setServices(getIndustryServiceTemplate(business.industry,locale).map(service=>({...service,price:'',duration_min:''})))}} disabled={hasServiceDraftEdits(services)}>{en?'Load names only':'Зареди само имената'}</button></details>}
+    {!application&&offsite&&<p className="onboarding-short-help">{en?'Unknown price or duration? Leave it blank.':'Неизвестна цена или време? Остави празно.'}</p>}
+    <div className="repeat-list">
+      {services.map((service,index)=>(
+        <div className="repeat-row onboarding-service-row" key={index}>
+          <div className="onboarding-service-name"><label className="compact-label" htmlFor={`service-${index}`}>{en?'Service':'Услуга'}</label>{application?<input id={`service-${index}`} className="compact-input" value={service.name} disabled={saving} maxLength={120} onChange={event=>updateList(setServices,index,'name',event.target.value)} placeholder={en?'Service name':'Име на услугата'}/>:<ServiceNameInput id={`service-${index}`} className="compact-input" value={service.name} industry={business.industry} locale={locale} disabled={saving} maxLength={120} onChange={name=>updateList(setServices,index,'name',name)} placeholder={en?'Haircut':'Подстригване'} autoFocus={index===0}/>}</div>
+          <div><label className="compact-label" htmlFor={`price-${index}`}>{service.price_details?.kind==='from'?(en?'From':'От'):service.price_details?.kind==='range'?(en?'Minimum price':'Минимална цена'):(en?'Price':'Цена')} ({service.currency==='BGN'?'лв.':'€'})</label><input id={`price-${index}`} className="compact-input" type="number" min="0" max="999999.99" step="0.01" value={service.price} required={!offsite} onChange={event=>updateList(setServices,index,'price',event.target.value)} placeholder={application?'—':(en?'Price':'Цена')}/>{!application&&service.price!==''&&<small className="onboarding-price-label">{profileServicePrice(service,locale)}</small>}</div>
+          <div><label className="compact-label" htmlFor={`duration-${index}`}>{application?(en?'Duration (min)':'Времетраене (мин)'):(en?'Minutes':'Минути')}</label><DurationInput id={`duration-${index}`} className="compact-input" value={service.duration_min} onChange={value=>updateList(setServices,index,'duration_min',value)} locale={locale} required={!offsite}/></div>
+          <button className="icon-button" type="button" aria-label={en?'Remove service':'Премахни услугата'} onClick={()=>removeListRow(setServices,index)} disabled={services.length===1}><Icon name="trash"/></button>
+          {application&&service.price_details?.kind==='range'&&<label className="signup-price-maximum">{en?'Maximum price':'Максимална цена'} ({service.currency==='BGN'?'лв.':'€'})<input className="compact-input" type="number" min="0" max="999999.99" step="0.01" value={service.price_details.maximum??''} onChange={event=>updateService(index,{price_details:{...service.price_details,maximum:event.target.value}})}/></label>}
+          {(!application||service.description)&&<div className="onboarding-service-price-options">{!application&&<ServicePricingFields value={service} locale={locale} disabled={saving} onChange={patch=>updateService(index,patch)}/>}
+            {service.description&&<details className="onboarding-service-conditions"><summary>{en?'Service details':'Условия за услугата'}</summary><textarea aria-label={`${en?'Service details':'Условия за услугата'} · ${service.name}`} maxLength={2000} value={service.description} onChange={event=>updateService(index,{description:event.target.value})}/></details>}
+          </div>}
+          {service.name.length>120&&<small className="catalogue-service-hint" role="alert">{en?'Shorten the name to 120 characters.':'Съкрати името до 120 знака.'}</small>}
+        </div>
+      ))}
+    </div>
+    {!application&&<button className="add-row-button" type="button" disabled={services.length>=40} onClick={()=>setServices(current=>current.length>=40?current:[...current,emptyOnboardingService()])}><Icon name="plus"/> {en?'Add service':'Добави услуга'} · {services.length}/40</button>}
+  </div>
+  const reviewMode=phoneOnly?(en?'By phone':'По телефон'):external?(en?'My booking page':'Моята страница'):(en?'Through GoRez':'През GoRez')
+  const openingSummary=step===4&&WEEK[locale].flatMap(day=>{
+    const {weekday,short}=day
+    const entry=(offsite?business.opening_hours:schedule).find(row=>row.weekday===weekday)
+    const periods=offsite?entry?.periods:entry?.enabled?(entry.breakEnabled?[{open:entry.open,close:entry.breakStart},{open:entry.breakEnd,close:entry.close}]:[entry]):[]
+    const hours=periods?.length?periods.map(p=>`${p.open}–${p.close}`).join(', '):(offsite?closedOpeningDays:closedScheduleDays).includes(weekday)?(en?'Closed':'Почивен ден'):''
+    return hours?[{weekday,short,hours}]:[]
+  })
   return (
     <div className={`setup-layout compact-business-setup${application?' signup-flow':''}`}>
       {!application&&progress}
@@ -340,10 +385,9 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
         <div className="wizard-body">
           {step === 0 && (
             <div className="form-grid">
-              {application&&websiteField}
               <CatalogueBusinessLookup value={business.name} onChange={value=>updateBusiness('name',value)} cityCode={business.city_ekatte} locale={locale} onSelect={loadCatalogueDraft} loadedName={catalogueLoaded?.name} disabled={saving} autoFocus={!application}/>
               {catalogueLoaded&&<p className="catalogue-loaded full" role="status"><Icon name="check"/>{en?`${catalogueLoaded.count} services loaded.`:`Заредени ${catalogueLoaded.count} услуги.`}</p>}
-              <div className="field"><label htmlFor="business-phone">{en ? 'Phone' : 'Телефон'}{application?' *':''}</label><input id="business-phone" className="text-input" value={business.phone} onChange={(event) => updateBusiness('phone', event.target.value)} placeholder="+359 88 123 4567" type="tel" /></div>
+              <div className="field"><label htmlFor="business-phone">{en ? 'Phone' : 'Телефон'}{application?' *':''}</label>{application?<div className="signup-phone"><span id="signup-phone-prefix">+359</span><input id="business-phone" className="text-input" aria-describedby="signup-phone-prefix" autoComplete="tel-national" inputMode="tel" value={signupLocalPhone(business.phone)} onChange={event=>{const digits=signupLocalPhone(event.target.value);updateBusiness('phone',digits?'+359'+digits:'')}} placeholder="88 123 4567" maxLength={28} type="tel"/></div>:<input id="business-phone" className="text-input" value={business.phone} onChange={event=>updateBusiness('phone',event.target.value)} placeholder="+359 88 123 4567" type="tel"/>}</div>
               <div className="field"><label htmlFor="business-email">{en ? 'Booking email' : 'Имейл за резервации'}{application?' *':''}</label><input id="business-email" className="text-input" value={business.contact_email} onChange={(event) => updateBusiness('contact_email', event.target.value)} placeholder="office@business.com" type="email" /></div>
               <div className="field"><label htmlFor="business-industry">{en ? 'Business type' : 'Тип бизнес'}</label><select id="business-industry" className="select-input" value={business.industry} onChange={(event) => updateBusiness('industry', event.target.value)}><option value="beauty">{en ? 'Beauty & salons' : 'Красота и салони'}</option><option value="auto">{en ? 'Auto services & repair shops' : 'Авто услуги и сервизи'}</option><option value="fitness">{en ? 'Sports' : 'Спорт'}</option><option value="education">{en ? 'Education' : 'Обучение'}</option><option value="consulting">{en ? 'Consulting' : 'Консултации'}</option><option value="home_services">{en ? 'Home services' : 'Услуги на адрес'}</option><option value="pets">{en ? 'Pet services' : 'Домашни любимци'}</option><option value="health">{en ? 'Health services' : 'Здравни услуги'}</option><option value="other">{en ? 'Other appointment business' : 'Друг бизнес с часове'}</option></select></div>
               {!application&&<div className="field"><label htmlFor="business-timezone">{en ? 'Time zone' : 'Часова зона'}</label><select id="business-timezone" className="select-input" value={business.timezone} onChange={(event) => updateBusiness('timezone', event.target.value)}><option value="Europe/Sofia">{en ? 'Sofia' : 'София'} (GMT+2/+3)</option><option value="Europe/London">{en ? 'London' : 'Лондон'}</option><option value="Europe/Berlin">{en ? 'Berlin' : 'Берлин'}</option></select></div>}
@@ -360,27 +404,19 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
             </div>
           )}
 
-          {step === 1 && (
-            <div>
-              {application&&bookingFields}
-              {catalogueLoaded?<p className="catalogue-loaded" role="status"><Icon name="check"/>{en?`${catalogueLoaded.count} services loaded from ${catalogueLoaded.name}.`:`Заредени ${catalogueLoaded.count} услуги от ${catalogueLoaded.name}.`}</p>:<details className="onboarding-extra onboarding-templates"><summary>{en?'Use a service template':'Използвай примерни услуги'}<Icon name="chevronDown"/></summary><button type="button" className="secondary-button" onClick={()=>{if(hasServiceDraftEdits(services))return;setServices(getIndustryServiceTemplate(business.industry,locale).map(service=>({...service,price:'',duration_min:''})))}} disabled={hasServiceDraftEdits(services)}>{en?'Load names only':'Зареди само имената'}</button></details>}
-              {offsite&&<p className="onboarding-short-help">{en?'Unknown price or duration? Leave it blank.':'Неизвестна цена или време? Остави празно.'}</p>}
-              <div className="repeat-list">
-                {services.map((service, index) => (
-                  <div className="repeat-row onboarding-service-row" key={index}>
-                    <div className="onboarding-service-name"><label className="compact-label" htmlFor={`service-${index}`}>{en ? 'Service' : 'Услуга'}</label><ServiceNameInput id={`service-${index}`} className="compact-input" value={service.name} industry={business.industry} locale={locale} disabled={saving} maxLength={120} onChange={name => updateList(setServices, index, 'name', name)} placeholder={en ? 'Haircut' : 'Подстригване'} autoFocus={!application&&index === 0} /></div>
-                    <div><label className="compact-label" htmlFor={`price-${index}`}>{service.price_details?.kind==='from'?(en?'From':'От'):service.price_details?.kind==='range'?(en?'Minimum price':'Минимална цена'):(en?'Price':'Цена')} ({service.currency==='BGN'?'лв.':'€'})</label><input id={`price-${index}`} className="compact-input" type="number" min="0" max="999999.99" step="0.01" value={service.price} required={!offsite} onChange={(event) => updateList(setServices, index, 'price', event.target.value)} placeholder={en?'Price':'Цена'}/>{service.price!==''&&<small className="onboarding-price-label">{profileServicePrice(service,locale)}</small>}</div>
-                    <div><label className="compact-label" htmlFor={`duration-${index}`}>{en ? 'Minutes' : 'Минути'}</label><DurationInput id={`duration-${index}`} className="compact-input" value={service.duration_min} onChange={value => updateList(setServices,index,'duration_min',value)} locale={locale} required={!offsite}/></div>
-                    <button className="icon-button" type="button" aria-label={en ? 'Remove service' : 'Премахни услугата'} onClick={() => removeListRow(setServices, index)} disabled={services.length === 1}><Icon name="trash" /></button>
-                    <div className="onboarding-service-price-options"><ServicePricingFields value={service} locale={locale} disabled={saving} onChange={patch=>updateService(index,patch)}/>{service.description&&<details className="onboarding-service-conditions"><summary>{en?'Service details':'Условия за услугата'}</summary><textarea aria-label={`${en?'Service details':'Условия за услугата'} · ${service.name}`} maxLength={2000} value={service.description} onChange={event=>updateService(index,{description:event.target.value})}/></details>}</div>
-                    {service.name.length>120&&<small className="catalogue-service-hint" role="alert">{en?'Shorten the name to 120 characters.':'Съкрати името до 120 знака.'}</small>}
-                  </div>
-                ))}
-              </div>
-              <button className="add-row-button" type="button" disabled={services.length>=40} onClick={() => setServices((current) => current.length>=40?current:[...current,emptyOnboardingService()])}><Icon name="plus" /> {en ? 'Add service' : 'Добави услуга'} · {services.length}/40</button>
-              {application&&photoPicker}
+          {step===1&&(application?<div className="signup-service-step">
+            {bookingFields}
+            <div className="signup-step-workspace">
+              <section className="signup-hours-panel" ref={scheduleFields} tabIndex={-1} aria-labelledby="signup-hours-title">
+                <h3 id="signup-hours-title"><Icon name="clock"/>{en?(offsite?'Opening hours':'Working hours'):'Работно време'}</h3>
+                <SignupWeeklyHours key={offsite?'offsite':'gorez'} value={offsite?business.opening_hours:schedule} onChange={offsite?value=>updateBusiness('opening_hours',value):setSchedule} locale={locale} disabled={saving}
+                  kind={offsite?'opening-hours':'schedule'} closedDays={offsite?closedOpeningDays:closedScheduleDays}
+                  onClosedDaysChange={offsite?setClosedOpeningDays:setClosedScheduleDays} onPendingChange={setHoursPending}/>
+              </section>
+              {serviceEditor}
             </div>
-          )}
+            {photoPicker}
+          </div>:serviceEditor)}
 
           {(step === 2 || application&&step===1) && (
             <details className="signup-optional-section" ref={teamFields} open={!offsite||!application}>
@@ -399,23 +435,39 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
             </details>
           )}
 
-          {(step === 3 || application&&step===1) && <details className="signup-optional-section" ref={scheduleFields} open={application?undefined:true}>
+          {!application&&step===3 && <details className="signup-optional-section" ref={scheduleFields} open>
             <summary>{offsite?(en?'Opening hours (optional)':'Работно време (по желание)'):(en?'Working schedule':'Работен график')} <Icon name="chevronDown"/></summary>
             {offsite?<OpeningHoursEditor value={business.opening_hours} onChange={value=>updateBusiness('opening_hours',value)} locale={locale} disabled={saving}/>:<WeeklyScheduleFields days={schedule} onChange={setSchedule} locale={locale} disabled={saving}/>}
           </details>}
 
           {step === 4 && (
             <div className="review-grid">
+              {application?<section className="signup-review-summary full">
+                <header><span className="signup-review-icon"><Icon name="store"/></span><div><h3>{business.name}</h3><p>{businessAddress({...business,...businessLocationFields(business.city_ekatte,business.neighborhood)},locale)}</p><small>{signupPhone(business.phone)} · {business.contact_email}</small></div>
+                  <button type="button" className="signup-review-edit" onClick={()=>{setError('');goToStep(0)}} aria-label={en?'Edit business details':'Редактирай данните на бизнеса'}>{en?'Edit':'Редактирай'}</button>
+                </header>
+                <div className="signup-review-details"><div><h4>{en?'Booking method':'Начин на резервация'}</h4><strong>{reviewMode}</strong>
+                  {external&&<div className="signup-review-link">{business.external_booking_url}</div>}
+                  {staff.some(person=>person.name.trim())&&<p>{staff.filter(person=>person.name.trim()).map(person=>person.name).join(', ')}</p>}
+                </div><div><h4>{en?'Opening hours':'Работно време'}</h4>
+                  {openingSummary.length?<ul className="signup-review-hours">{openingSummary.map(day=><li key={day.weekday}><strong>{day.short}</strong> {day.hours}</li>)}</ul>:<p>{en?'Not specified':'Не е посочено'}</p>}
+                </div></div>
+                <div className="signup-review-services">
+                  <div><h4>{en?'Services':'Услуги'}</h4><button type="button" className="signup-review-edit" onClick={()=>{setError('');goToStep(1)}} aria-label={en?'Edit services and hours':'Редактирай услугите и часовете'}>{en?'Edit':'Редактирай'}</button></div>
+                  <ul>{services.map((service,index)=><li key={index}><span>{service.name}</span><strong>{[service.price!==''&&service.price!=null?profileServicePrice(service,locale):'',service.duration_min!==''&&service.duration_min!=null?`${service.duration_min} ${en?'min':'мин.'}`:''].filter(Boolean).join(' · ')}</strong></li>)}</ul>
+                </div>
+              </section>:<>
               <div className="review-card full"><span className="review-icon"><Icon name="store" /></span><small>{en ? 'Business' : 'Бизнес'}</small><strong>{business.name}</strong><p>{businessAddress({ ...business, ...businessLocationFields(business.city_ekatte, business.neighborhood) }, locale)}{business.phone ? ` · ${business.phone}` : ''}</p></div>
-              {application&&business.website_url&&<div className="review-card full"><small>{en?'Business website':'Сайт на бизнеса'}</small><strong>{business.website_url}</strong></div>}
               <div className="review-card"><span className="review-icon"><Icon name="briefcase" /></span><small>{en ? 'Services' : 'Услуги'}</small><strong>{services.length} {en ? (services.length === 1 ? 'service' : 'services') : (services.length === 1 ? 'услуга' : 'услуги')}</strong><p>{services.map((service) => `${service.name}${service.duration_min!==''&&service.duration_min!=null?` · ${service.duration_min} ${en ? 'min' : 'мин.'}`:''}`).join(', ')}</p></div>
               {(!phoneOnly||staff.length>0)&&<div className="review-card"><span className="review-icon"><Icon name="users" /></span><small>{en ? 'Team' : 'Екип'}</small><strong>{staff.length} {en ? (staff.length === 1 ? 'person' : 'people') : (staff.length === 1 ? 'човек' : 'души')}</strong><p>{staff.map((person) => person.name).join(', ')}</p></div>}
               <div className="review-card full"><span className="review-icon"><Icon name="clock" /></span><small>{phoneOnly?(en?'Booking method':'Начин на резервация'):(en?'Working hours':'Работно време')}</small>{offsite?<><strong>{phoneOnly?(en?'Booking by phone':'Резервации по телефон'):(en?'External booking system':'Външна система за резервации')}</strong><p>{phoneOnly?business.phone:business.external_booking_url}</p><p>{business.opening_hours.filter(d=>d.periods.length).map(d=>`${WEEK[locale][d.weekday-1].short} ${d.periods.map(p=>`${p.open}–${p.close}`).join(', ')}`).join(' · ')}</p></>:<><strong>{schedule.filter((day) => day.enabled).length} {en ? 'working days' : 'работни дни'}</strong><p>{schedule.filter((day) => day.enabled).map((day) => `${day.short} ${day.open}–${day.close}${day.breakEnabled ? ` (${en ? 'break' : 'почивка'} ${day.breakStart}–${day.breakEnd})` : ''}`).join(' · ')}</p></>}</div>
+              </>}
               {(businessPhotos.length>0||staff.some(person=>person.photo))&&<label className="onboarding-consent full"><input type="checkbox" checked={photoConsent} onChange={event=>setPhotoConsent(event.target.checked)}/><span>{en?'I have permission to publish these photos and the consent of the people shown.':'Имам право да публикувам снимките и съгласието на хората на тях.'}</span></label>}
-              {application&&<div className="onboarding-account">
-                {signedInEmail&&<div role="group" aria-label={en?'Business owner account':'Профил на собственика'} style={{display:'flex',flexWrap:'wrap',gap:8}}>
-                  <button id="setup-account-current" type="button" className="secondary-button" style={{minHeight:40,padding:'8px 12px',...(currentAccount?{background:'#fff0df',borderColor:'#cf8a48'}:{})}} aria-pressed={currentAccount} disabled={saving} onClick={()=>chooseAccount('current')}>{en?'Current account':'Текущият профил'}</button>
-                  <button id="setup-account-new" type="button" className="secondary-button" style={{minHeight:40,padding:'8px 12px',...(!currentAccount?{background:'#fff0df',borderColor:'#cf8a48'}:{})}} aria-pressed={!currentAccount} disabled={saving} onClick={()=>chooseAccount('new')}>{en?'Register with another email':'Регистрирай с друг имейл'}</button>
+              {application&&<div className="onboarding-account signup-account-panel">
+                <header><span className="signup-review-icon"><Icon name="users"/></span><div><h3>{currentAccount?(en?'Your account':'Твоят профил'):(en?'Create an account':'Създай профил')}</h3><p>{en?'Manage your business and track its statistics.':'Управлявай бизнеса си и следи статистиката му.'}</p></div></header>
+                {signedInEmail&&<div className="signup-account-choices" role="group" aria-label={en?'Business owner account':'Профил на собственика'}>
+                  <button id="setup-account-current" type="button" className="secondary-button" aria-pressed={currentAccount} disabled={saving} onClick={()=>chooseAccount('current')}>{en?'Current account':'Текущ профил'}</button>
+                  <button id="setup-account-new" type="button" className="secondary-button" aria-pressed={!currentAccount} disabled={saving} onClick={()=>chooseAccount('new')}>{en?'Another email':'С друг имейл'}</button>
                 </div>}
                 <label htmlFor="setup-account-email">{en?'Login email':'Имейл за вход'} *<input id="setup-account-email" className="text-input" type="email" autoComplete="email" maxLength={180} value={loginEmail} readOnly={currentAccount} disabled={saving} aria-describedby={signedInEmail?'setup-account-help':undefined} onChange={event=>{accountEmailEdited.current=true;setAccountMode('new');setAccountEmail(event.target.value)}}/></label>
                 {signedInEmail&&<small id="setup-account-help">{currentAccount?(en?'This business will use your signed-in account. Choose another email for a different owner.':'Бизнесът ще е към вписания профил. За друг собственик избери друг имейл.'):(en?'We will create a separate account. Your signed-in account stays unchanged.':'Ще създадем отделен профил. Вписаният профил остава непроменен.')}</small>}
@@ -430,7 +482,7 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
         <footer className="wizard-actions">
           <button className="secondary-button" type="button" onClick={() => { setError(''); goToStep(visibleSteps[displayStep-2]??0) }} hidden={application&&step===0} disabled={step === 0 || saving || photosProcessing>0}><Icon name="back" /> {en ? 'Back' : 'Назад'}</button>
           {step < steps.length - 1
-            ? <button className="primary-button" type="button" onClick={next} disabled={photosProcessing>0}>{en ? 'Continue' : 'Продължи'} <Icon name="arrow" /></button>
+            ? <button className="primary-button" type="button" onClick={next} disabled={photosProcessing>0}>{application&&step===1?(en?'Review application':'Към прегледа'):(en?'Continue':'Продължи')} <Icon name="arrow" /></button>
             : <button className="primary-button accent" type="button" onClick={save} disabled={saving||photosProcessing>0}>{saving ? <span className="button-spinner" /> : <Icon name="check" />}{saving ? (en ? 'Saving...' : 'Запазване...') : application ? (en?'Send for approval':'Изпрати за одобрение') : (en ? 'Complete setup' : 'Завърши настройката')}</button>}
         </footer>
       </section>

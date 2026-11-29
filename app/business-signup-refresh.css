@@ -150,3 +150,119 @@ html[data-theme="dark"] .signup-flow :is(.onboarding-extra > summary,.service-pr
   .business-onboarding.business-signup .signup-flow .form-grid { grid-template-columns:minmax(0,1fr); }
   .business-onboarding.business-signup .signup-flow .business-location-fields { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Public signup only: the date editor and catalogue search are loaded in step 2. */
+.business-signup-intro .signup-location { display:inline-flex; align-items:center; gap:6px; color:var(--signup-accent); font-size:13px; font-weight:730; }
+.business-signup-intro .signup-location svg { width:15px; height:15px; flex:none; }
+.business-signup-intro h1 { max-width:13ch; font-size:clamp(29px,3.3vw,44px); }
+.signup-flow .signup-phone { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:stretch; min-height:44px; }
+.signup-flow .signup-phone > span { display:grid; place-items:center; padding-inline:10px; border:1px solid var(--signup-edge); border-inline-end:0; border-radius:9px 0 0 9px; background:var(--signup-tint); color:var(--signup-accent); font-size:14px; font-weight:740; }
+.business-onboarding .signup-flow .signup-phone > .text-input { min-width:0; margin:0; border-radius:0 9px 9px 0; }
+.signup-flow .booking-mode-cards .booking-mode-option { display:grid!important; grid-template-columns:34px minmax(0,1fr) auto; gap:8px!important; margin-block:0; background:var(--signup-surface); }
+.signup-flow .booking-mode-cards .booking-mode-option:has(input:checked) { background:linear-gradient(130deg,var(--signup-surface),var(--signup-tint)); border-color:var(--signup-accent); }
+.signup-flow .booking-mode-option .signup-choice-icon,.signup-flow .signup-review-icon { display:grid; place-items:center; height:34px; width:34px; border-radius:10px; background:var(--signup-tint); color:var(--signup-accent); border:1px solid var(--signup-edge); flex:none; }
+.signup-flow .booking-mode-option:has(input:checked) .signup-choice-icon { background:#3b2418; border-color:#3b2418; color:#ffdfc6; }
+.signup-flow .booking-mode-option .signup-choice-icon svg { color:inherit; }
+.signup-flow .booking-mode-option .signup-choice-copy { min-width:0; gap:2px; }
+.signup-flow .booking-mode-option .signup-choice-copy small { font-size:12px; }
+.signup-flow .booking-mode-option input { width:16px; height:16px; }
+.signup-flow .signup-step-workspace { display:grid; gap:12px; align-items:start; container:signup-workspace / inline-size; }
+.signup-flow :is(.signup-hours-panel,.signup-service-panel) { min-width:0; padding:12px; border:1px solid var(--signup-edge); border-radius:16px; background:var(--signup-surface); }
+.signup-flow :is(.signup-hours-panel,.signup-service-panel) h3 { margin:0 0 10px; color:var(--signup-ink); font-size:18px; font-weight:790; letter-spacing:-.025em; line-height:1.2; }
+.signup-flow .signup-hours-panel h3 { display:flex; align-items:center; gap:7px; }
+.signup-flow .signup-hours-panel h3 svg,.signup-flow .signup-review-icon svg { width:17px; height:17px; color:var(--signup-accent); }
+.signup-flow .signup-hours-loading { min-height:360px; border-top:1px solid var(--signup-edge); }
+.signup-flow .signup-weekly-hours { margin:0; padding:0; min-width:0; border:0; border-top:1px solid var(--signup-edge); color:var(--signup-ink); }
+.signup-flow .signup-weekly-hours [hidden] { display:none; }
+.signup-flow .signup-hours-day + .signup-hours-day { border-top:1px solid var(--signup-edge); }
+.signup-flow .signup-hours-row { display:grid; grid-template-columns:36px minmax(0,1fr) 16px; align-items:center; gap:8px; width:100%; min-height:53px; padding:5px 0; background:none; border:0; border-radius:8px; color:var(--signup-ink); text-align:start; }
+.signup-flow .signup-hours-row[data-recorded] { min-height:57px; }
+.signup-flow .signup-hours-row:focus-visible,.signup-flow .signup-hours-wheel-box:focus-within { outline:2px solid var(--signup-accent); outline-offset:2px; }
+.signup-flow .signup-hours-row > svg { width:16px; height:16px; color:var(--signup-accent); }
+.signup-flow .signup-hours-row[aria-expanded=true] > svg { transform:rotate(180deg); }
+.signup-flow .signup-hours-badge { display:grid; place-items:center; width:36px; height:33px; border-radius:8px; color:var(--signup-quiet); background:var(--signup-tint); font-size:13px; font-weight:700; }
+.signup-flow .signup-hours-row[data-recorded] .signup-hours-badge { font-size:15px; font-weight:760; }
+.signup-flow .signup-hours-row[data-configured] .signup-hours-badge { color:var(--signup-accent); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--signup-accent) 70%,transparent); }
+.signup-flow .signup-hours-day-info { min-width:0; }
+.signup-flow .signup-hours-name { display:block; font-size:16px; font-weight:720; line-height:1.2; }
+.signup-flow .signup-hours-row[data-recorded] .signup-hours-name { font-size:17px; font-weight:780; }
+.signup-flow .signup-hours-summary { display:block; margin-top:2px; color:var(--signup-quiet); font-size:12px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.signup-flow .signup-hours-row[data-configured] .signup-hours-summary:not([data-draft]) { color:var(--signup-accent); font-size:16px; font-weight:720; line-height:1.27; }
+.signup-flow .signup-hours-row[data-recorded]:not([data-configured]) .signup-hours-summary:not([data-draft]) { font-size:14px; font-weight:660; }
+.signup-flow .signup-hours-editor { margin:0 0 8px; padding:8px; display:grid; gap:6px; border:1px solid var(--signup-edge); border-radius:11px; background:var(--signup-tint); overflow-anchor:none; }
+.signup-flow .signup-hours-toggle { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; font-size:13px; font-weight:720; }
+.signup-flow .signup-hours-toggle input { width:18px; height:18px; margin:0 3px 0 0; accent-color:var(--signup-accent); }
+.signup-flow .signup-hours-time-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.signup-flow .signup-hours-time { display:grid; gap:3px; min-width:0; font-size:13px; font-weight:690; }
+.signup-flow .signup-hours-time-button { display:flex; justify-content:space-between; align-items:center; gap:4px; width:100%; min-width:0; min-height:44px; padding:6px 7px; border-radius:9px; border:1px solid var(--signup-edge); background:var(--signup-surface); color:var(--signup-ink); font:inherit; font-size:15px; font-variant-numeric:tabular-nums; }
+.signup-flow .signup-hours-time-button[data-empty] { color:var(--signup-quiet); font-weight:500; }
+.signup-flow .signup-hours-time-button[aria-expanded=true] { color:var(--signup-accent); border-color:var(--signup-accent); }
+.signup-flow :is(.signup-hours-time-button,.signup-hours-copy-button,.signup-hours-quiet) svg { width:15px; height:15px; color:var(--signup-accent); flex:none; }
+.signup-flow .signup-hours-picker { grid-column:1/-1; display:grid; gap:4px; min-width:0; padding:0 7px 8px; border:1px solid var(--signup-edge); border-radius:10px; background:var(--signup-surface); }
+.signup-flow .signup-hours-picker-header { display:flex; justify-content:space-between; align-items:center; gap:5px; font-size:13px; }
+.signup-flow .signup-hours-wheels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+.signup-flow .signup-hours-wheel { display:grid; gap:3px; text-align:center; min-width:0; }
+.signup-flow .signup-hours-wheel-label { color:var(--signup-quiet); font-size:12px; font-weight:650; }
+.signup-flow .signup-hours-wheel-box { position:relative; overflow:hidden; border:1px solid var(--signup-edge); border-radius:9px; }
+.signup-flow .signup-hours-wheel-box::before { position:absolute; inset:44px 3px auto; height:44px; content:""; border:1px solid var(--signup-accent); border-radius:7px; background:var(--signup-tint); pointer-events:none; }
+.signup-flow .signup-hours-reel { position:relative; height:132px; padding-block:44px; overflow-y:auto; overflow-x:hidden; scrollbar-width:none; overscroll-behavior-y:contain; touch-action:pan-y; scroll-snap-type:y mandatory; user-select:none; }
+.signup-flow .signup-hours-reel::-webkit-scrollbar { display:none; }
+.signup-flow .signup-hours-option { display:grid; place-items:center; height:44px; scroll-snap-align:center; font-size:15px; font-weight:580; font-variant-numeric:tabular-nums; color:var(--signup-quiet); }
+.signup-flow .signup-hours-option[data-selected] { color:var(--signup-ink); font-size:18px; font-weight:790; }
+.signup-flow .signup-hours-sr { position:absolute; width:1px; min-width:0; max-width:1px; height:1px; min-height:0; margin:0; padding:0; overflow:hidden; clip-path:inset(50%); border:0; white-space:nowrap; }
+.signup-flow .signup-hours-wheel-input { inset:0 auto auto 0; }
+.signup-flow .signup-hours-copy { display:grid; gap:6px; padding-bottom:8px; }
+.signup-flow .signup-hours-copy-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr)); gap:5px; }
+.signup-flow .signup-hours-copy-button { display:flex; align-items:center; gap:6px; width:100%; min-height:44px; padding:6px 8px; border-radius:10px; border:1px solid var(--signup-edge); background:var(--signup-tint); color:var(--signup-accent); text-align:start; font-size:13px; font-weight:720; }
+.signup-flow .signup-hours-copy-button:disabled { opacity:.57; }
+.signup-flow .signup-hours-quiet,.signup-flow .signup-review-edit { display:inline-flex; align-items:center; gap:5px; padding:3px 2px; min-height:44px; border:0; background:none; color:var(--signup-accent); font-size:13px; font-weight:730; text-align:start; }
+.signup-flow .signup-hours-remove { grid-column:1/-1; justify-self:start; }
+.signup-flow .signup-hours-confirm { padding:8px; border:1px solid var(--signup-edge); background:var(--signup-tint); border-radius:9px; font-size:13px; }
+.signup-flow .signup-hours-confirm p,.signup-flow .signup-hours-error { margin:0; }
+.signup-flow .signup-hours-confirm-actions { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; }
+.signup-flow .signup-hours-error { padding:5px 7px; border-inline-start:2px solid var(--signup-accent); color:var(--signup-accent); font-size:13px; }
+.signup-flow .signup-service-suggestions-heading p,.signup-flow .signup-service-suggestions-help { margin:4px 0 6px; color:var(--signup-quiet); font-size:13px; }
+.signup-flow .signup-service-suggestions-input { display:flex; align-items:center; gap:7px; padding-inline:8px; border:1px solid var(--signup-edge); border-radius:9px; color:var(--signup-accent); }
+.signup-flow .signup-service-suggestions-input:focus-within { outline:2px solid var(--signup-accent); outline-offset:1px; }
+.signup-flow .signup-service-suggestions-input svg { width:16px; height:16px; flex:none; }
+.business-onboarding .signup-flow .signup-service-panel .signup-service-suggestions-input > input.text-input { min-width:0; min-height:44px; margin:0; padding-inline:0; border:0; outline:0; background:transparent; box-shadow:none; color:var(--signup-ink); }
+.signup-flow .signup-service-suggestions-options { list-style:none; padding:0; margin:0 0 8px; border:1px solid var(--signup-edge); border-radius:9px; overflow:hidden; }
+.signup-flow .signup-service-suggestions-options li+li { border-top:1px solid var(--signup-edge); }
+.signup-flow .signup-service-suggestions-option { width:100%; min-height:44px; padding:6px 8px; border:0; background:transparent; color:var(--signup-ink); font-size:13px; overflow-wrap:anywhere; text-align:start; }
+.signup-flow .signup-service-suggestions-option[aria-selected=true] { background:var(--signup-tint); }
+.signup-flow .signup-service-suggestions-custom { color:var(--signup-accent); font-weight:730; }
+.business-signup .signup-flow .signup-service-panel .onboarding-service-row,.signup-flow .signup-service-panel .onboarding-service-row { grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px; gap:6px; padding:8px 0 2px; border:0; border-top:1px solid var(--signup-edge); border-radius:0; background:transparent; }
+.signup-flow .signup-service-panel .onboarding-service-row > .onboarding-service-name { grid-column:1/3; }
+.signup-flow .signup-service-panel .onboarding-service-row > .icon-button { grid-column:3; grid-row:1; align-self:end; margin:0; width:44px; height:44px; }
+.signup-flow .signup-service-panel .onboarding-service-row > div:nth-child(2) { grid-column:1; }
+.signup-flow .signup-service-panel .onboarding-service-row > div:nth-child(3) { grid-column:2/4; }
+.signup-flow .signup-service-panel .compact-input { min-width:0; min-height:44px; }
+.signup-flow .signup-price-maximum { grid-column:1/-1; }
+.signup-flow .signup-review-summary { grid-column:1/-1; border:1px solid var(--signup-edge); border-radius:16px; overflow:hidden; }
+.signup-flow .review-grid > .onboarding-consent.full { grid-column:1/-1; }
+.signup-flow .signup-review-summary > header { display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:8px; align-items:center; padding:10px; background:var(--signup-tint); }
+.signup-flow .signup-review-summary h3,.signup-flow .signup-account-panel h3 { margin:0; font-size:18px; font-weight:770; overflow-wrap:anywhere; }
+.signup-flow .signup-review-summary h4 { margin:0; color:var(--signup-quiet); font-size:13px; }
+.signup-flow .signup-review-summary p,.signup-flow .signup-review-summary small,.signup-flow .signup-review-link { margin:0; font-size:13px; overflow-wrap:anywhere; color:var(--signup-quiet); }
+.signup-flow .signup-review-details { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); gap:8px; padding:10px; }
+.signup-flow .signup-review-summary ul { list-style:none; margin:0; padding:0; font-size:13px; }
+.signup-flow .signup-review-hours { font-variant-numeric:tabular-nums; }
+.signup-flow .signup-review-services { border-top:1px solid var(--signup-edge); padding:0 10px 8px; }
+.signup-flow .signup-review-services :is(li,div) { display:flex; align-items:center; justify-content:space-between; gap:7px; flex-wrap:wrap; overflow-wrap:anywhere; }
+.signup-flow .signup-review-services li { border-top:1px solid var(--signup-edge); padding:5px 0; }
+.signup-flow .signup-account-panel { padding:10px; border:1px solid var(--signup-edge); border-radius:14px; background:var(--signup-tint); }
+.signup-flow .signup-account-panel header { display:flex; align-items:center; gap:8px; }
+.signup-flow .signup-account-panel header p { margin:3px 0 0; color:var(--signup-quiet); font-size:13px; }
+.signup-flow .signup-account-choices { display:flex; gap:6px; flex-wrap:wrap; }
+.signup-flow .signup-account-choices button { min-height:44px; }
+.signup-flow .signup-account-choices button[aria-pressed=true] { color:var(--signup-accent); background:var(--signup-tint); border-color:var(--signup-accent); }
+@media (min-width:900px) {
+  .business-onboarding.business-signup { grid-template-columns:minmax(185px,.31fr) minmax(0,1fr); gap:clamp(22px,3.5vw,48px); }
+  .business-signup:has(.onboarding-success) { grid-template-columns:minmax(0,1fr); }
+  .signup-flow .booking-mode-cards .booking-mode-options { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .signup-flow .booking-mode-cards .booking-mode-option { grid-template-columns:34px minmax(0,1fr) auto; }
+  .signup-flow .signup-step-workspace { grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); }
+}
+@media (hover:hover) {
+  .signup-flow :is(.signup-hours-row,.signup-service-suggestions-option):hover { background:var(--signup-tint); }
+}

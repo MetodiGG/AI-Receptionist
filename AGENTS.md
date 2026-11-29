@@ -56,3 +56,10 @@ Verify the exact release with the relevant tests and a preview before moving
 the production branch. After deploy, check the public domain without creating
 bookings, payments, notifications or edits. If the live or release base moved,
 recheck the full diff instead of overwriting it.
+
+Before every publication, measure performance against the deployed baseline
+on a cold mobile load and exercise the homepage search/results and affected
+interactions. Compare load time, transferred resources and long tasks or
+interaction delays under the same settings. Fix material regressions before
+releasing; record the measurements and recheck the live site after deployment.
+Never use live bookings, payments or calendar changes as performance tests.

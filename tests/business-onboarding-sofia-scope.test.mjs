@@ -8,6 +8,7 @@ import { businessOnboardingSofiaAllowsFileChange, businessOnboardingSofiaAllowsN
   businessOnboardingSofiaAllowsPath, businessOnboardingSofiaPriorSource } from './business-onboarding-sofia-scope.mjs'
 import { approvedCatalogueMatches, publishedBaselineMatches, verifiedCatalogueTip, publishedBaseline } from './catalogue-only-release-scope.mjs'
 import { preparedPhotosAllowsFileChange, preparedPhotosPriorSource } from './mobile-details-prepared-photos-scope.mjs'
+import { businessSignupHoursAllowsNewFile, businessSignupHoursPredecessorMatches, businessSignupHoursPriorSource } from './business-signup-hours-scope.mjs'
 
 const cwd = new URL('../', import.meta.url)
 const git = (...args) => execFileSync('git', args, { cwd, maxBuffer: 8 * 1024 * 1024 })
@@ -26,10 +27,12 @@ test('the Sofia onboarding and owner/profile successor seals exactly eleven revi
   assert.deepEqual(Object.keys(receipt.added), added)
   const observed = [...new Set([...files(git('diff', '--name-only', '--no-renames', '-z', receipt.baseline, '--')),
     ...files(git('ls-files', '--others', '--exclude-standard', '-z'))])]
-    .filter(path => path !== 'node_modules' && !path.startsWith('tests/')).sort()
+    .filter(path => path !== 'node_modules' && !path.startsWith('tests/') && !businessSignupHoursAllowsNewFile(path)
+      && !businessSignupHoursPredecessorMatches(path, receipt.baseline)).sort()
   assert.deepEqual(observed, [...changed, ...added].sort(), 'catalogue facts, image assets, availability, reservations and unrelated settings remain unchanged')
   for (const path of changed) {
-    const current = readFileSync(new URL(path, cwd)), original = git('show', receipt.baseline + ':' + path)
+    const current = businessSignupHoursPriorSource(path, readFileSync(new URL(path, cwd)))
+    const original = git('show', receipt.baseline + ':' + path)
     assert.match(receipt.changed[path].before ?? '', /^[a-f0-9]{64}$/u)
     assert.equal(sha(original), receipt.changed[path].before, path)
     assert.match(receipt.changed[path].after ?? '', /^[a-f0-9]{64}$/u, 'unfinished seals never authorize successor changes')
@@ -44,7 +47,7 @@ test('the Sofia onboarding and owner/profile successor seals exactly eleven revi
     assert.equal(businessOnboardingSofiaPriorSource(path, tampered), tampered, 'unsealed source must stay visible to all historical checks')
   }
   for (const path of added) {
-    const info = lstatSync(new URL(path, cwd)), source = readFileSync(new URL(path, cwd))
+    const info = lstatSync(new URL(path, cwd)), source = businessSignupHoursPriorSource(path, readFileSync(new URL(path, cwd)))
     assert.ok(info.isFile() && !(info.mode & 0o111), path)
     assert.match(receipt.added[path] ?? '', /^[a-f0-9]{64}$/u)
     assert.equal(sha(source), receipt.added[path], path)

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { lstatSync, readFileSync } from 'node:fs'
 import receipt from './fixtures/business-signup-hours-approval.json' with { type: 'json' }
+import { searchLocationContactPriorSource } from './search-location-contact-scope.mjs'
 
 export const SIGNUP_HOURS_BASE = '046bf8b56d263ebcdba3c5e0242dbde628b0c0c6'
 export const SIGNUP_HOURS_CHANGED = Object.freeze([
@@ -31,7 +32,7 @@ function matchesFile(path, expected) {
   if (!authorizedEpoch || typeof expected !== 'string' || !digest.test(expected)) return false
   try {
     const file = new URL(path, cwd), stat = lstatSync(file)
-    return stat.isFile() && !(stat.mode & 0o111) && hash(readFileSync(file)) === expected
+    return stat.isFile() && !(stat.mode & 0o111) && hash(searchLocationContactPriorSource(path, readFileSync(file))) === expected
   } catch { return false }
 }
 
@@ -42,6 +43,7 @@ export const businessSignupHoursAllowsPath = path => businessSignupHoursAllowsFi
 // Test-only history replay. Both the supplied bytes and the on-disk bytes/mode
 // must match this exact successor; the predecessor is loaded from the pinned Git tree.
 export function businessSignupHoursPriorSource(path, source) {
+  source = searchLocationContactPriorSource(path, source)
   if (!businessSignupHoursAllowsFileChange(path)) return source
   const { before, after } = receipt.changed[path]
   if (typeof before !== 'string' || !digest.test(before) || hash(source) !== after) return source
@@ -57,7 +59,7 @@ export function businessSignupHoursPriorSource(path, source) {
 export function businessSignupHoursPredecessorMatches(path, snapshot) {
   if (!businessSignupHoursAllowsFileChange(path)) return false
   try {
-    const current = readFileSync(new URL(path, cwd))
+    const current = searchLocationContactPriorSource(path, readFileSync(new URL(path, cwd)))
     const before = businessSignupHoursPriorSource(path, current)
     return !before.equals(current) && before.equals(execFileSync('git', ['show', snapshot + ':' + path], { cwd }))
   } catch { return false }

@@ -68,10 +68,10 @@ export function DiscoverySearch({ locale = 'bg', compact = false, preview = fals
   const [resultOrigin, setResultOrigin] = useState(null), [resultCity, setResultCity] = useState(''), coordinatesRef = useRef(initialCoordinates)
   const [loadingMore, setLoadingMore] = useState(false), [moreError, setMoreError] = useState(''), [resultKey, setResultKey] = useState(0)
   const pageController = useRef(null), pageInFlight = useRef(false), searchVersion = useRef(0), lastInput = useRef(null)
-  const controller = useRef(null), resultHeading = useRef(null), inFlight = useRef(false), locationInFlight = useRef(false), locationVersion = useRef(0), mounted = useRef(true), scrollAfterSearch = useRef(false)
+  const controller = useRef(null), resultHeading = useRef(null), inFlight = useRef(false), locationRequest = useRef(null), locationVersion = useRef(0), mounted = useRef(true), scrollAfterSearch = useRef(false)
   const subcategoriesRef = useRef(null), revealedCategoryVersion = useRef(null)
   useEffect(() => { const timer = setTimeout(() => setSettledQuery(query), 350); return () => clearTimeout(timer) }, [query])
-  useEffect(() => { mounted.current = true; return () => { mounted.current = false; controller.current?.abort(); pageController.current?.abort() } }, [])
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; controller.current?.abort(); pageController.current?.abort(); locationRequest.current?.abort() } }, [])
   useEffect(() => {
     const destination = scrollAfterSearch.current, version = searchVersion.current
     if (compact || !destination || (loading
@@ -137,9 +137,10 @@ export function DiscoverySearch({ locale = 'bg', compact = false, preview = fals
     // Suspended mobile tabs may delay timers. Recheck on return, never request
     // another position or permission in the background.
     window.addEventListener?.('focus', expire)
+    window.addEventListener?.('pageshow', expire)
     if (typeof document !== 'undefined') document.addEventListener?.('visibilitychange', expire)
     return () => {
-      clearTimeout(timer); window.removeEventListener?.('focus', expire)
+      clearTimeout(timer); window.removeEventListener?.('focus', expire); window.removeEventListener?.('pageshow', expire)
       if (typeof document !== 'undefined') document.removeEventListener?.('visibilitychange', expire)
     }
     // Reschedule from the original observedAt, not from a later filter edit.
@@ -203,7 +204,8 @@ export function DiscoverySearch({ locale = 'bg', compact = false, preview = fals
   function clearInlineCategory() { chooseInlineCategory('', { navigate: 'businesses' }) }
   function clearInlineService() { chooseInlineService('') }
   function expireLocation() {
-    locationVersion.current++; locationInFlight.current = false; coordinatesRef.current = null
+    cancelPendingLocation()
+    coordinatesRef.current = null
     searchVersion.current++; controller.current?.abort(); pageController.current?.abort()
     inFlight.current = false; pageInFlight.current = false
     setCoordinates(null); setLocationEnabled(false); setLocating(false); setNeighborhood(''); setLocationError('LOCATION_STALE'); clearSubcategoryOptions()
@@ -213,9 +215,10 @@ export function DiscoverySearch({ locale = 'bg', compact = false, preview = fals
     if (canDiscover() && !compact) void search(payload({ coordinates: null, neighborhood: '' }), { navigate: false })
   }
   function cancelPendingLocation() {
-    if (!locationInFlight.current) return
-    locationVersion.current++; locationInFlight.current = false
-    setLocating(false); setLocationEnabled(Boolean(coordinates))
+    const request = locationRequest.current
+    if (!request) return
+    locationVersion.current++; locationRequest.current = null; request.abort()
+    setLocating(false)
   }
   function clearSubcategoryOptions() { subcategoryScope.current = null; setSubcategoryOptions([]) }
   function changeQuery(value) {
@@ -341,34 +344,40 @@ export function DiscoverySearch({ locale = 'bg', compact = false, preview = fals
     execute(item.kind === 'category' && !coordinates ? { ...payload({ ...selected, ...location, query: '' }), browse: true } : payload({ ...selected, ...location }), { historyQuery: selected.query, historySelection: { ...selected, ...(!coordinates ? location : {}) } })
   }
   function allSuggestions() { trackSearchEvent({ event: 'selection', query, locale, selection: 'all' }); cancelPendingLocation(); execute(payload()) }
-  async function locate({ automatic = false, searchAfter = true } = {}) {
-    if (loading) return null
-    if (!automatic && locationEnabled) {
+  async function locate() {
+    // Map permission and search loading are different operations. A city
+    // fallback may still be loading when the visitor retries an expired fix.
+    if (locationRequest.current) { cancelPendingLocation(); return null }
+    const activePoint = coordinatesRef.current
+    if (freshDiscoveryLocation(activePoint)) {
       // Turning the control off drops the in-memory point and unmounts the
       // old nearby results. The next request must not contain coordinates.
-      locationVersion.current++; locationInFlight.current = false
+      locationVersion.current++
       coordinatesRef.current = null
       setLocationEnabled(false); setLocating(false); setCoordinates(null); setNeighborhood(''); setLocationError(''); setResult(null); setResultOrigin(null); setError(''); clearSubcategoryOptions()
       if (canDiscover()) execute(payload({ coordinates: null, neighborhood: '' }))
       return null
     }
-    if (locationInFlight.current) return null
+    // Safari can resume a tab before its expiry timer has fired. This
+    // explicit click requests a fresh fix, rather than toggling stale GPS off.
+    if (activePoint) expireLocation()
     const version = ++locationVersion.current
-    locationInFlight.current = true
-    setLocationEnabled(true); setLocating(true); setLocationError('')
+    const request = new AbortController()
+    locationRequest.current = request
+    setLocating(true); setLocationError('')
     try {
-      const position = await locationProvider(navigator.geolocation, { secure: window.isSecureContext })
+      const position = await locationProvider(navigator.geolocation, { secure: window.isSecureContext, signal: request.signal })
       if (!mounted.current || version !== locationVersion.current) return null
       const positionError = discoveryLocationError(position)
       if (positionError) throw Error(positionError)
       coordinatesRef.current = position
-      setCoordinates(position); setNeighborhood('')
+      setCoordinates(position); setLocationEnabled(true); setNeighborhood('')
       // The browser has granted access. Use its actual point, never a guessed
       // city origin. Empty home searches use the bounded deterministic browse.
-      if (searchAfter && canDiscover()) execute(payload({ coordinates: position, neighborhood: '' }))
+      if (canDiscover()) execute(payload({ coordinates: position, neighborhood: '' }))
       return position
-    } catch (failure) { if (mounted.current && version === locationVersion.current) { coordinatesRef.current = null; setLocationEnabled(false); setCoordinates(null); setLocationError(failure.message); if (searchAfter && canDiscover() && !result) execute(payload({ coordinates: null })) } return null }
-    finally { if (version === locationVersion.current) { locationInFlight.current = false; if (mounted.current) setLocating(false) } }
+    } catch (failure) { if (mounted.current && version === locationVersion.current) { coordinatesRef.current = null; setLocationEnabled(false); setCoordinates(null); setLocationError(failure.message); if (canDiscover() && !result && !inFlight.current) execute(payload({ coordinates: null })) } return null }
+    finally { if (version === locationVersion.current) { locationRequest.current = null; if (mounted.current) setLocating(false) } }
   }
   const selectedCity = useMemo(() => {
     if (coordinates) return ''
@@ -408,12 +417,12 @@ export function DiscoverySearch({ locale = 'bg', compact = false, preview = fals
       <div className="discovery-query">
         {home && <button className="home-search-trigger" type="submit" aria-label={loading ? copy.searching : copy.search} aria-busy={loading} disabled={query.trim().length < 2}>{loading ? <BrandLoading size={20} decorative/> : <Icon name="search"/>}</button>}
         <label className="sr-only" htmlFor={compact ? 'home-ai-query' : 'ai-query'}>{home ? homeCopy.title : copy.title}</label><DiscoveryAutocomplete id={compact ? 'home-ai-query' : 'ai-query'} value={query} onChange={changeQuery} onSelect={selectSuggestion} onAll={allSuggestions} locale={locale} cityCode={selectedCity || cityCode || DEFAULT_DISCOVERY_CITY} neighborhood={neighborhood} category={category} placeholder={copy.placeholder} dismissKey={resultKey} preview={preview}><input id={compact ? 'home-ai-query' : 'ai-query'} value={query} maxLength={300} placeholder={copy.placeholder} autoComplete="off" enterKeyHint="search" disabled={false} onChange={event => changeQuery(event.target.value)} required minLength={2}/></DiscoveryAutocomplete>
-        {home && <><button className={`home-inline-control${activeFilters ? ' has-filters' : ''}`} type="button" onClick={openFilters} disabled={loading} aria-label={homeCopy.filters} aria-haspopup="dialog" aria-expanded={filtersOpen} aria-controls={filterId}><Icon name="sliders"/></button><button className={`home-inline-control home-inline-location${locationEnabled ? ' is-active' : ''}`} type="button" disabled={loading} onClick={locate} title={locating ? copy.locating : locationAction} aria-label={locating ? copy.locating : homeCopy.location} aria-describedby="location-info" aria-pressed={locationEnabled} aria-busy={locating}>{locating ? <BrandLoading size={20} decorative/> : <Icon name="map"/>}{coordinates && <span className="home-location-check" aria-hidden="true"><Icon name="check"/></span>}</button></>}
+        {home && <><button className={`home-inline-control${activeFilters ? ' has-filters' : ''}`} type="button" onClick={openFilters} disabled={loading} aria-label={homeCopy.filters} aria-haspopup="dialog" aria-expanded={filtersOpen} aria-controls={filterId}><Icon name="sliders"/></button><button className={`home-inline-control home-inline-location${locationEnabled ? ' is-active' : ''}`} type="button" onClick={locate} title={locating ? copy.locating : locationAction} aria-label={homeCopy.location} aria-describedby={compact ? 'home-location-info' : 'location-info'} aria-pressed={locationEnabled} aria-busy={locating}>{locating ? <BrandLoading size={20} decorative/> : <Icon name="map"/>}{coordinates && <span className="home-location-check" aria-hidden="true"><Icon name="check"/></span>}</button></>}
         {!home && <button className="discovery-submit" aria-label={loading ? copy.searching : copy.search} aria-busy={loading} disabled={query.trim().length < 2} type="submit">{loading ? <BrandLoading size={20} decorative/> : <Icon name="arrow"/>}<span>{copy.search}</span></button>}
       </div>
       {!home && <><div className="discovery-controls">
         <label className="discovery-city"><span className="sr-only">{copy.city}</span><Icon name="pin"/><select value={selectedCity} disabled={loading} onChange={event => { cancelPendingLocation(); clearSubcategoryOptions(); locationVersion.current++; coordinatesRef.current = null; setLocationEnabled(false); setCityCode(event.target.value); setCityWasChosen(true); setNeighborhood(''); setCoordinates(null); setLocationError(''); setResult(null); setResultOrigin(null) }}><option value="" disabled>{coordinates ? copy.changeCity : copy.anyCity}</option>{cities.map(city => <option key={city.code} value={city.code}>{en ? city.nameEn : city.name}{duplicateCityNames.has(city.name) ? ` · ${postalDisplay(city.region, locale)}` : ''}</option>)}</select></label>
-        <button className={`discovery-location ${coordinates ? 'selected' : ''}`} type="button" disabled={loading} onClick={locate} title={locating ? copy.locating : locationAction} aria-describedby={compact ? 'home-location-info' : 'location-info'} aria-label={locating ? copy.locating : copy.nearby} aria-pressed={Boolean(coordinates)}><Icon name="map"/>{locating ? copy.locating : copy.nearby}</button>
+        <button className={`discovery-location ${coordinates ? 'selected' : ''}`} type="button" onClick={locate} title={locating ? copy.locating : locationAction} aria-describedby={compact ? 'home-location-info' : 'location-info'} aria-label={copy.nearby} aria-pressed={Boolean(coordinates)} aria-busy={locating}><Icon name="map"/>{locating ? copy.locating : copy.nearby}</button>
       </div>
       <div className="discovery-shortcuts" aria-label={en ? 'Service shortcuts' : 'Категории услуги'}>{DISCOVERY_SHORTCUTS.map(id => { const item = categoryById(id); return <button key={id} type="button" disabled={loading} className={category === id ? 'selected' : ''} aria-pressed={category === id} onClick={() => chooseCategory(id)}><BusinessCategoryIcon category={id} size={44} eager/>{item[locale]}</button> })}</div>
       <details className="discovery-filters"><summary>{copy.filters}</summary><div className="discovery-refine">

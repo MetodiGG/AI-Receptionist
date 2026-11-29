@@ -4,6 +4,7 @@ import { lstatSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import receipt from './fixtures/homepage-browse-start-approval.json' with { type: 'json' }
 import { publicFirstLoadAllowsFileChange } from './public-first-load-optimization-scope.mjs'
+import { searchLocationContactPriorSource } from './search-location-contact-scope.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -13,7 +14,7 @@ function reviewedFile(path, digest) {
   if (!digest) return false
   try {
     const file = new URL('../' + path, import.meta.url), stat = lstatSync(file)
-    return stat.isFile() && !(stat.mode & 0o111) && sha(readFileSync(file)) === digest
+    return stat.isFile() && !(stat.mode & 0o111) && sha(searchLocationContactPriorSource(path, readFileSync(file))) === digest
   } catch { return false }
 }
 
@@ -24,6 +25,7 @@ export const homepageBrowseStartAllowsPath = path => homepageBrowseStartAllowsFi
 // Historical checks still compare their own original, exact source bytes.
 // Only the reviewed whole-file digest can be rewound; unrelated edits stay visible.
 export function homepageBrowseStartPriorSource(path, source) {
+  source = searchLocationContactPriorSource(path, source)
   if (!Object.hasOwn(receipt.changed, path)) return source
   const { before, after } = receipt.changed[path]
   if (sha(source) !== after) return source

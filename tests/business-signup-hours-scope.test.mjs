@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { lstatSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import receipt from './fixtures/business-signup-hours-approval.json' with { type: 'json' }
+import { SEARCH_LOCATION_CONTACT_BASE, searchLocationContactAllowsPath, searchLocationContactPriorSource } from './search-location-contact-scope.mjs'
 import { SIGNUP_HOURS_BASE, SIGNUP_HOURS_CHANGED, SIGNUP_HOURS_ADDED,
   businessSignupHoursAllowsFileChange, businessSignupHoursAllowsNewFile,
   businessSignupHoursAllowsPath, businessSignupHoursPriorSource } from './business-signup-hours-scope.mjs'
@@ -36,7 +37,7 @@ const reviewFiles = [
 const current = path => {
   const file = new URL(path, cwd), stat = lstatSync(file)
   assert.ok(stat.isFile() && !(stat.mode & 0o111), 'only normal nonexecutable files may be sealed: ' + path)
-  return readFileSync(file)
+  return searchLocationContactPriorSource(path, readFileSync(file))
 }
 
 test('the signup successor seals each reviewed file against the actual Nov 27 deployment and does not include unrelated runtime paths', () => {
@@ -45,6 +46,11 @@ test('the signup successor seals each reviewed file against the actual Nov 27 de
   assert.deepEqual(Object.keys(receipt.added).sort(), [...SIGNUP_HOURS_ADDED].sort())
   const observed = new Set([...paths(git('diff', '--name-only', '--no-renames', '-z', SIGNUP_HOURS_BASE, '--')),
     ...paths(git('ls-files', '--others', '--exclude-standard', '-z'))])
+  const previous = new Set(paths(git('diff', '--name-only', '--no-renames', '-z', SIGNUP_HOURS_BASE, SEARCH_LOCATION_CONTACT_BASE, '--')))
+  for (const path of observed) {
+    if (!previous.has(path) && (path === 'tests/fixtures/search-location-contact-approval.json'
+      || searchLocationContactAllowsPath(path))) observed.delete(path)
+  }
   assert.deepEqual(runtimePaths([...observed]), [...SIGNUP_HOURS_CHANGED, ...SIGNUP_HOURS_ADDED].sort())
   assert.deepEqual([...observed].filter(path => path.startsWith('tests/')).sort(), reviewFiles,
     'only the listed validation tests and exact-source history adapters are included')

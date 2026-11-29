@@ -8,6 +8,7 @@ import receipt from './fixtures/public-first-load-optimization-approval.json' wi
 import { publicFirstLoadAllowsFileChange, publicFirstLoadPriorSource } from './public-first-load-optimization-scope.mjs'
 import { locationActionFitAllowsFileChange } from './public-location-action-fit-scope.mjs'
 import { approvedCatalogueMatches } from './catalogue-only-release-scope.mjs'
+import { searchLocationContactPriorSource } from './search-location-contact-scope.mjs'
 
 test('only image scheduling and native discovery reads change; no new production file, setting, data, design or booking files', async () => {
   const root = fileURLToPath(new URL('../', import.meta.url))
@@ -24,7 +25,7 @@ test('only image scheduling and native discovery reads change; no new production
   for (const [path, { before, after }] of Object.entries(receipt.changed)) {
     const url = new URL('../' + path, import.meta.url), stat = await lstat(url)
     assert.ok(stat.isFile() && !(stat.mode & 0o111), path)
-    const current = await readFile(url), original = git('show', receipt.baseline + ':' + path)
+    const current = searchLocationContactPriorSource(path, await readFile(url)), original = git('show', receipt.baseline + ':' + path)
     assert.equal(sha(original), before, path)
     assert.equal(sha(current), after, path)
     assert.notEqual(before, after, path)

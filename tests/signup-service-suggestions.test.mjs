@@ -59,6 +59,18 @@ test('only revalidated eligible partner titles are emitted from a bounded cached
   assert.deepEqual(await response.json(), { suggestions: ['Уникална обявена услуга'] })
 })
 
+test('the signup suggestion index reuses only current native evidence and rechecks a later hit', async () => {
+  const rows = [partner(['Уникална текуща услуга'])], query = { query: 'ун', locale: 'bg' }
+  let current = true, calls = 0
+  const handler = createSignupServiceSuggestionsHandler({ catalogue: [], now, allowAttempt: async () => true,
+    readPartners: async () => ({ rows, current }), verifyPartners: async () => { calls++; return [] } })
+  assert.deepEqual(await (await handler(request(query))).json(), { suggestions: ['Уникална текуща услуга'] })
+  assert.equal(calls, 0)
+  current = false
+  assert.deepEqual(await (await handler(request(query))).json(), { suggestions: [] })
+  assert.equal(calls, 1)
+})
+
 test('HTTP validation, same-site and rate limits run before any partner lookup; static fallback remains independent', async () => {
   let attempted = 0
   const fallback = createSignupServiceSuggestionsHandler({ catalogue: PUBLIC_CATALOGUE, now,

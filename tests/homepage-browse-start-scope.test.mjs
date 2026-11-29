@@ -8,6 +8,7 @@ import receipt from './fixtures/homepage-browse-start-approval.json' with { type
 import { homepageBrowseStartAllowsFileChange, homepageBrowseStartAllowsNewFile, homepageBrowseStartAllowsPath, homepageBrowseStartPriorSource } from './homepage-browse-start-scope.mjs'
 import { publicFirstLoadAllowsFileChange } from './public-first-load-optimization-scope.mjs'
 import { approvedCatalogueMatches } from './catalogue-only-release-scope.mjs'
+import { searchLocationContactPriorSource } from './search-location-contact-scope.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const git = (...args) => execFileSync('git', args, { cwd: root })
@@ -31,7 +32,7 @@ test('the early homepage browse release can modify only its entry page, client h
     assert.equal(homepageBrowseStartAllowsPath(path), true, path)
   }
   for (const [path, { before, after }] of Object.entries(changed)) {
-    const current = await read(path), original = git('show', baseline + ':' + path)
+    const current = searchLocationContactPriorSource(path, await read(path)), original = git('show', baseline + ':' + path)
     assert.equal(sha(original), before, path)
     assert.equal(sha(current), after, path)
     assert.notEqual(before, after, path)

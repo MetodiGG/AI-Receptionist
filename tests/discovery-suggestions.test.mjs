@@ -5,7 +5,7 @@ import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
 import { approvedCatalogueRecord } from '../lib/discovery/catalogue-policy.mjs'
 import { discoverySuggestions, createDiscoverySuggestionsHandler, parseDiscoverySuggestionInput } from '../lib/discovery/suggestions.mjs'
 import { createSuggestionInteractionCache, validSuggestionResponse } from '../lib/discovery/suggestions-ui.mjs'
-import { PUBLIC_SEARCH_INDEX_FIELDS, completeSearchServices, readPublishedSearchInventory, readPublishedSearchCandidates } from '../lib/discovery/public-search-inventory.mjs'
+import { PUBLIC_SEARCH_INDEX_FIELDS, completeSearchServices, readPublishedSearchInventory, readPublishedSearchCandidates, readPublishedSuggestionInventory } from '../lib/discovery/public-search-inventory.mjs'
 
 const now = () => Date.parse('2026-11-14T12:00:00Z')
 const partner = (patch = {}) => ({ id: '11111111-1111-4111-8111-111111111111', active: true, platform_status: 'enabled', slug: 'qa-real-public-identity', name: 'QA Public Nail Studio', city_ekatte: '68134', city: 'София', neighborhood: 'Манастирски ливади', industry: 'beauty', booking_mode: 'external', services: [{ id: 's1', name: 'Маникюр', category: 'nails', active: true, price: 30, currency: 'EUR' }], ...patch })
@@ -100,6 +100,32 @@ test('stale partner metadata is revalidated and revoked profiles/services cannot
   assert.equal(response.status, 200); assert.deepEqual(ids, [stale.id]); assert.equal(body.total, 0)
 })
 
+test('a single current native snapshot needs no redundant re-read but the following cached request rechecks finalists', async () => {
+  const live = partner({ name: 'Distinct Snapshot Studio' })
+  let calls = 0, verifyCalls = 0
+  const db = createClient('https://fixture.supabase.invalid', 'test-public-placeholder', { global: { fetch: async url => {
+    calls++
+    return Response.json(new URL(url).searchParams.has('id') ? [] : [live])
+  } } })
+  const handler = createDiscoverySuggestionsHandler({ config: { enabled: true }, catalogue: [], now, sofiaOnly: true, allowAttempt: async () => true,
+    readInventory: options => readPublishedSuggestionInventory(db, options),
+    revalidatePartners: async ids => { verifyCalls++; return readPublishedSearchCandidates(db, ids) } })
+  const first = await (await handler(request({ query: 'Distinct Snapshot' }))).json()
+  assert.equal(verifyCalls, 0); assert.equal(calls, 1)
+  assert.ok(flattened(first).some(item => item.id === live.id))
+  const second = await (await handler(request({ query: 'Distinct Snapshot' }))).json()
+  assert.equal(verifyCalls, 1); assert.equal(calls, 2); assert.equal(second.total, 0)
+})
+
+test('warm prepared public catalogue rows still lose an expired offer and any category evidence', () => {
+  const row = SOFIA_CATALOGUE.find(item => item.id === 'sofia-kerelski-manastirski-livadi')
+  const catalogue = Object.freeze([row])
+  assert.ok(flattened(query('Kerelski', { catalogue })).some(item => item.id === row.id))
+  const later = Date.parse(row.verification.validUntil) + 86400000
+  const expired = discoverySuggestions({ catalogue }, { query: 'Kerelski' }, { now: later })
+  assert.equal(expired.total, 0); assert.deepEqual(expired.alternatives, [])
+})
+
 test('emitted business finalists survive bounded fresh revalidation ahead of broad service evidence from forty partners', async () => {
   const partners = Array.from({ length: 40 }, (_, index) => partner({ id: `11111111-1111-4111-8111-${String(index).padStart(12, '0')}`, slug: `qa-public-brand-${index}`, name: index === 39 ? 'А Маникюр · точен публичен финалист' : `Я Маникюр · салон ${String((index * 17) % 40).padStart(2, '0')}` }))
   const finalist = partners.at(-1), requested = []
@@ -147,6 +173,18 @@ test('shared public index uses narrow keyset pages and a bounded short city cach
   assert.doesNotMatch(PUBLIC_SEARCH_INDEX_FIELDS.replace(/\w+:public_profile->\w+|location_kind:public_profile->>location_kind/g, ''), /public_profile/)
   await readPublishedSearchInventory(db, { cityCode: '68134', now: () => time }); assert.equal(calls, 2)
   time = 30001; await readPublishedSearchInventory(db, { cityCode: '68134', now: () => time }); assert.equal(calls, 4)
+})
+
+test('only the initiating suggestion request may reuse a current snapshot; shared or paginated rows must revalidate', async () => {
+  let calls = 0
+  const db = createClient('https://fixture.supabase.invalid', 'test-public-placeholder', { global: { fetch: async () => { calls++; return Response.json([partner()]) } } })
+  const [initiator, coalesced] = await Promise.all([readPublishedSuggestionInventory(db, { cityCode: '68134' }), readPublishedSuggestionInventory(db, { cityCode: '68134' })])
+  assert.equal(calls, 1); assert.equal(initiator.current, true); assert.equal(coalesced.current, false)
+  assert.deepEqual(initiator.rows, coalesced.rows)
+  const page = Array.from({ length: 500 }, (_, index) => partner({ id: `11111111-1111-4111-8111-${String(index).padStart(12, '0')}` }))
+  const paginated = createClient('https://fixture.supabase.invalid', 'test-public-placeholder', { global: { fetch: async url => Response.json(new URL(url).searchParams.has('id') ? [] : page) } })
+  const result = await readPublishedSuggestionInventory(paginated, { cityCode: '68134' })
+  assert.equal(result.rows.length, 500); assert.equal(result.current, false)
 })
 
 test('candidate revalidation accepts only bounded public UUIDs, never raw query/filter expressions', async () => {

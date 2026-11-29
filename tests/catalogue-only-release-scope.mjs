@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { providerRolePhotosAllowsFileChange, providerRolePhotosAllowsNewFile, providerRolePhotosPriorSource } from './provider-role-photo-scope.mjs'
 import { businessOnboardingSofiaAllowsFileChange, businessOnboardingSofiaAllowsNewFile, businessOnboardingSofiaPriorSource } from './business-onboarding-sofia-scope.mjs'
 import { businessSignupHoursAllowsNewFile, businessSignupHoursPriorSource } from './business-signup-hours-scope.mjs'
+import { searchLocationContactAllowsPath, searchLocationContactPriorSource } from './search-location-contact-scope.mjs'
 import { preparedPhotosPriorSource } from './mobile-details-prepared-photos-scope.mjs'
 
 // Immutable verification anchors for the two independent, tested histories.
@@ -42,7 +43,7 @@ function matches(path, hash, mode) {
   try {
     const st = lstatSync(file)
     if (!st.isFile() || (st.mode & 0o111 ? '100755' : '100644') !== mode) return false
-    const bytes = providerRolePhotosPriorSource(path, businessOnboardingSofiaPriorSource(path, readFileSync(file)))
+    const bytes = providerRolePhotosPriorSource(path, businessOnboardingSofiaPriorSource(path, searchLocationContactPriorSource(path, readFileSync(file))))
     return createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex') === hash
   } catch {
     return false
@@ -100,11 +101,11 @@ function onboardingPreimageMatchesSnapshot(path, commit) {
 
 export const publishedBaselineMatches = path => {
   const snapshot = publishedRuntime.get(path)
-  return businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
+  return searchLocationContactAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
     Boolean(snapshot && matches(path, snapshot.hash, snapshot.mode)) || roleMatchedPreimageMatchesSnapshot(path, publishedBaseline) || onboardingPreimageMatchesSnapshot(path, publishedBaseline)
 }
 export const approvedCatalogueMatches = path => {
   const snapshot = approvedCatalogueRuntime.get(path)
-  return businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
+  return searchLocationContactAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
     Boolean(snapshot && matches(path, snapshot.hash, snapshot.mode)) || roleMatchedPreimageMatchesSnapshot(path, verifiedCatalogueTip) || onboardingPreimageMatchesSnapshot(path, verifiedCatalogueTip)
 }

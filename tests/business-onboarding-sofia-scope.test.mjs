@@ -9,6 +9,7 @@ import { businessOnboardingSofiaAllowsFileChange, businessOnboardingSofiaAllowsN
 import { approvedCatalogueMatches, publishedBaselineMatches, verifiedCatalogueTip, publishedBaseline } from './catalogue-only-release-scope.mjs'
 import { preparedPhotosAllowsFileChange, preparedPhotosPriorSource } from './mobile-details-prepared-photos-scope.mjs'
 import { businessSignupHoursAllowsNewFile, businessSignupHoursPredecessorMatches, businessSignupHoursPriorSource } from './business-signup-hours-scope.mjs'
+import { searchLocationContactAllowsPath } from './search-location-contact-scope.mjs'
 
 const cwd = new URL('../', import.meta.url)
 const git = (...args) => execFileSync('git', args, { cwd, maxBuffer: 8 * 1024 * 1024 })
@@ -28,7 +29,8 @@ test('the Sofia onboarding and owner/profile successor seals exactly eleven revi
   const observed = [...new Set([...files(git('diff', '--name-only', '--no-renames', '-z', receipt.baseline, '--')),
     ...files(git('ls-files', '--others', '--exclude-standard', '-z'))])]
     .filter(path => path !== 'node_modules' && !path.startsWith('tests/') && !businessSignupHoursAllowsNewFile(path)
-      && !businessSignupHoursPredecessorMatches(path, receipt.baseline)).sort()
+      && !businessSignupHoursPredecessorMatches(path, receipt.baseline)
+      && (changed.includes(path) || added.includes(path) || !searchLocationContactAllowsPath(path))).sort()
   assert.deepEqual(observed, [...changed, ...added].sort(), 'catalogue facts, image assets, availability, reservations and unrelated settings remain unchanged')
   for (const path of changed) {
     const current = businessSignupHoursPriorSource(path, readFileSync(new URL(path, cwd)))

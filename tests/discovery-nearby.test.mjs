@@ -145,8 +145,8 @@ test('unknown distances and full-precision boundary violations never leak into t
 test('one location label, explicit on/off consent and menu partner access are retained', async () => {
   const ui = await read('components/discovery-search.js')
   assert.equal(DISCOVERY_COPY.bg.nearby, 'Около мен'); assert.doesNotMatch(DISCOVERY_COPY.bg.changeCity, /наблизо|около мен/iu)
-  assert.match(ui, /if \(!automatic && locationEnabled\) \{[\s\S]*?setCoordinates\(null\)/)
-  assert.ok(ui.indexOf('if (!automatic && locationEnabled) {') < ui.indexOf('await locationProvider('))
+  assert.match(ui, /if \(freshDiscoveryLocation\(activePoint\)\) \{[\s\S]*?setCoordinates\(null\)/)
+  assert.ok(ui.indexOf('if (freshDiscoveryLocation(activePoint)) {') < ui.indexOf('await locationProvider('))
   assert.match(ui, /aria-pressed=\{locationEnabled\}/)
   assert.doesNotMatch(ui, /copy\.locationSet|copy\.clearLocation/)
   assert.doesNotMatch(ui, /className="discovery-partner-entry"|DiscoveryHomeBottom/)

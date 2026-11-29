@@ -134,6 +134,7 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
   }, [locale])
 
   function updateBusiness(field, value) {
+    if(error==='BUSINESS_CONTACT_IN_USE'&&(field==='phone'||field==='contact_email'))setError('')
     if (field === 'name' && !pageNonce.current) pageNonce.current = crypto.randomUUID().replace(/-/g, '').slice(0,12)
     if (field === 'default_duration_min') setServices((current) => current.map((service) => service.name.trim() ? service : { ...service, duration_min: value }))
     setBusinessDraft(current=>editOnboardingBusinessDraft(current,{[field]:value,...(field==='name'?{slug:businessPageSlug(value, pageNonce.current)}:{})}))
@@ -226,6 +227,11 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
     goToStep(visibleSteps[displayStep]??step)
   }
 
+  function reportContactConflict() {
+    setError('BUSINESS_CONTACT_IN_USE')
+    goToStep(0)
+  }
+
   async function save() {
     if(lock.current||photosProcessing)return
     for (let index = 0; index < 4; index++) {
@@ -252,6 +258,7 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
           const code=(await response.json().catch(()=>null))?.error?.code
           if(code==='REGISTRATION_SOFIA_ONLY'){setError(APPLICATION_REGION_NOTE[en?'en':'bg']);goToStep(0);return}
           if(code==='BUSINESS_PHOTO_REQUIRED'){setError(en?'Add at least one photo of your business.':'Добави поне една снимка на бизнеса.');goToStep(application?1:0);return}
+          if(code==='BUSINESS_CONTACT_IN_USE'){reportContactConflict();return}
           if(code==='ADDRESS_IN_USE'){renewPageAddress();setError(en?'We refreshed your page link. Press Send for approval again.':'Обновихме линка на страницата ти. Натисни отново „Изпрати за одобрение“.');return}
           const messages={SIGN_IN_REQUIRED:en?'Use a new email and a password of at least 10 characters, or sign in to your existing account first.':'Използвай нов имейл и парола с поне 10 знака, или първо влез в съществуващия си профил.',RATE_LIMITED:en?'Too many attempts. Please try later.':'Твърде много опити. Опитай по-късно.',VALIDATION_ERROR:en?'Check the business and service details. Names must have at least 2 characters.':'Провери данните за бизнеса и услугите. Имената трябва да са поне 2 знака.'}
           setError(messages[code]||(['INVALID_IMAGE','IMAGE_TOO_LARGE'].includes(code)?mediaErrorText(code,locale):(en?'We could not accept the application. Try again later.':'Не успяхме да приемем заявката. Опитай отново по-късно.')));return
@@ -312,6 +319,7 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
     } catch (saveError) {
       if(['IMAGE_PROCESSING_FAILED','SOURCE_IMAGE_TOO_LARGE','INVALID_IMAGE','HEIC_UNSUPPORTED'].includes(saveError.message)){setError(mediaErrorText(saveError.message,locale));return}
       if (createdBusinessId) await supabase.from('businesses').delete().eq('id', createdBusinessId)
+      if(saveError.code==='BZ409'&&saveError.message==='BUSINESS_CONTACT_IN_USE'){reportContactConflict();return}
       const duplicateSlug = saveError.code === '23505'
       if (duplicateSlug) renewPageAddress()
       setError(duplicateSlug
@@ -371,6 +379,7 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
     const hours=periods?.length?periods.map(p=>`${p.open}–${p.close}`).join(', '):(offsite?closedOpeningDays:closedScheduleDays).includes(weekday)?(en?'Closed':'Почивен ден'):''
     return hours?[{weekday,short,hours}]:[]
   })
+  const contactConflict=error==='BUSINESS_CONTACT_IN_USE'
   return (
     <div className={`setup-layout compact-business-setup${application?' signup-flow':''}`}>
       {!application&&progress}
@@ -387,8 +396,9 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
             <div className="form-grid">
               <CatalogueBusinessLookup value={business.name} onChange={value=>updateBusiness('name',value)} cityCode={business.city_ekatte} locale={locale} onSelect={loadCatalogueDraft} loadedName={catalogueLoaded?.name} disabled={saving} autoFocus={!application}/>
               {catalogueLoaded&&<p className="catalogue-loaded full" role="status"><Icon name="check"/>{en?`${catalogueLoaded.count} services loaded.`:`Заредени ${catalogueLoaded.count} услуги.`}</p>}
-              <div className="field"><label htmlFor="business-phone">{en ? 'Phone' : 'Телефон'}{application?' *':''}</label>{application?<div className="signup-phone"><span id="signup-phone-prefix">+359</span><input id="business-phone" className="text-input" aria-describedby="signup-phone-prefix" autoComplete="tel-national" inputMode="tel" value={signupLocalPhone(business.phone)} onChange={event=>{const digits=signupLocalPhone(event.target.value);updateBusiness('phone',digits?'+359'+digits:'')}} placeholder="88 123 4567" maxLength={28} type="tel"/></div>:<input id="business-phone" className="text-input" value={business.phone} onChange={event=>updateBusiness('phone',event.target.value)} placeholder="+359 88 123 4567" type="tel"/>}</div>
-              <div className="field"><label htmlFor="business-email">{en ? 'Booking email' : 'Имейл за резервации'}{application?' *':''}</label><input id="business-email" className="text-input" value={business.contact_email} onChange={(event) => updateBusiness('contact_email', event.target.value)} placeholder="office@business.com" type="email" /></div>
+              {contactConflict&&<p className="form-message full" id="business-contact-conflict" role="alert">{en?'A business already uses this phone number or contact email. Check both or contact GoRez if this is your business.':'Телефонът или контактният имейл вече се използва. Провери и двете или се свържи с GoRez, ако бизнесът е твой.'}</p>}
+              <div className="field"><label htmlFor="business-phone">{en ? 'Phone' : 'Телефон'}{application?' *':''}</label>{application?<div className="signup-phone"><span id="signup-phone-prefix">+359</span><input id="business-phone" className="text-input" aria-describedby={contactConflict?'signup-phone-prefix business-contact-conflict':'signup-phone-prefix'} autoComplete="tel-national" inputMode="tel" value={signupLocalPhone(business.phone)} onChange={event=>{const digits=signupLocalPhone(event.target.value);updateBusiness('phone',digits?'+359'+digits:'')}} placeholder="88 123 4567" maxLength={28} type="tel"/></div>:<input id="business-phone" className="text-input" aria-describedby={contactConflict?'business-contact-conflict':undefined} value={business.phone} onChange={event=>updateBusiness('phone',event.target.value)} placeholder="+359 88 123 4567" type="tel"/>}</div>
+              <div className="field"><label htmlFor="business-email">{en ? 'Booking email' : 'Имейл за резервации'}{application?' *':''}</label><input id="business-email" className="text-input" aria-describedby={contactConflict?'business-contact-conflict':undefined} value={business.contact_email} onChange={(event) => updateBusiness('contact_email', event.target.value)} placeholder="office@business.com" type="email" /></div>
               <div className="field"><label htmlFor="business-industry">{en ? 'Business type' : 'Тип бизнес'}</label><select id="business-industry" className="select-input" value={business.industry} onChange={(event) => updateBusiness('industry', event.target.value)}><option value="beauty">{en ? 'Beauty & salons' : 'Красота и салони'}</option><option value="auto">{en ? 'Auto services & repair shops' : 'Авто услуги и сервизи'}</option><option value="fitness">{en ? 'Sports' : 'Спорт'}</option><option value="education">{en ? 'Education' : 'Обучение'}</option><option value="consulting">{en ? 'Consulting' : 'Консултации'}</option><option value="home_services">{en ? 'Home services' : 'Услуги на адрес'}</option><option value="pets">{en ? 'Pet services' : 'Домашни любимци'}</option><option value="health">{en ? 'Health services' : 'Здравни услуги'}</option><option value="other">{en ? 'Other appointment business' : 'Друг бизнес с часове'}</option></select></div>
               {!application&&<div className="field"><label htmlFor="business-timezone">{en ? 'Time zone' : 'Часова зона'}</label><select id="business-timezone" className="select-input" value={business.timezone} onChange={(event) => updateBusiness('timezone', event.target.value)}><option value="Europe/Sofia">{en ? 'Sofia' : 'София'} (GMT+2/+3)</option><option value="Europe/London">{en ? 'London' : 'Лондон'}</option><option value="Europe/Berlin">{en ? 'Berlin' : 'Берлин'}</option></select></div>}
               <div className="field full"><BusinessLocationFields required neighborhoodRequired cityCode={business.city_ekatte} fixedCityCode={application?SOFIA_CITY_CODE:''} neighborhood={business.neighborhood} onChange={patch=>setBusinessDraft(current=>editOnboardingBusinessDraft(current,patch))} locale={locale} /></div>
@@ -477,7 +487,7 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
             </div>
           )}
 
-          {error && <p className="form-message" role="alert" style={{ marginTop: 20 }}>{error}</p>}
+          {error && !contactConflict && <p className="form-message" role="alert" style={{ marginTop: 20 }}>{error}</p>}
         </div>
         <footer className="wizard-actions">
           <button className="secondary-button" type="button" onClick={() => { setError(''); goToStep(visibleSteps[displayStep-2]??0) }} hidden={application&&step===0} disabled={step === 0 || saving || photosProcessing>0}><Icon name="back" /> {en ? 'Back' : 'Назад'}</button>

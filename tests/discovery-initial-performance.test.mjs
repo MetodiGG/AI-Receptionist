@@ -85,7 +85,7 @@ function fixture(patch = {}, draft = null, { manualFrames = false, initialUrl, r
   new Function('require', 'module', 'exports', 'fetch', 'setTimeout', 'clearTimeout', 'window', 'navigator', 'requestAnimationFrame', 'cancelAnimationFrame', code)(name => name in imports ? imports[name] : name.startsWith('./') ? controls : require(name), module, module.exports,
     (url, init) => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no }); requests.push({ url, init, body: JSON.parse(init.body), reject, respond(value = response(), status = 200) { resolve({ ok: status >= 200 && status < 300, json: async () => value }) } }); return promise },
     (fn, delay) => { const id = ++timerId; timers.set(id, { fn, delay }); return id }, id => timers.delete(id), browser, { geolocation: {} }, fn => { if (!manualFrames) { fn(); return 1 }; const id = ++frameId; frames.set(id, fn); return id }, id => frames.delete(id))
-  const h = harness(module.exports.DiscoverySearch, { home: true, locale: 'bg', locationProvider: () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no }); permission.push({ resolve, reject }); return promise }, ...patch })
+  const h = harness(module.exports.DiscoverySearch, { home: true, locale: 'bg', locationProvider: (_geo, { signal } = {}) => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no }); permission.push({ resolve, reject, signal }); return promise }, ...patch })
   notifyNavigation = () => h.invalidate()
   const f = {
     h, requests, permission, focused, navigations, drafts, analytics, historyCalls,
@@ -105,6 +105,7 @@ function fixture(patch = {}, draft = null, { manualFrames = false, initialUrl, r
     entry() { for (const [id, timer] of [...timers]) if (timer.delay === 0) { timers.delete(id); timer.fn() } h.flush() },
     settleQuery() { for (const [id, timer] of [...timers]) if (timer.delay === 350) { timers.delete(id); timer.fn() } h.flush() },
     focus() { listeners.get('focus')?.(); h.flush() },
+    restorePage() { listeners.get('pageshow')?.(); h.flush() },
     debounce() { f.settleQuery() },
     edit(value) { f.query().props.onChange({ target: { value } }); h.flush() },
     toggle() { const promise = f.location().props.onClick(); h.flush(); return promise },
@@ -452,10 +453,13 @@ test('turning nearby off and unmounting ignore pending grants, without storing o
   try {
     await f.ready(); const pending = f.toggle(); await f.toggle()
     assert.equal(f.location().props['aria-pressed'], false)
+    assert.equal(f.permission.length, 1)
+    assert.equal(f.permission[0].signal.aborted, true)
     f.permission[0].resolve(locatedPoint()); await pending; await f.settle()
     assert.ok(f.requests.every(row => !row.body.coordinates))
   } finally { f.close() }
   const second = fixture(); await second.ready(); const pending = second.toggle(); second.close()
+  assert.equal(second.permission[0].signal.aborted, true)
   second.permission[0].resolve(locatedPoint()); await pending; await second.settle()
   assert.equal(second.requests.length, 1)
 })
@@ -500,6 +504,45 @@ test('foreground expiry clears nearby results and starts a city request, never a
     f.requests[2].respond(response('quiet-city-fallback')); await f.settle()
     assert.equal(f.focused.length, focusedBeforeExpiry, 'background expiry does not scroll or move focus')
   } finally { f.close(); Date.now = realNow }
+})
+
+test('the first explicit retry acts on an expired fix during a city fallback, with or without pageshow', async () => {
+  for (const restore of [true, false]) {
+    const realNow = Date.now
+    let clock = realNow()
+    Date.now = () => clock
+    const f = fixture()
+    try {
+      await f.ready(); const pending = f.toggle()
+      f.permission[0].resolve(locatedPoint()); await pending; await f.settle()
+      f.requests[1].respond(response('old-nearby', { intent: { coordinates: point } })); await f.settle()
+      assert.equal(f.location().props['aria-pressed'], true)
+      clock += 300001
+      if (restore) {
+        f.restorePage()
+        assert.equal(f.permission.length, 1, 'restoring the page never asks for permission')
+        assert.equal(f.control('DiscoveryHomeBusinesses').props.loading, true)
+      }
+      assert.equal(f.location().props.disabled, undefined, 'unrelated search does not disable the map button')
+      const retry = f.toggle()
+      assert.equal(f.permission.length, 2, 'retry invokes the native provider once')
+      assert.equal(f.location().props['aria-pressed'], false, 'not active until the new fix is validated')
+      assert.equal(f.location().props['aria-busy'], true)
+      const fallback = f.requests[2]
+      assert.equal(fallback.body.cityCode, '68134')
+      assert.equal(fallback.body.coordinates, undefined)
+      const fresh = { ...locatedPoint(), longitude: point.longitude + .01 }
+      const origin = { ...point, longitude: fresh.longitude }
+      f.permission[1].resolve(fresh); await retry; await f.settle()
+      assert.equal(f.location().props['aria-pressed'], true)
+      assert.equal(f.location().props['aria-busy'], false)
+      assert.equal(fallback.init.signal.aborted, true)
+      assert.deepEqual(f.requests[3].body.coordinates, origin)
+      f.requests[3].respond(response('refreshed-nearby', { intent: { coordinates: origin } }))
+      fallback.respond(response('obsolete-fallback')); await f.settle()
+      assert.equal(f.control('DiscoveryHomeBusinesses').props.result.results[0].id, 'refreshed-nearby')
+    } finally { f.close(); Date.now = realNow }
+  }
 })
 
 test('a compact control expires its point without a second navigation or permission prompt', async () => {

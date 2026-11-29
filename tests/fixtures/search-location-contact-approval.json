@@ -149,6 +149,10 @@
       "before": "390ea40b50810ca940535fbdf1443f943c786d18aff884fea372a3ac24728464",
       "after": "6da51b81fd652bae6142cf6abd652e13fc77cd378ea7faac4b6fe0994bd4f5d0"
     },
+    "tests/sofia-location-rpc-isolation-scope.test.mjs": {
+      "before": "67f0d2f94aaccff100b259a839f5303ce4816f903b1b5eca0e99224ae507a947",
+      "after": "a27ac36e58218d9a0e7c1e2f2a7e50d5e51d5f75357375f17c86a88f1a211181"
+    },
     "tests/staging-bootstrap.test.mjs": {
       "before": "79a24f073891a1dea1f48ca991c3fd5a0da63e93508bc4bd906fb11963112734",
       "after": "05bda8e59413a084dd271127146344b649afb580deb5da0e4a0341c6b78e2506"

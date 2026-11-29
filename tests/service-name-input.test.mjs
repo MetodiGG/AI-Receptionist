@@ -151,8 +151,22 @@ test('many service rows have unique listbox IDs and helper output is capped at e
 
 test('signup only changes the existing name field and preserves all imported/pricing/duration payload paths', async () => {
   const signup = await readFile(new URL('../components/business-setup.js', import.meta.url), 'utf8')
-  assert.match(signup, /<ServiceNameInput id=\{`service-\$\{index\}`\} className="compact-input" value=\{service.name\} industry=\{business.industry\} locale=\{locale\} disabled=\{saving\} maxLength=\{120\} onChange=\{name => updateList\(setServices, index, 'name', name\)\}/)
+  const publicInput = await readFile(new URL('../components/signup-service-suggestions.js', import.meta.url), 'utf8')
+  assert.match(signup, /application&&<SignupServiceSuggestions\b[^\n]*onAdd=\{addSignupService\}/)
+  const addName = signup.match(/function addSignupService\(name\)\s*\{([\s\S]*?)\n\s*function applyCatalogueDraft/)?.[1]
+  assert.ok(addName, 'public suggestions use an isolated, name-only insertion path')
+  assert.match(addName, /\bif\s*\(free!==-1\)\s*return current\.map\(\(row,i\)=>i===free\?\{\.\.\.row,name\}:row\)/)
+  assert.match(addName, /\{\.\.\.emptyOnboardingService\(\),name\}/)
+  assert.doesNotMatch(addName, /\b(?:price|currency|duration_min|price_details|description)\s*:/)
+  assert.match(signup, /application\?<input id=\{`service-\$\{index\}`\}[^\n]*value=\{service.name\}[^\n]*updateList\(setServices,index,'name',event.target.value\)[^\n]*\/>:<ServiceNameInput[^\n]*updateList\(setServices,index,'name',name\)/)
   assert.match(signup, /function updateList\(setter, index, field, value\)[\s\S]*?\{ \.\.\.row, \[field\]: value \}/)
+  assert.match(signup, /normalizeImportedServices\(draft.services,indexes\)[\s\S]*?setServices\(imported\)/)
+  assert.match(signup, /value=\{service.price\}[^\n]*updateList\(setServices,index,'price',event.target.value\)/)
+  assert.match(signup, /<DurationInput[^\n]*value=\{service.duration_min\}[^\n]*updateList\(setServices,index,'duration_min',value\)/)
+  assert.match(signup, /const payload=JSON.stringify\(\{business:[^\n]*services:servicesForApplication\(services\)/)
+  assert.match(publicInput, /onAdd\?\.\(option.name\)/)
+  assert.match(publicInput, /fetch\('\/api\/public\/signup-service-suggestions',[\s\S]*?JSON.stringify\(\{ query: title, locale \}\)/)
+  assert.doesNotMatch(publicInput, /supabase|localStorage|price:|duration_min:/)
   assert.doesNotMatch(source, /fetch\(|supabase|localStorage|price:|duration_min:/)
 })
 

@@ -30,12 +30,14 @@ test('onboarding has editable integer minutes for both the default and each serv
   assert.match(input, /<datalist id=\{listId\}>/)
   assert.doesNotMatch(input, /<select|Math\.round|parseInt|fetch\(/)
   assert.match(setup, /<DurationInput id="usual-duration"[^>]*value=\{business\.default_duration_min\}/)
-  assert.match(setup, /<DurationInput id=\{`duration-\$\{index\}`\}[^>]*value=\{service\.duration_min\}/)
+  assert.match(setup, /<DurationInput id=\{`duration-\$\{index\}`\}[^>]*value=\{service\.duration_min\}[^>]*=>\s*updateList\(setServices,\s*index,\s*'duration_min',\s*value\)\}[^>]*required=\{!offsite\}/)
   assert.match(setup, /service\.name\.trim\(\) \? service : \{ \.\.\.service, duration_min: value \}/)
   // Both booking modes start without invented prices or durations. The owner
   // can choose exact minutes, or import an evidenced catalogue value.
   assert.match(setup, /useState\(\(\)=>\[emptyOnboardingService\(\)\]\)/)
-  assert.match(setup, /setServices\(\(current\) => current\.length>=40\?current:\[\.\.\.current,emptyOnboardingService\(\)\]\)/)
+  assert.match(setup, /setServices\(\s*current\s*=>\s*current\.length\s*>=\s*40\s*\?\s*current\s*:\s*\[\.\.\.current,\s*emptyOnboardingService\(\)\]\)/)
+  assert.match(setup, /<SignupServiceSuggestions[^\n]*onAdd=\{addSignupService\}/)
+  assert.match(setup, /current\.length\s*<\s*40\s*\?\s*\[\.\.\.current,\s*\{\.\.\.emptyOnboardingService\(\),\s*name\}\]\s*:\s*current/)
   assert.deepEqual(emptyOnboardingService(), { name: '', price: '', duration_min: '' })
 })
 

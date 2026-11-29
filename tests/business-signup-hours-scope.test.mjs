@@ -14,6 +14,7 @@ const sha = source => createHash('sha256').update(source).digest('hex')
 const paths = bytes => bytes.toString('utf8').split('\0').filter(Boolean)
 const runtimePaths = list => list.filter(path => path !== 'node_modules' && !path.startsWith('tests/')).sort()
 const reviewFiles = [
+  'tests/business-application-photo-required.test.mjs',
   'tests/business-onboarding-sofia-scope.mjs',
   'tests/business-onboarding-sofia-scope.test.mjs',
   'tests/business-setup-catalogue.test.mjs',
@@ -23,7 +24,11 @@ const reviewFiles = [
   'tests/discovery-performance-scope.mjs',
   'tests/discovery-performance-scope.test.mjs',
   'tests/fixtures/business-signup-hours-approval.json',
+  'tests/navigation-and-duration.test.mjs',
+  'tests/phone-booking.test.mjs',
   'tests/provider-role-photo-scope.test.mjs',
+  'tests/quick-choice-onboarding.test.mjs',
+  'tests/service-name-input.test.mjs',
   'tests/signup-phone.test.mjs',
   'tests/signup-service-suggestions.test.mjs',
   'tests/signup-weekly-hours.test.mjs',

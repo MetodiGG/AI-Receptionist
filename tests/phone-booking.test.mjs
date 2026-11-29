@@ -43,12 +43,21 @@ test('registration exposes the exact bilingual choice and phone/external checkbo
 test('the new registration offers mutually exclusive booking cards and asks for a direct URL only for external booking',()=>{
  const options={url:'https://example.com/book',consent:false,onChange(){},presentation:'cards'}
  const phone=render(BookingModeFields,{...options,mode:'phone',locale:'bg'})
+ const goRez=render(BookingModeFields,{...options,mode:'gorez',locale:'bg'})
  const external=render(BookingModeFields,{...options,mode:'external',locale:'en'})
- assert.match(phone,/Как приемаш резервации/);assert.match(phone,/По телефон/);assert.match(phone,/През GoRez/)
- assert.equal((phone.match(/type="radio"/g)||[]).length,3)
- assert.equal((phone.match(/checked=""/g)||[]).length,1);assert.doesNotMatch(phone,/type="url"/)
- assert.match(external,/Direct booking page URL/);assert.match(external,/does not sync/)
- assert.equal((external.match(/checked=""/g)||[]).length,1)
+ assert.match(phone,/<legend>Начин на резервация<\/legend>/)
+ assert.match(phone,/<strong>През GoRez<\/strong>/);assert.match(phone,/<strong>Моята страница<\/strong>/);assert.match(phone,/<strong>По телефон<\/strong>/)
+ assert.match(external,/<legend>Booking method<\/legend>/)
+ for(const [html,selected] of [[phone,'По телефон'],[goRez,'През GoRez'],[external,'My booking page']]){
+  const cards=[...html.matchAll(/<label class="booking-mode-choice booking-mode-option">([\s\S]*?)<\/label>/g)].map(([,card])=>card)
+  assert.equal(cards.length,3)
+  const groupNames=cards.map(card=>card.match(/<input\b[^>]*\btype="radio"[^>]*>/)?.[0].match(/\bname="(booking-mode-[^"]+)"/)?.[1])
+  assert.ok(groupNames.every(Boolean));assert.equal(new Set(groupNames).size,1)
+  assert.deepEqual(cards.filter(card=>card.includes('checked=""')).map(card=>card.match(/<strong>([^<]+)<\/strong>/)?.[1]),[selected])
+ }
+ for(const html of [phone,goRez])assert.doesNotMatch(html,/type="url"|href="https:\/\/example\.com\/book"/)
+ assert.match(external,/Direct booking page URL/);assert.match(external,/type="url"/)
+ assert.match(external,/href="https:\/\/example\.com\/book"/);assert.match(external,/does not synchronize its calendar/)
 })
 test('phone public booking action is one safe tel anchor, never a POST/form or fabricated confirmation; preview and bad numbers fail closed',()=>{
  const html=render(OutboundBookingButton,{business,locale:'bg'});assert.match(html,/href="tel:\+359888123456"/);assert.match(html,/<span class="public-action-label">Резервирай<\/span>/);assert.doesNotMatch(html,/<form|<button|method=|eventId|confirmed|потвърден/)

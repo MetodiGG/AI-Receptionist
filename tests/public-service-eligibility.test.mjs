@@ -8,6 +8,7 @@ import { readDirectoryRows } from '../lib/public-directory.mjs'
 import { readBookableBusiness } from '../lib/public-business-query.mjs'
 import { guidedServiceMenu, buildGuidedReply } from '../lib/guided-assistant.mjs'
 import { publicNativeBusinessLocation } from '../lib/native-location-evidence.mjs'
+import { publicPhoneBookingContact } from '../lib/booking-mode.mjs'
 
 const businessId = '6b57b901-acd8-494b-a992-2cec551b4b00'
 const serviceIds = ['a8bfd4a9-1249-4a72-a1d3-5b78edfe2dd5', '146da856-04ad-40d2-8095-cdf34dc65bc6', '76f91048-afae-47ba-8d8b-003a99efe2c7']
@@ -132,7 +133,7 @@ test('native profile DTO filters only presentation; raw getPublicBusiness and ex
   const source = await read('lib/public-booking.js')
   const fn = source.match(/export function toPublicBusiness\(business\) \{[\s\S]*?\n\}/u)?.[0]
   assert.ok(fn)
-  const toPublicBusiness = new Function('visiblePublicServices', 'publicProfileDetails', 'getBusinessPhotos', 'notificationAvailability', 'publicNativeBusinessLocation', 'process', `return (${fn.replace(/^export /, '')})`)(visiblePublicServices, () => ({}), row => row.photos || [], () => ({}), publicNativeBusinessLocation, { env: {} })
+  const toPublicBusiness = new Function('visiblePublicServices', 'publicProfileDetails', 'getBusinessPhotos', 'notificationAvailability', 'publicNativeBusinessLocation', 'publicPhoneBookingContact', 'process', `return (${fn.replace(/^export /, '')})`)(visiblePublicServices, () => ({}), row => row.photos || [], () => ({}), publicNativeBusinessLocation, publicPhoneBookingContact, { env: {} })
   const raw = business(undefined, { contact_email: 'private@example.invalid', privacy_contact_email: 'privacy@example.invalid', email_notifications_enabled: true }), before = JSON.stringify(raw)
   const dto = toPublicBusiness(raw)
   assert.equal(dto.source, 'gorez', 'native profile directions receive an explicit server-derived source')

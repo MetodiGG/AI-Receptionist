@@ -1,0 +1,189 @@
+{
+  "base": "a50c524a0eaab5d8b70f3911fc65294f8f5aaa72",
+  "files": {
+    "app/api/owner/public-profile/route.js": {
+      "before": "70bf88b3ce9d32e84a0980cafa5a05df90f7d8a58d98757186fd36b6faec0174",
+      "after": "0a2628626279f61cf00679419466fccd3e0e6f78fefc0593d17fca0ed542c05a"
+    },
+    "app/api/public/businesses/route.js": {
+      "before": "c05c55e4b62ec36a3cc6d91f10da18bf2cb319cdde0a61addb6e480f961bf207",
+      "after": "9ba6cebbf45a75ea6fda375218bcf0b840b448722e5ba803949f2985f4cce0ab"
+    },
+    "app/business-signup-refresh.css": {
+      "before": "8dd0c03ae6ca15fc7a4ad55a4ebddfb9b96ef9354ef7fa891c3167c5fa0779a0",
+      "after": "2a692285a2f9f7c9de0bfb6bfee58b89c5e7f09112fd51188279634a483166b9"
+    },
+    "components/alternate-booking-phones.js": {
+      "before": null,
+      "after": "e60cdc491aa174e64390dc01178dd8adcf7b962dd1748bd908e6303a75f3db6f"
+    },
+    "components/alternate-booking-phones.module.css": {
+      "before": null,
+      "after": "b985dd6d8bb8998e62014d3ecb1662bb170bee8144db5f8c4601cd19f8014967"
+    },
+    "components/booking-mode-fields.js": {
+      "before": "ce6d9cfd57acd03e437a791438f10aa1e2b0626aa9303c050646eba534b82327",
+      "after": "6926fd0c07f703676e3f42eaf7a14fd64eb595a217e55b15ca411145702a5e74"
+    },
+    "components/business-setup.js": {
+      "before": "90cdcb40da3bdf52ac66bdcfef3e343f13c7be97f87908e5ba18f200c6adabd0",
+      "after": "89760eaa00d477da066380d30234f3130fce752ef3f71bed88beba035a4d6201"
+    },
+    "components/discovery-business-details.js": {
+      "before": "92bcce0485f4ec7c473d70b31c1f3cd122ba46cf028e9c6a2f8a3bdc54ff402b",
+      "after": "a17220294df6cb9e4f87badd0924f2e35442e612bfa8f65013159c5c3d8c35f3"
+    },
+    "components/public-booking-page.js": {
+      "before": "d5c81987bfc961a3d9013608a1cefba194413643ba5ebc5801f69d06f7d10ae6",
+      "after": "134f5ca016b59091d67e7e0d409dc4348fa1c596027ac3be7a7ef5b8167825b5"
+    },
+    "lib/booking-mode.mjs": {
+      "before": "3e81c64e255d738fd9d34e9a6ac348a2bee8e3e474c6960ef41e51f7173d5463",
+      "after": "84cfe55a51fc66f5ddf6342e533f8ef74f6b0d92550438283d76732fcaf4abf3"
+    },
+    "lib/business-application.mjs": {
+      "before": "cf5948e5b4bc11b30e433e25b1989dbe2a46879e42f6d70f43e067aa3933d111",
+      "after": "b9c9cf3b053e45a51262fc5b4b6d66c9cd0cb4f8658eb398e4ffd6f37c73e641"
+    },
+    "lib/business-booking-phones.mjs": {
+      "before": null,
+      "after": "720d63297a6a20926ee7ac481605572117d6e7f2978e7d4361c0b84ee4bd402c"
+    },
+    "lib/business-content.mjs": {
+      "before": "1c6e251bcf7b41231509f53255118bbec3b6dcea47505c93b009af045297ca7a",
+      "after": "6287e39c3a7a1e7b586d42084a643652c883e27cda0b1ad61da5479ac1605405"
+    },
+    "lib/business-profile.mjs": {
+      "before": "cf57d462660aac28e7d6658797184abc8efb650d738e74d78bb49a2a2d77fb13",
+      "after": "9919cf06bf6d8c563323104f3fa9d795a973541a3a2fefc732ba2c42e69fad2f"
+    },
+    "lib/discovery/internal-search.mjs": {
+      "before": "7bd6ff7246fe66bfbc4f272b5eec01247eeb1bb0c960330d499a812047283ad3",
+      "after": "ff8cf9d806b753125da3e185c5baffc36843b028fe9c4875431a7a909b5a4805"
+    },
+    "lib/discovery/public-details.mjs": {
+      "before": "5df97baf6cf0defe8ca8cc2d43b9bc5c2f47606904cc4ceb789ed3aec32b7138",
+      "after": "f43ea5f6398db652b1ca508fac2326067f8341b44795c2d553a43abc4dc5466d"
+    },
+    "lib/discovery/public-search-inventory.mjs": {
+      "before": "4e9a488e50e62cab0c33a0ea3dc58537692adf04d5fbe006a2b5bbd147bfe072",
+      "after": "86e959c480c2a75f174ecdc8a43330728276b8eaf3460dd412a8b1fb64828d9d"
+    },
+    "lib/profile-management.mjs": {
+      "before": "9d1dd54644011c3cddd79e4d1a203290b839ff40709197b384da5bd468dd7706",
+      "after": "7e1579966c501df00d6797ba2f26a3e9290d49980e7ae2038c5f312891e814ac"
+    },
+    "lib/public-booking.js": {
+      "before": "7074339e6bc58f1a910766f2be3937c8c7e40ccc97d0bc68ad846b47c74c71c2",
+      "after": "82a403a11ec5a266251f0b47fc2e84bf515bf02db43b259f26565942d7e3f88c"
+    },
+    "lib/public-directory.mjs": {
+      "before": "0f068782f6823858f5b22f3401e1aed8b4db72c645cb62a266bcd6761ca115d0",
+      "after": "18a06ad7e8c39086ab98f15000866c7259693e4ed9d45f14f295b925eb87b5f9"
+    },
+    "lib/seo-businesses.js": {
+      "before": "9fc2dce01580644d7a443d1f1665262af276a649e81c62d3bbcecbed5c060c1c",
+      "after": "3e3414aceb279877818799ea77ec47954488fd801452f9737b85124b52be6cf5"
+    },
+    "lib/signup-phone.mjs": {
+      "before": "1b50afc68ad0d6bc8f904743b818fbc38fae0f352390f0851b70b842672eac98",
+      "after": "23d40e44c1b03f56817f89c276678cc4fa4ab83f0348c59d4f0f4ac7ee07465b"
+    },
+    "tests/booking-month-integration.test.mjs": {
+      "before": "bbf2e03f5bc762b329708edc38accafa20a28d0d09be01dec1f8a0b9dbb385c6",
+      "after": "4cc5f8634aa64c9dfadb89cc9f2093e3b97f35389620b40f8fe6251db4986a6a"
+    },
+    "tests/business-booking-phones.test.mjs": {
+      "before": null,
+      "after": "b63efb72f5e09565738893ba869a98bd5f5f840d1cc72b49f61a1037df718e09"
+    },
+    "tests/business-directions-ui.test.mjs": {
+      "before": "b0e85c8e0719233cd96a71a7d98505f5d10917a330f34abd1a7aceb11ae11661",
+      "after": "e41e84a2ea6e0901b190aee2bc2b91ad71a3353cbb709e2fb1a5a52be8326254"
+    },
+    "tests/business-onboarding-sofia-scope.test.mjs": {
+      "before": "821698329086aff6c97a125a8eae7b047bc14ce187e19c20877ab9d5989cb924",
+      "after": "4a41a2cc0950e8f93a5c3ddd6b4f1dd15418a297f9579028b4fb3435b11b4b63"
+    },
+    "tests/business-setup-catalogue.test.mjs": {
+      "before": "723ab915d8d06d3e28d2079117819d4861d1c792b3b7697d123f4a4ab05afecd",
+      "after": "768b8b1d1e0eebace6872e743b8915ff9074ec5974667173327907fd1d71ccaa"
+    },
+    "tests/business-signup-hours-scope.mjs": {
+      "before": "b1779f0c30494ecdafc17c030287ee86cc9d21f684ff4c23d097188bd6647c55",
+      "after": "2ef220e4130a16bdc8bd13a561e2c3d986943fcfb199fa041287a9fe16d62e66"
+    },
+    "tests/business-signup-hours-scope.test.mjs": {
+      "before": "b0f36cc4f8c6fa460239a20b580708211da7ba27b25b8eb4d302fcd3d8daf19c",
+      "after": "daf1ca6912809463ef29c7f20b43efa3530aa46794044e4836e958c20b7c47fb"
+    },
+    "tests/catalogue-only-release-scope.mjs": {
+      "before": "515e2c7275b62f2c9a4e7225cc7a79638a607fbe8942511f025d50835a63f448",
+      "after": "9c48b41b873c56573bcf8412d51749ca30f930862d96c1aa7fae4ba3d1bb4a44"
+    },
+    "tests/discovery-details-compact-ui.test.mjs": {
+      "before": "894d18c19ed711a13907f2e285e364f1592d12a9b4a18d690a16da98d735b0c9",
+      "after": "352b3103e61fbafe50ab6b290ad010ca3b0169982a11813e610007dc78a89599"
+    },
+    "tests/discovery-performance-scope.mjs": {
+      "before": "7dc1d52eb6dc258854c1b72fcebde8f194835f53dbf447e7f3d46e5064f640aa",
+      "after": "d262e66c875d3d3232954db09b5bad671f888011cb0c4ab6d75747546a14fc4b"
+    },
+    "tests/discovery-performance-scope.test.mjs": {
+      "before": "d1af0e1417bbe6a099417d6351d4e2d72c7e2b1a29a975756bba2ea4e31f7b32",
+      "after": "ad5381933751d194488455bca1b99fe0e28297fe2047f8e6934ffe4ac1fa2b2b"
+    },
+    "tests/discovery-services-prices-split.test.mjs": {
+      "before": "b243045fbf2bc5e15a3309b03baddf06bf236bbb204ed73e5e446732100d5150",
+      "after": "f26215f9b459d5c7c101c11640090cc94822f62e29bbb5a58532276fb984578c"
+    },
+    "tests/helpers/alternate-booking-phones.mjs": {
+      "before": null,
+      "after": "a4692ba9dbc16818b5eb82dfbc6e046d7f380b9646c650bda23f7f393680c531"
+    },
+    "tests/phone-booking-database.test.mjs": {
+      "before": "3063bfbd2d418303ffc6b10b60330d60d21cbb2c1c2a5a4c0f5bb080cb93aeb1",
+      "after": "ef232a33bd2b8ee4189155251f15bfdea6231040efcf7ae83a60fe6cf230129a"
+    },
+    "tests/provider-role-photo-scope.test.mjs": {
+      "before": "9aab932a3e9f8bd809a2b8a2d152c6af3d1f0bfc738e614c907744508dd5a19f",
+      "after": "ce83064785ab9fff719b944d8c2ee349b9b64d97ef08a680754162764b08b9bd"
+    },
+    "tests/public-booking-phones.test.mjs": {
+      "before": null,
+      "after": "779db9b124760ae7ac4e1228339ea07f80c456436cc48c9670f783046e34469e"
+    },
+    "tests/public-first-load-optimization-scope.mjs": {
+      "before": "6f3406f9f09f261b5bd19aa9f35ce8a8126e3bd7290b65cf4895a4619b5e40bc",
+      "after": "018c0f6506811747b965373940be3fe29b617106e8008ab42defcaa3d5669ba6"
+    },
+    "tests/public-first-load-optimization-scope.test.mjs": {
+      "before": "cabeb47dfdc1e87487ad7de0b2a0b1e4e7a77ceca50e89e3d9e076c8ed28dcb4",
+      "after": "e7f284025c66c34bec7c37957c597eac81ec70b59c6e9a93db74b4fd3d4712c9"
+    },
+    "tests/public-service-eligibility.test.mjs": {
+      "before": "444ded187c6a0975769882d1f59fbadbc48656e3b0e7d8d4049748a854fcc5fc",
+      "after": "7c8a5858fecf7facf1a5cfd0fe8e4b8308a3063b7a7c53cd3c10cd630b96be6a"
+    },
+    "tests/service-text-layout.test.mjs": {
+      "before": "867978bcc64a677ee509f7ab3d07d2e52ecaa45a3a6c7e9f8bc583c608b55924",
+      "after": "772acd6751c37892e9b2746e7146c55636a2b8340731e107e781441d4d20e9ae"
+    },
+    "tests/signup-booking-phone-fields.test.mjs": {
+      "before": null,
+      "after": "839fc62861633a6a73c9ef19199a8bb820082d980dff1895be4aba6718d4d8da"
+    },
+    "tests/signup-booking-phones-scope.mjs": {
+      "before": null,
+      "after": "1dd3a8f6bd1d3dc47d43706bbb35b5edccd0a50d526e7c06ac94f38e50d1e3f1"
+    },
+    "tests/signup-booking-phones-scope.test.mjs": {
+      "before": null,
+      "after": "dbe4150fa8665e399081915c5497c10a3cc6da6cf929a0d92ee47f87292a2f43"
+    },
+    "tests/text-query-security.test.mjs": {
+      "before": "4a1baaae52996adec042cca89c37d3b31dbd5bea0604c0891544419399dfdf13",
+      "after": "c8d7eefac9525b2ab0806282358f33443c0f27afa0d0488fc0822bd00385aa0e"
+    }
+  }
+}

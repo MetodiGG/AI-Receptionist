@@ -171,5 +171,6 @@ test('production review/profile adapters retain fixed RPC and tenancy query boun
   assert.match(reviews, /reviewAdminCursorFilter\(\{ before, id \}\)/)
   assert.match(reviews, /\.rpc\('moderate_booking_review', \{ p_id: body\.id, p_actor: actor, p_status: body\.status, p_revision: body\.revision, p_reason: body\.reason \}\)/)
   assert.match(profile, /\.update\(patch\)\.eq\('id', id\)\.eq\('owner_id', owner\)/)
-  assert.match(profile, /\.select\('id'\)\.eq\('id', id\)\.eq\('owner_id', owner\)/)
+  assert.match(profile, /\.select\('public_profile'\)\.eq\('id', id\)\.eq\('owner_id', owner\)/)
+  assert.match(profile, /\.select\('id'\)\.eq\('id', id\)\.eq\('owner_id', user\.id\)/)
 })

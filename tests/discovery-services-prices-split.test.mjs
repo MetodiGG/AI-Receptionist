@@ -1,4 +1,5 @@
 import { loadPublicServiceMenu } from './helpers/public-service-menu.mjs'
+import { loadAlternateBookingPhones } from './helpers/alternate-booking-phones.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
@@ -23,6 +24,7 @@ const filename = 'components/discovery-business-details.js'
 const { code } = await transform(await readFile(new URL(`../${filename}`, import.meta.url), 'utf8'), { filename, jsc: { parser: { syntax: 'ecmascript', jsx: true }, transform: { react: { runtime: 'automatic' } } }, module: { type: 'commonjs' } })
 const Empty = () => null
 const stubs = {
+  './alternate-booking-phones': await loadAlternateBookingPhones(),
   react: { ...React, useState: value => [value, () => {}], useId: () => id, useRef: value => ({ current: value }), useEffect() {} },
   './brand-loading': { BrandLoading: Empty }, './icon': { Icon: Empty }, './business-photo-gallery': { BusinessPhotoGallery: Empty }, './business-cover-photo': { BusinessCoverPhoto: Empty },
   './service-thumbnail': { ServiceThumbnail: ({ service, size }) => React.createElement('img', { src: '/service-photos/test.webp', alt: service.name, 'data-size': size }) },

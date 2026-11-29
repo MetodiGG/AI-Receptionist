@@ -1,4 +1,5 @@
 import { loadPublicServiceMenu } from './helpers/public-service-menu.mjs'
+import { loadAlternateBookingPhones } from './helpers/alternate-booking-phones.mjs'
 import * as brandLoading from './helpers/brand-loading.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
@@ -33,6 +34,7 @@ const thumbnail = ({ service, size }) => React.createElement('span', { className
 const publicServiceMenu = await loadPublicServiceMenu({ ServiceThumbnail: thumbnail })
 const link = { __esModule: true, default: ({ children, href }) => React.createElement('a', { href }, children) }
 const shared = {
+  './alternate-booking-phones': await loadAlternateBookingPhones(),
   './booking-button-content': bookingButtonContent,
   './icon': { Icon: ({ name }) => React.createElement('svg', { 'aria-hidden': true, 'data-icon': name }) },
   './business-photo-gallery': { BusinessPhotoGallery: Empty },

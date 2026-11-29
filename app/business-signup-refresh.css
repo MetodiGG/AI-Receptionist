@@ -166,6 +166,26 @@ html[data-theme="dark"] .signup-flow :is(.onboarding-extra > summary,.service-pr
 .signup-flow .booking-mode-option .signup-choice-copy { min-width:0; gap:2px; }
 .signup-flow .booking-mode-option .signup-choice-copy small { font-size:12px; }
 .signup-flow .booking-mode-option input { width:16px; height:16px; }
+.signup-flow .booking-mode-cards .signup-booking-phones {
+  display:grid; gap:10px; min-width:0; margin-top:10px; padding:12px; border:1px solid var(--signup-edge); border-radius:12px;
+  background:linear-gradient(130deg,var(--signup-surface),var(--signup-tint)); color:var(--signup-ink);
+}
+.signup-flow .booking-mode-cards .signup-booking-phones h3 { display:flex; align-items:center; gap:8px; margin:0; color:var(--signup-ink); font-size:17px; line-height:1.2; }
+.signup-flow .signup-booking-phones :is(h3,button) svg { width:17px; height:17px; flex:none; color:var(--signup-accent); }
+.business-onboarding .signup-flow .booking-mode-cards .signup-booking-phones p { margin:0; color:var(--signup-quiet); font-size:13px; line-height:1.4; }
+.signup-flow .signup-booking-phone-row { display:grid; grid-template-columns:minmax(0,1fr); gap:4px 8px; align-items:end; min-width:0; }
+.signup-flow .signup-booking-phone-row[data-extra] { grid-template-columns:minmax(0,1fr) 44px; }
+.business-onboarding .signup-flow .booking-mode-cards .signup-booking-phone-row > label { grid-column:1/-1; display:block; margin:0; color:var(--signup-ink); font-size:13px; font-weight:680; }
+.signup-flow .signup-booking-phone-row input { min-height:44px; font-size:16px; font-variant-numeric:tabular-nums; }
+.signup-flow .signup-booking-phone-row input[aria-invalid=true] { border-color:var(--signup-accent); }
+.signup-flow :is(.signup-booking-phone-add,.signup-booking-phone-remove) {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; min-width:44px; padding:6px 10px;
+  border:1px solid var(--signup-edge); border-radius:9px; background:var(--signup-surface); color:var(--signup-accent); font-size:14px; font-weight:700;
+}
+.signup-flow .signup-booking-phone-add { justify-self:start; }
+.signup-flow :is(.signup-booking-phone-add,.signup-booking-phone-remove):focus-visible { outline:2px solid var(--signup-accent); outline-offset:2px; }
+.business-onboarding .signup-flow .booking-mode-cards .signup-booking-phones p.signup-booking-phone-error { border-inline-start:2px solid var(--signup-accent); padding-inline-start:8px; color:var(--signup-accent); }
+.signup-flow .signup-review-booking-phones { list-style:none; margin:4px 0; padding:0; color:var(--signup-quiet); font-size:13px; font-variant-numeric:tabular-nums; }
 .signup-flow .signup-step-workspace { display:grid; gap:12px; align-items:start; container:signup-workspace / inline-size; }
 .signup-flow :is(.signup-hours-panel,.signup-service-panel) { min-width:0; padding:12px; border:1px solid var(--signup-edge); border-radius:16px; background:var(--signup-surface); }
 .signup-flow :is(.signup-hours-panel,.signup-service-panel) h3 { margin:0 0 10px; color:var(--signup-ink); font-size:18px; font-weight:790; letter-spacing:-.025em; line-height:1.2; }

@@ -5,6 +5,7 @@ import { PGlite } from '@electric-sql/pglite'
 import { btree_gist } from '@electric-sql/pglite/contrib/btree_gist'
 import { buildStagingBootstrap,STAGING_PROJECT_REF } from '../scripts/prepare-staging.mjs'
 import { emptyOpeningHours,safeBookingPhone } from '../lib/booking-mode.mjs'
+import { applicationRecord,businessApplicationSchema } from '../lib/business-application.mjs'
 const owner='20000000-0000-4000-8000-000000000001',admin='20000000-0000-4000-8000-000000000002',other='20000000-0000-4000-8000-000000000003'
 let db,legacy,legacyBefore
 const rows=async(sql,args=[])=>(await db.query(sql,args)).rows
@@ -43,6 +44,22 @@ test('phone application needs no staff or calendar, retains real pricing and rem
 test('malformed phone applications roll back atomically, including invalid metadata and cross-account identity',async()=>{
  await reset();for(const patch of [{business:{...input().business,phone:'*1234567#'}},{services:[]},{staff:null},{hours:null},{services:[{name:'Invalid range',price:20,price_details:{kind:'range',maximum:10}}]},{email:'other@example.com'}])await assert.rejects(submit({...input(),...patch}))
  assert.equal((await rows('select count(*)::int n from businesses'))[0].n,0);assert.equal((await rows('select count(*)::int n from partner_leads'))[0].n,0)
+})
+test('the existing phone signup RPC persists dedicated booking numbers in order without replacing the business or lead contact', async () => {
+ await reset()
+ const { city: _city, ...business } = input().business
+ const application = businessApplicationSchema.parse({
+  business: { ...business, neighborhood: 'Център', booking_phones: ['0888 12 12 12', '+359879131313', '00359888141414'], public_profile: { description: { bg: 'Офлайн пример', en: '' } } },
+  services: input().services, staff: [], schedule: [], account: { email: 'owner@example.com', password: 'offline-fixture-only' }, locale: 'bg', consent: true, company: '',
+ })
+ const bid = await submit(applicationRecord(application))
+ const [saved] = await rows('select phone,booking_mode,platform_status,public_profile from businesses where id=$1', [bid])
+ assert.equal(saved.phone, business.phone);assert.equal(saved.booking_mode, 'phone');assert.equal(saved.platform_status, 'pending')
+ assert.deepEqual(saved.public_profile.booking_phones, ['+359888121212', '+359879131313', '+359888141414'])
+ assert.equal(saved.public_profile.description.bg, 'Офлайн пример')
+ assert.equal((await rows('select phone from partner_leads where business_id=$1',[bid]))[0].phone, business.phone)
+ for (const table of ['appointments','customers','working_hours'])
+  assert.equal((await rows(`select count(*)::int n from ${table} where business_id=$1`, [bid]))[0].n, 0)
 })
 test('phone moderation preserves owner activation, confirmation, revision and archive guards',async()=>{
  await reset();await db.query('update auth.users set email_confirmed_at=null where id=$1',[owner]);const bid=await submit(input(),true)

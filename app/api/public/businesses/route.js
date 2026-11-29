@@ -8,6 +8,7 @@ import { getBusinessPhotos } from '../../../../lib/business-photos.mjs'
 import { readDirectoryRows } from '../../../../lib/public-directory.mjs'
 import { publicNativeBusinessLocation } from '../../../../lib/native-location-evidence.mjs'
 import { presentPublicBusiness } from '../../../../lib/locale/public-content-server.mjs'
+import { publicPhoneBookingContact } from '../../../../lib/booking-mode.mjs'
 
 export async function GET(request) {
   const timing = createServerTiming()
@@ -29,6 +30,7 @@ export async function GET(request) {
       city_ekatte: business.city_ekatte, city: business.city, neighborhood: business.neighborhood,
       ...publicNativeBusinessLocation(business),
       phone: business.phone,
+      ...publicPhoneBookingContact(business),
       industry: resolvePublicIndustry(business),
       theme_color: business.theme_color,
       photos: getBusinessPhotos(business),

@@ -152,6 +152,10 @@ function chooseBookingMode(h,mode) {
   assert.ok(booking,'the booking mode control must appear in this step')
   booking.props.onChange({mode,...(mode==='external'?{url:'https://owner.example.com/book',consent:true}:{consent:false})}); h.render()
 }
+function setBookingPhones(h,values) {
+  h.control('BookingModeFields').props.bookingPhones.onChange(values)
+  h.render()
+}
 function advanceToReview(h,{alreadyOnServices=false}={}) {
   if (!alreadyOnServices) h.next()
   assert.ok(h.field('service-0'), 'services step')
@@ -223,7 +227,9 @@ for(const mode of ['external','phone'])test(`public ${mode}: services step requi
   const h=harness()
   accept(h,candidate())
   addRequiredBusinessFields(h);h.next()
-  chooseBookingMode(h,mode);h.next()
+  chooseBookingMode(h,mode)
+  if(mode==='phone')setBookingPhones(h,['887654321'])
+  h.next()
   assert.ok(h.field('service-0'))
   assert.equal(h.find(node=>node.props.className==='review-grid').length,0)
   assert.match(h.find(node=>node.props.role==='alert')[0].props.children,/at least one photo/i)
@@ -605,8 +611,48 @@ test('phone registration skips staff/calendar setup and posts actual imported pr
  globalThis.fetch=async(url,init)=>{assert.equal(url,'/api/public/business-applications');calls.push(init);return{ok:true,json:async()=>({photos:{requested:1,saved:1}})}}
  try{
   const h=harness({preview:false});accept(h,candidate('Phone catalogue fixture',{},[{name:'Known price service',price:'25.00',duration_min:'',currency:'EUR',price_details:{kind:'from'},description:'Actual price conditions.'}]));addRequiredBusinessFields(h)
-  h.next();chooseBookingMode(h,'phone');addRequiredPhoto(h);assert.ok(h.field('service-0'));assert.equal(h.field('price-0').props.value,'25.00')
+  h.next();chooseBookingMode(h,'phone');setBookingPhones(h,['0882 555 444','00359 883 555 444','+359 884 555 444'])
+  addRequiredPhoto(h);assert.ok(h.field('service-0'));assert.equal(h.field('price-0').props.value,'25.00')
   assert.equal(h.control('DurationInput').props.required,false);assert.equal(h.control('SignupWeeklyHours').props.kind,'opening-hours');h.next();assert.ok(h.find(node=>node.props.className==='review-grid').length,'go directly from services to review');assert.equal(h.control('WeeklyScheduleFields'),undefined);assert.equal(h.control('OpeningHoursEditor'),undefined)
   checkConsents(h);await save(h);assert.equal(calls.length,1);const payload=JSON.parse(calls[0].body.get('payload'));assert.equal(payload.business.booking_mode,'phone');assert.deepEqual(payload.staff,[]);assert.deepEqual(payload.schedule,[]);assert.equal(payload.services[0].price,'25.00');assert.equal(payload.services[0].duration_min,null);assert.deepEqual(payload.services[0].price_details,{kind:'from'});assert.equal(businessApplicationSchema.safeParse(payload).success,true)
+  assert.equal(payload.business.phone,'+359881111111','contact phone remains independent')
+  const expected=['+359882555444','+359883555444','+359884555444']
+  assert.deepEqual(payload.business.booking_phones,expected)
+  const review=h.find(node=>node.props.className==='signup-review-booking-phones')[0]
+  assert.deepEqual(review.props.children.map(node=>node.props.children),expected)
  }finally{globalThis.fetch=previousFetch}
+})
+
+test('phone signup blocks missing and duplicate reservation numbers without replacing the contact phone',()=>{
+  const h=harness({locale:'bg'})
+  accept(h,candidate());addRequiredBusinessFields(h);h.next()
+  chooseBookingMode(h,'phone');addRequiredPhoto(h)
+  assert.deepEqual(h.control('BookingModeFields').props.bookingPhones.values,[''],'do not silently publish the separate contact phone as the booking number')
+  h.next()
+  assert.deepEqual(h.control('BookingModeFields').props.bookingPhones.issue,{problem:'primary',index:0})
+  setBookingPhones(h,['0887 654 321','+359 887 654 321',''])
+  h.next()
+  assert.deepEqual(h.control('BookingModeFields').props.bookingPhones.issue,{problem:'duplicate',index:1})
+  assert.equal(h.find(node=>node.props.className==='review-grid').length,0)
+  assert.equal(h.find(node=>node.props.role==='alert').length,0,'the phone panel owns the inline error')
+  setBookingPhones(h,['0887 654 321','',''])
+  assert.equal(h.control('BookingModeFields').props.bookingPhones.issue,null)
+  h.next()
+  assert.equal(h.find(node=>node.props.className==='review-grid').length,1,'blank optional rows are not submitted')
+  h.dispose()
+})
+
+test('phone draft survives a mode change but a different booking method does not send it',async()=>{
+  const h=harness()
+  accept(h,candidate());addRequiredBusinessFields(h);h.next()
+  chooseBookingMode(h,'phone')
+  const values=['883555444','881555444']
+  setBookingPhones(h,values)
+  chooseBookingMode(h,'external');chooseBookingMode(h,'phone')
+  assert.deepEqual(h.control('BookingModeFields').props.bookingPhones.values,values)
+  chooseBookingMode(h,'external');addRequiredPhoto(h);h.next();checkConsents(h);await save(h)
+  assert.equal(h.completed.length,1)
+  assert.equal(h.completed[0].business.booking_mode,'external')
+  assert.equal(Object.hasOwn(h.completed[0].business,'booking_phones'),false)
+  h.dispose()
 })

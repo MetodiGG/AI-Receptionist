@@ -28,6 +28,7 @@ import { BusinessReviews, useBusinessReviews } from './business-reviews'
 import { isExternalBooking, isPhoneBooking, safeBookingPhone } from '../lib/booking-mode.mjs'
 import { eligibleProfileStaff, profileBookingContextKey, profileServicePrice, scrollToProfileBooking } from '../lib/business-profile-ui.mjs'
 import { OutboundBookingButton } from './outbound-booking-button'
+import { AlternateBookingPhones } from './alternate-booking-phones'
 import { ProfileViewTracker } from './profile-view-tracker'
 import { ServiceThumbnail } from './service-thumbnail'
 import { BookingCalendarIcon } from './booking-button-content'
@@ -65,7 +66,7 @@ function ExternalBookingPanel({business,locale,preview=false,serviceId='',assist
 
 function PhoneBookingPanel({business,locale,preview=false,serviceId=''}) {
  const en=locale==='en',service=business.services.find(item=>item.id===serviceId)
- return <section className="external-booking-panel booking-card" aria-labelledby="phone-booking-title"><h2 id="phone-booking-title">{en?'Arrange an appointment by phone':'Уговори час по телефон'}</h2>{service&&<p className="profile-selected-service"><strong>{serviceDisplayName(service, locale)}</strong><span>{profileServicePrice(service,locale)}</span></p>}<p>{en?'Call the business to agree on a suitable time. GoRez does not confirm phone appointments.':'Обади се на бизнеса, за да уговориш удобен час. GoRez не потвърждава телефонни резервации.'}</p><OutboundBookingButton business={business} locale={locale} disabled={preview}>{en?'Book':'Резервирай'}</OutboundBookingButton></section>
+ return <section className="external-booking-panel booking-card" aria-labelledby="phone-booking-title"><h2 id="phone-booking-title">{en?'Arrange an appointment by phone':'Уговори час по телефон'}</h2>{service&&<p className="profile-selected-service"><strong>{serviceDisplayName(service, locale)}</strong><span>{profileServicePrice(service,locale)}</span></p>}<p>{en?'Call the business to agree on a suitable time. GoRez does not confirm phone appointments.':'Обади се на бизнеса, за да уговориш удобен час. GoRez не потвърждава телефонни резервации.'}</p><OutboundBookingButton business={business} locale={locale} disabled={preview}>{en?'Book':'Резервирай'}</OutboundBookingButton><AlternateBookingPhones business={business} locale={locale} preview={preview}/></section>
 }
 
 function BookingPanel({ business, locale, ref, onServiceChange, onBusyChange, active = true, preview = false, previewCalendarScenario = 'normal' }) {

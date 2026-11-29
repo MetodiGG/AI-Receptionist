@@ -14,6 +14,7 @@ import { isCataloguePhotoSource } from '../lib/catalogue-photo-view.mjs'
 import { DISCOVERY_COPY } from '../lib/discovery/copy.mjs'
 import { needsBusinessDetails, startBusinessDetailsRequest } from '../lib/discovery/detail-request.mjs'
 import { businessCoverPhotoSources } from '../lib/public-business-cover-photo.mjs'
+import { AlternateBookingPhones } from './alternate-booking-phones'
 
 export function DiscoveryBusinessDetails({ row, locale = 'bg', preview = false, initialRequest = null, onClose, triggerRef, actions }) {
   const copy = DISCOVERY_COPY[locale] || DISCOVERY_COPY.bg, dialog = useRef(null), id = useId()
@@ -92,6 +93,7 @@ export function DiscoveryBusinessDetails({ row, locale = 'bg', preview = false, 
         </details>
       </section>
       {business.address && <section className="business-details-address" aria-labelledby={`${id}-address`}><h3 id={`${id}-address`}>{copy.addressLabel}</h3><p>{businessDisplayAddress(business, locale)}</p></section>}
+      {full?.source === 'gorez' && <AlternateBookingPhones business={full} locale={locale} preview={preview}/>}
     </>}
     {status === 'ready' && <footer>{typeof actions === 'function' ? actions(business) : actions}</footer>}
   </dialog>

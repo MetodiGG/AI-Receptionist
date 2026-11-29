@@ -1,4 +1,5 @@
 import { loadPublicServiceMenu } from './helpers/public-service-menu.mjs'
+import { loadAlternateBookingPhones } from './helpers/alternate-booking-phones.mjs'
 import assert from 'node:assert/strict'
 import * as brandLoading from './helpers/brand-loading.mjs'
 import test from 'node:test'
@@ -13,6 +14,7 @@ import * as cataloguePhotos from '../lib/catalogue-photo-view.mjs'
 import { DISCOVERY_COPY } from '../lib/discovery/copy.mjs'
 
 const publicServiceMenu = await loadPublicServiceMenu()
+const alternateBookingPhones = await loadAlternateBookingPhones()
 
 const require = createRequire(import.meta.url)
 const { loadBindings, transform } = require('next/dist/build/swc')
@@ -32,6 +34,7 @@ function renderDetailsState({ row, full = null, status, locale = 'bg', actions }
   let stateIndex = 0
   const states = [full, status, 0]
   const stubs = {
+    './alternate-booking-phones': alternateBookingPhones,
     react: {
       ...React,
       useState: () => {

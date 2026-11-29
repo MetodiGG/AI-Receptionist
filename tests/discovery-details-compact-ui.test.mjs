@@ -1,4 +1,5 @@
 import { loadPublicServiceMenu } from './helpers/public-service-menu.mjs'
+import { loadAlternateBookingPhones } from './helpers/alternate-booking-phones.mjs'
 import * as brandLoading from './helpers/brand-loading.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
@@ -14,6 +15,7 @@ import { DISCOVERY_COPY } from '../lib/discovery/copy.mjs'
 import { businessDisplayAddress } from '../lib/locale/public-content.mjs'
 
 const publicServiceMenu = await loadPublicServiceMenu({ ServiceThumbnail: () => React.createElement('span', { 'data-service-thumbnail': true }) })
+const alternateBookingPhones = await loadAlternateBookingPhones()
 
 const require = createRequire(import.meta.url)
 const { loadBindings, transform } = require('next/dist/build/swc')
@@ -33,6 +35,7 @@ function renderDetails({ row, full = null, locale = 'bg', status = 'ready', acti
   const states = [full, status, 0]
   let stateIndex = 0, photoNoteCalls = 0
   const stubs = {
+    './alternate-booking-phones': alternateBookingPhones,
     react: {
       ...React,
       useState: () => {
@@ -77,6 +80,19 @@ function elements(node, predicate, result = []) {
   }
   return result
 }
+
+test('customer details show only alternative telephone links supplied by the fresh phone-booking profile', () => {
+  const staleNumbers = ['+359888310001', '+359888310002']
+  const newNumbers = ['+359888310003', '+359888310004', '+359888310005']
+  const row = { ...preview('gorez'), booking_mode: 'phone', phone: staleNumbers[0], booking_phones: staleNumbers }
+  for (const status of ['loading', 'missing', 'error']) assert.doesNotMatch(renderDetails({ row, status }).html, /tel:/u)
+  const fresh = { ...freshDetails(row), booking_mode: 'phone', phone: newNumbers[0], booking_phones: newNumbers }
+  const rendered = renderDetails({ row, full: fresh }).html
+  assert.deepEqual([...rendered.matchAll(/href="tel:([^"]+)"/gu)].map(([, value]) => value), newNumbers.slice(1))
+  const { booking_phones: _numbers, ...onlyOne } = fresh
+  assert.doesNotMatch(renderDetails({ row, full: onlyOne }).html, /tel:/u)
+})
+
 const hasClass = (node, name) => String(node.props.className || '').split(/\s+/).includes(name)
 const preview = source => ({
   id: source === 'catalogue' ? 'sofia-compact-details-fixture' : '10000000-0000-4000-8000-000000000001',

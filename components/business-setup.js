@@ -26,7 +26,7 @@ import { applicationServiceSchema } from '../lib/service-pricing.mjs'
 import { profileServicePrice } from '../lib/business-profile-ui.mjs'
 import { emptyOnboardingService, hasServiceDraftEdits, selectCatalogueBusinessDraft, editOnboardingBusinessDraft, normalizeImportedServices, servicesForApplication } from '../lib/onboarding-catalogue-draft.mjs'
 import { SOFIA_CITY_CODE } from '../lib/sofia-location-scope.mjs'
-import { signupLocalPhone, signupPhone } from '../lib/signup-phone.mjs'
+import { signupBookingPhoneDraft, signupBookingPhoneError, signupLocalPhone, signupPhone } from '../lib/signup-phone.mjs'
 import '../app/business-signup-refresh.css'
 
 const SignupWeeklyHours=dynamic(()=>import('./signup-weekly-hours').then(mod=>mod.SignupWeeklyHours),{loading:()=> <div className="signup-hours-loading" aria-hidden="true"/>})
@@ -78,6 +78,9 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
   const business=businessDraft.business
   const setBusiness=update=>setBusinessDraft(current=>({...current,business:typeof update==='function'?update(current.business):update}))
   const external=business.booking_mode==='external',phoneOnly=business.booking_mode==='phone',offsite=external||phoneOnly
+  const [bookingPhoneValues,setBookingPhoneValues]=useState([''])
+  const bookingPhoneDraft=application&&phoneOnly?signupBookingPhoneDraft(bookingPhoneValues):null
+  const bookingPhoneError=signupBookingPhoneError(bookingPhoneDraft,locale)
   const applyBooking=patch=>setBusiness(current=>({...current,...('mode'in patch?{booking_mode:patch.mode}:{}),...('url'in patch?{external_booking_url:patch.url}:{}),...('consent'in patch?{external_booking_consent:patch.consent}:{})}))
   const [services, setServices] = useState(()=>[emptyOnboardingService()])
   const [catalogueImport,setCatalogueImport]=useState(null),[catalogueLoaded,setCatalogueLoaded]=useState(null)
@@ -86,6 +89,7 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
   const [closedScheduleDays,setClosedScheduleDays]=useState([]),[closedOpeningDays,setClosedOpeningDays]=useState([])
   const [hoursPending,setHoursPending]=useState(false)
   const [error, setError] = useState('')
+  const bookingPhoneIssue=bookingPhoneError&&error===bookingPhoneError?bookingPhoneDraft:null
   const [saving, setSaving] = useState(false)
   const pageNonce = useRef(null)
   const [accountMode,setAccountMode]=useState(session?.user?.email?'current':'new')
@@ -182,7 +186,10 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
   function validateCurrentStep(currentStep = step) {
     const bookingStep=application?1:0
     if(currentStep===bookingStep&&external&&(!safeBookingUrl(business.external_booking_url)||!business.external_booking_consent))return en?'Enter a secure direct booking URL and give permission to redirect clients.':'Въведи сигурен директен линк за резервации и разреши пренасочването.'
-    if(currentStep===bookingStep&&phoneOnly&&!safeBookingPhone(business.phone))return en?'Add a valid phone number for phone bookings.':'Добави валиден телефонен номер за резервациите.';
+    if(currentStep===bookingStep&&phoneOnly) {
+      if(application&&bookingPhoneError)return bookingPhoneError
+      if(!application&&!safeBookingPhone(business.phone))return en?'Add a valid phone number for phone bookings.':'Добави валиден телефонен номер за резервациите.'
+    }
     if(currentStep===bookingStep&&application&&external&&safeBookingUrl(business.website_url)&&safeBookingUrl(business.website_url)===safeBookingUrl(business.external_booking_url))return en?'Use the direct booking page, not your general website address.':'Посочи директната страница за резервации, не адреса на началната страница.'
     if(currentStep===0&&business.website_url&&!safeBookingUrl(business.website_url))return en?'Enter a valid HTTPS website.':'Въведи валиден HTTPS сайт.'
     if(currentStep===1&&(!services.length||services.length>40||services.some(s=>s.name.trim().length<2||s.name.trim().length>120)))return en?'Use 1–40 services with names of 2–120 characters.':'Добави от 1 до 40 услуги с имена между 2 и 120 знака.'
@@ -241,9 +248,9 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
     try {
       const fitted=await fitPhotoFilesToBudget(selectedPhotos.map(row=>row.file),APPLICATION_PHOTO_BUDGET)
       selectedPhotos=selectedPhotos.map((row,index)=>({...row,file:fitted[index]}))
-      if (preview) { setPassword('');onComplete({ business, services:servicesForApplication(services), staff, schedule }); return }
+      const applicationBusiness=application?{...business,phone:signupPhone(business.phone),...(phoneOnly?{booking_phones:bookingPhoneDraft.numbers}:{})}:business
+      if (preview) { setPassword('');onComplete({ business:applicationBusiness, services:servicesForApplication(services), staff, schedule }); return }
       if(application||offsite) {
-        const applicationBusiness=application?{...business,phone:signupPhone(business.phone)}:business
         const payload=JSON.stringify({business:offsite?Object.fromEntries(Object.entries(applicationBusiness).filter(([key])=>!['default_duration_min','booking_slot_minutes'].includes(key))):applicationBusiness,services:servicesForApplication(services),staff:staff.map(({name,bio})=>({name,...(bio?{bio}:{})})),schedule:offsite?[]:schedule.map(({weekday,enabled,open,close,breakEnabled,breakStart,breakEnd})=>({weekday,enabled,open,close,breakEnabled,breakStart,breakEnd})),account:{email:loginEmail,password:currentAccount?'':password},consent:application?consent:true,company,locale})
         let body=payload
         if(selectedPhotos.length){body=new FormData();body.append('payload',payload);body.append('photoConsent','true');selectedPhotos.forEach(row=>body.append(row.key,row.file))}
@@ -323,7 +330,19 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
   }
 
   const photoPicker=<div className="field full business-signup-photo"><PhotoPicker files={businessPhotos} onChange={setBusinessPhotos} locale={locale} disabled={saving} onProcessing={photoProcessing} required label={en?'Business photos *':'Снимки на бизнеса *'}/></div>
-  const bookingFields=<BookingModeFields presentation={application?'cards':'classic'} mode={business.booking_mode} url={business.external_booking_url} consent={business.external_booking_consent} locale={locale} onChange={patch=>{applyBooking(patch);if(application&&'mode'in patch&&patch.mode!==business.booking_mode)setHoursPending(false);if(['external','phone'].includes(patch.mode)){if(staff.length===1&&!staff[0].name.trim())setStaff([]);setServices(current=>current.map(service=>service.name.trim()?service:{...service,price:'',duration_min:''}))}else if(application&&patch.mode==='gorez'&&!staff.length)setStaff([{name:''}])}}/>
+  const bookingFields=<BookingModeFields presentation={application?'cards':'classic'} mode={business.booking_mode} url={business.external_booking_url} consent={business.external_booking_consent} locale={locale}
+    bookingPhones={application?{values:bookingPhoneValues,issue:bookingPhoneIssue,disabled:saving,onChange:nextValues=>{
+      setBookingPhoneValues(nextValues)
+      if(bookingPhoneIssue)setError('')
+    }}:undefined}
+    onChange={patch=>{
+      applyBooking(patch)
+      if(application&&'mode'in patch&&patch.mode!==business.booking_mode){setHoursPending(false);if(bookingPhoneIssue)setError('')}
+      if(['external','phone'].includes(patch.mode)){
+        if(staff.length===1&&!staff[0].name.trim())setStaff([])
+        setServices(current=>current.map(service=>service.name.trim()?service:{...service,price:'',duration_min:''}))
+      }else if(application&&patch.mode==='gorez'&&!staff.length)setStaff([{name:''}])
+    }}/>
   const websiteField=<label className="field full">
     <span>{en?'Business website (optional)':'Уебсайт на бизнеса (по желание)'}</span>
     <input type="url" className="text-input" autoComplete="url" maxLength={2048} placeholder="https://" value={business.website_url} onChange={e=>updateBusiness('website_url',e.target.value)}/>
@@ -448,6 +467,7 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
                 </header>
                 <div className="signup-review-details"><div><h4>{en?'Booking method':'Начин на резервация'}</h4><strong>{reviewMode}</strong>
                   {external&&<div className="signup-review-link">{business.external_booking_url}</div>}
+                  {phoneOnly&&<ul className="signup-review-booking-phones" aria-label={en?'Booking phone numbers':'Телефони за резервации'}>{bookingPhoneDraft?.numbers?.map(number=><li key={number}>{number}</li>)}</ul>}
                   {staff.some(person=>person.name.trim())&&<p>{staff.filter(person=>person.name.trim()).map(person=>person.name).join(', ')}</p>}
                 </div><div><h4>{en?'Opening hours':'Работно време'}</h4>
                   {openingSummary.length?<ul className="signup-review-hours">{openingSummary.map(day=><li key={day.weekday}><strong>{day.short}</strong> {day.hours}</li>)}</ul>:<p>{en?'Not specified':'Не е посочено'}</p>}
@@ -477,7 +497,7 @@ export function BusinessSetup({ session, onComplete, locale, preview = false, ap
             </div>
           )}
 
-          {error && <p className="form-message" role="alert" style={{ marginTop: 20 }}>{error}</p>}
+          {error && !(step===1&&bookingPhoneIssue) && <p className="form-message" role="alert" style={{ marginTop: 20 }}>{error}</p>}
         </div>
         <footer className="wizard-actions">
           <button className="secondary-button" type="button" onClick={() => { setError(''); goToStep(visibleSteps[displayStep-2]??0) }} hidden={application&&step===0} disabled={step === 0 || saving || photosProcessing>0}><Icon name="back" /> {en ? 'Back' : 'Назад'}</button>

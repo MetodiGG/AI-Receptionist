@@ -1,4 +1,5 @@
 import * as brandLoading from './helpers/brand-loading.mjs'
+import { loadAlternateBookingPhones } from './helpers/alternate-booking-phones.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFile, stat } from 'node:fs/promises'
@@ -20,6 +21,7 @@ async function compile(source, filename) {
   return (await transform(source, { filename, jsc: { parser: { syntax: 'ecmascript', jsx: true }, transform: { react: { runtime: 'automatic' } } }, module: { type: 'commonjs' } })).code
 }
 const bookingCode = await compile(`${bookingSource}\nexport { BookingPanel, BusinessBookingExperience }`, 'public-booking-page.js')
+const alternateBookingPhones = await loadAlternateBookingPhones()
 const monthCode = await compile(monthSource, 'monthly-booking-calendar.js')
 const tick = () => new Promise(resolve => setImmediate(resolve))
 const sameDependencies = (before, after) => before && after && before.length === after.length && before.every((value, index) => Object.is(value, after[index]))
@@ -54,7 +56,7 @@ function hookRunner(code, extraStubs = {}, options = {}) {
     useImperativeHandle(ref, create, dependencies) { mockReact.useEffect(() => { if (ref) ref.current = create() }, dependencies) },
   }
   const module = { exports: {} }
-  const stubs = { react: mockReact, '../lib/monthly-booking-calendar.mjs': { ...monthHelpers, createMonthAvailabilityCache: options => monthHelpers.createMonthAvailabilityCache({ ...options, now: () => now }) }, ...extraStubs }
+  const stubs = { react: mockReact, './alternate-booking-phones': alternateBookingPhones, '../lib/monthly-booking-calendar.mjs': { ...monthHelpers, createMonthAvailabilityCache: options => monthHelpers.createMonthAvailabilityCache({ ...options, now: () => now }) }, ...extraStubs }
   new Function('require', 'module', 'exports', 'fetch', 'window', 'setInterval', 'clearInterval', 'Date', code)(
     name => name === './public-action' ? publicAction : name === './public-action.module.css' ? publicAction.publicActionStyles : name in stubs ? stubs[name] : (name === './brand-loading' ? brandLoading : require(name)), module, module.exports,
     options.fetch || (() => assert.fail('Unexpected network request')),

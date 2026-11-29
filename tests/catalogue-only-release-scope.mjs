@@ -6,6 +6,7 @@ import { providerRolePhotosAllowsFileChange, providerRolePhotosAllowsNewFile, pr
 import { businessOnboardingSofiaAllowsFileChange, businessOnboardingSofiaAllowsNewFile, businessOnboardingSofiaPriorSource } from './business-onboarding-sofia-scope.mjs'
 import { businessSignupHoursAllowsNewFile, businessSignupHoursPriorSource } from './business-signup-hours-scope.mjs'
 import { signupBookingPhonesAllowsPath, signupBookingPhonesPriorSource } from './signup-booking-phones-scope.mjs'
+import { searchLocationContactAllowsPath } from './search-location-contact-scope.mjs'
 import { preparedPhotosPriorSource } from './mobile-details-prepared-photos-scope.mjs'
 
 // Immutable verification anchors for the two independent, tested histories.
@@ -101,11 +102,11 @@ function onboardingPreimageMatchesSnapshot(path, commit) {
 
 export const publishedBaselineMatches = path => {
   const snapshot = publishedRuntime.get(path)
-  return signupBookingPhonesAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
+  return searchLocationContactAllowsPath(path) || signupBookingPhonesAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
     Boolean(snapshot && matches(path, snapshot.hash, snapshot.mode)) || roleMatchedPreimageMatchesSnapshot(path, publishedBaseline) || onboardingPreimageMatchesSnapshot(path, publishedBaseline)
 }
 export const approvedCatalogueMatches = path => {
   const snapshot = approvedCatalogueRuntime.get(path)
-  return signupBookingPhonesAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
+  return searchLocationContactAllowsPath(path) || signupBookingPhonesAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
     Boolean(snapshot && matches(path, snapshot.hash, snapshot.mode)) || roleMatchedPreimageMatchesSnapshot(path, verifiedCatalogueTip) || onboardingPreimageMatchesSnapshot(path, verifiedCatalogueTip)
 }

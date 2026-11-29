@@ -75,6 +75,32 @@ test('native success cannot bypass accuracy/timestamp checks, and late callbacks
   assert.doesNotThrow(() => late({ coords: { latitude: point.latitude, longitude: point.longitude, accuracy: 25 }, timestamp: Date.now() }))
 })
 
+test('one explicit native action retries a stale timestamp once without ever using it', async () => {
+  const stale = position({ timestamp: Date.now() - 61000 })
+  const current = position({ timestamp: Date.now(), coords: { ...position().coords, longitude: point.longitude + .01 } })
+  let calls = 0
+  const result = await requestDiscoveryLocation({ getCurrentPosition(success, fail, options) {
+    assert.equal(options.maximumAge, 0)
+    success(++calls === 1 ? stale : current)
+  } })
+  assert.equal(calls, 2)
+  assert.equal(result.observedAt, current.timestamp)
+  assert.equal(result.longitude, current.coords.longitude)
+  calls = 0
+  await assert.rejects(requestDiscoveryLocation({ getCurrentPosition(success) { calls++; success(stale) } }), /LOCATION_STALE/)
+  assert.equal(calls, 2, 'persistent stale replies do not produce a permission or retry loop')
+})
+
+test('canceling an explicit native action prevents later stale callbacks from retrying', async () => {
+  const abort = new AbortController()
+  let calls = 0, delayed
+  const pending = requestDiscoveryLocation({ getCurrentPosition(success) { calls++; delayed = success } }, { signal: abort.signal })
+  abort.abort()
+  await assert.rejects(pending, /LOCATION_CANCELLED/)
+  delayed(position({ timestamp: Date.now() - 61000 }))
+  assert.equal(calls, 1)
+})
+
 test('new inaccurate/stale messages are localized retry guidance, not permission or precise-distance claims', () => {
   for (const locale of ['bg', 'en']) for (const code of ['LOCATION_INACCURATE', 'LOCATION_STALE']) {
     const message = discoveryLocationRetryMessage(code, locale)

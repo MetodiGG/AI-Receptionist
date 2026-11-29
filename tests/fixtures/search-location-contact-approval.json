@@ -1,0 +1,157 @@
+{
+  "base": "75908879281528f002dedd33acad23eb5634be50",
+  "files": {
+    "app/api/public/discovery/suggestions/route.js": {
+      "before": "bed83e9d852db7e0bd260efa05da69b3fa87bb0ffc753034e1cae8447aa6bfb4",
+      "after": "0194ac205a73db8d4ea6b3eade2cb5483f58aca89c538c0b66ab3a2e6ca2504f"
+    },
+    "app/api/public/signup-service-suggestions/route.js": {
+      "before": "4e8c240433dc176081d8bcb4b31dd939a48523238691021832733677eff6cf16",
+      "after": "0a2e018e9ae0ecff80102e0e8d20167d9f082f19e2fd1fd39fa69956d22ba4ee"
+    },
+    "components/business-setup.js": {
+      "before": "89760eaa00d477da066380d30234f3130fce752ef3f71bed88beba035a4d6201",
+      "after": "635ceb498909fb250a4285314f89e80e1c617edb5e5f574897c32c24338aa3af"
+    },
+    "components/discovery-search.js": {
+      "before": "95a469a166287ed4123180a902a75494f9feaa1fb1d0cb3c65c23062f7571dbc",
+      "after": "4b9b0985a51bac96cda550987da47e6a76e8867fde9c268f69a003b68bcda5d8"
+    },
+    "docs/unique-business-signup-contacts-2026-11-29.md": {
+      "before": null,
+      "after": "0879f9ba8488f72854eef8ed2de19c4ef5bc795a2956c28a025dd6e2a1a01025"
+    },
+    "lib/business-application.mjs": {
+      "before": "b9c9cf3b053e45a51262fc5b4b6d66c9cd0cb4f8658eb398e4ffd6f37c73e641",
+      "after": "6e7eb64f485c4b8f14c1605fd5d62740d2fe70f0e9b09ecbf7095ce8f4a60244"
+    },
+    "lib/discovery/public-search-inventory.mjs": {
+      "before": "86e959c480c2a75f174ecdc8a43330728276b8eaf3460dd412a8b1fb64828d9d",
+      "after": "ced1d38ca496f81cdadb6504a6b3dc72a4501534b1894f2078745cae5f9a9e6c"
+    },
+    "lib/discovery/search-ui.mjs": {
+      "before": "4e998e721e1ae9dfb521a037e732b593c8d86507f7bbfa9488f66a65e1b847e0",
+      "after": "46c424c328b3f34ee2c1d80213905ce2a3d5ff08202d4127d722dde16b05573a"
+    },
+    "lib/discovery/service-lexicon.mjs": {
+      "before": "e48fc34ea6f23c2bde969d898a6c09e8e57052903b54739f59ebf1e1665dd065",
+      "after": "d56263d87b67776be558cc29a5eaa478527886488ef570dbfdd0f4491c1c8acf"
+    },
+    "lib/discovery/suggestions.mjs": {
+      "before": "2113a6bcf1840d5f54cc917230dee1253fc65731a7528ea811cb46c3591d850a",
+      "after": "5228a2a6729877ea6750bd9619bc5b27317025602c0f533285b0768d570a5d7d"
+    },
+    "lib/discovery/text-match.mjs": {
+      "before": "5084deca2ec905cd713adc27dabae05ab5c6aa4b257b38f22ff245a16a72eb78",
+      "after": "ccfed5f8f37214911c3ab56cb4a7ea21cf109bca0d21d9ba2363238dda70357c"
+    },
+    "lib/signup-service-catalogue.mjs": {
+      "before": "39507c4359242ed202d5feb03781a285e51887991abc8b8d9a612f93886bf301",
+      "after": "86f39bb3e847456b9166017d3c726a8d76edcbe927f896f5253093ad8a7e1a9e"
+    },
+    "scripts/prepare-staging.mjs": {
+      "before": "816dd4925ae9f08fb351b7681a1f608a260d0b9800e69cf039fe124fc351e351",
+      "after": "49f18e4fe23d9bcb169b898a362f5373d9cd28e838685cb63fa1df154947a801"
+    },
+    "supabase/migrations/20261129130000_unique_business_signup_contacts.sql": {
+      "before": null,
+      "after": "e44c56bfc98a2aada4c7547d6f739117120f96b17d9514c5535d6026e131b537"
+    },
+    "tests/business-onboarding-sofia-scope.test.mjs": {
+      "before": "4a41a2cc0950e8f93a5c3ddd6b4f1dd15418a297f9579028b4fb3435b11b4b63",
+      "after": "6c51ec2268f9edb991a3f048c8ea671d835a48950c206c7006f89f31964a4539"
+    },
+    "tests/business-signup-contact-guard.test.mjs": {
+      "before": null,
+      "after": "e05ee35931f1fc1c0f935b8f30333469d8d4448fa1fc5b3b7e9ae5d5c2e5f1f4"
+    },
+    "tests/business-signup-hours-scope.test.mjs": {
+      "before": "daf1ca6912809463ef29c7f20b43efa3530aa46794044e4836e958c20b7c47fb",
+      "after": "96b03b0e4898e8af4d032685b65fa3cbc01313990a47dca575371047af90bea5"
+    },
+    "tests/catalogue-only-release-scope.mjs": {
+      "before": "9c48b41b873c56573bcf8412d51749ca30f930862d96c1aa7fae4ba3d1bb4a44",
+      "after": "c2e93209ffb2517729119cc03fb419c3de73a3f211352ef811091ede3ce752b9"
+    },
+    "tests/discovery-exact-result-count.test.mjs": {
+      "before": "91a1d334bf20b0b3a192c026ee9afeb92fec22b7e02453c6bd1c4cc6f16a1317",
+      "after": "3c9ea487f242a1bcc68a41f78036ce40e0c4de66a15f4d1df4f314a3816fce28"
+    },
+    "tests/discovery-geolocation-freshness.test.mjs": {
+      "before": "f41e301aa5e6e696b3031e0e8def5f709df32caec4082f7d6866a1e3e751d6de",
+      "after": "5472d1fee0d38c523afdae3d97951ae975534d2043959edf41fbdb84666e9d55"
+    },
+    "tests/discovery-home.test.mjs": {
+      "before": "aa730f7dd978a9353bf1faa6b42e8b45254f3da963b9da6b0230891b9309cf71",
+      "after": "a5dcbd21f643f1dd02d42407379ee9c447794954322066ae0826dca07c73ccbc"
+    },
+    "tests/discovery-initial-performance.test.mjs": {
+      "before": "bede04eaaf70e10dbf4c19d551eba99a6985a9f76d90bdeda7219990af59621e",
+      "after": "6797214b0ede56b33657180d2fff4137002bcf7f1caf7ab0a7dcec225a257553"
+    },
+    "tests/discovery-nearby.test.mjs": {
+      "before": "4e763b9d43f0a7b59ff5c6de9cb1e9a76c11b96c15e45a9c74852b4f569c63da",
+      "after": "beef4dc4481cc2e930f032c8a57260be9d996cc7c7deec50d395c6d732361e9b"
+    },
+    "tests/discovery-performance-scope.mjs": {
+      "before": "d262e66c875d3d3232954db09b5bad671f888011cb0c4ab6d75747546a14fc4b",
+      "after": "a541a97f45caca56f099c19f304b332dbe9664f3a67632df2464c54ba199f478"
+    },
+    "tests/discovery-performance-scope.test.mjs": {
+      "before": "ad5381933751d194488455bca1b99fe0e28297fe2047f8e6934ffe4ac1fa2b2b",
+      "after": "13d18f08f251fa0134f9d93c237098e76ca650567613a3700a11bd94b7824e31"
+    },
+    "tests/discovery-rail.test.mjs": {
+      "before": "8d34595b1438ad5ef561f5074dafcacd465175fcb9b10be7f26a582f3db07d7a",
+      "after": "e6261618c7ba2de48715b4752c9a95b6b5789138e05fdb88c78460c70508c66a"
+    },
+    "tests/discovery-suggestions.test.mjs": {
+      "before": "7286b15d631d7aab6eec632aec3b56144d56388fff0730a7047951ab5ad3141d",
+      "after": "732e77019fca1106c2f44846a7d2ae4e8a648d8f4177ceb45bbf200935e83c3a"
+    },
+    "tests/guided-discovery-scope.test.mjs": {
+      "before": "8c906e7af159f0619c6187a21544f3b87bb99cf1e6fa2b2d68a19a5a84afcdc2",
+      "after": "283348d0948d4c088af2bae9d6cd8f113c03a0bcb859f9596be2ccc5deb57190"
+    },
+    "tests/homepage-browse-start-scope.mjs": {
+      "before": "f55dc2afa769159275ab91c5516eb6a30fbee1340a637871fe2016e282988d22",
+      "after": "3f79fdb7a37ef0357c71b7c2bcf5bfb4710e4533c19ca6c5661a31666a9c8798"
+    },
+    "tests/homepage-browse-start-scope.test.mjs": {
+      "before": "7d072245d38260adf54647db3b5d4e68636440d43624d87655a8c2b3e59e42b9",
+      "after": "7c5eda7e4b8f6983ff3f54609855c2842047b2abea5a77c14be457a0cd6aae40"
+    },
+    "tests/provider-role-photo-scope.test.mjs": {
+      "before": "ce83064785ab9fff719b944d8c2ee349b9b64d97ef08a680754162764b08b9bd",
+      "after": "999ffeb46d11ee5e6a8c9723d41edec841852011b5641199edf1f4d093079f2d"
+    },
+    "tests/search-location-contact-scope.mjs": {
+      "before": null,
+      "after": "4db9d13057182ae3014b4763464999d984151ee31ab93efdb81400b634539ae7"
+    },
+    "tests/search-location-contact-scope.test.mjs": {
+      "before": null,
+      "after": "f2e671797043aa50cbe44333df04445c81304b6adf6c4e371e6a9a209cdf8771"
+    },
+    "tests/signup-booking-phones-scope.mjs": {
+      "before": "1dd3a8f6bd1d3dc47d43706bbb35b5edccd0a50d526e7c06ac94f38e50d1e3f1",
+      "after": "c1f996a28f095e554346029d82b445b9d91186a8b7aa75631e105d4c75906d00"
+    },
+    "tests/signup-booking-phones-scope.test.mjs": {
+      "before": "dbe4150fa8665e399081915c5497c10a3cc6da6cf929a0d92ee47f87292a2f43",
+      "after": "c655791f40d5eb07c1b6238985458b6f40efad88b55d6bad9f8b5617501e16ce"
+    },
+    "tests/signup-service-suggestions.test.mjs": {
+      "before": "390ea40b50810ca940535fbdf1443f943c786d18aff884fea372a3ac24728464",
+      "after": "6da51b81fd652bae6142cf6abd652e13fc77cd378ea7faac4b6fe0994bd4f5d0"
+    },
+    "tests/sofia-location-rpc-isolation-scope.test.mjs": {
+      "before": "67f0d2f94aaccff100b259a839f5303ce4816f903b1b5eca0e99224ae507a947",
+      "after": "a27ac36e58218d9a0e7c1e2f2a7e50d5e51d5f75357375f17c86a88f1a211181"
+    },
+    "tests/staging-bootstrap.test.mjs": {
+      "before": "79a24f073891a1dea1f48ca991c3fd5a0da63e93508bc4bd906fb11963112734",
+      "after": "05bda8e59413a084dd271127146344b649afb580deb5da0e4a0341c6b78e2506"
+    }
+  }
+}

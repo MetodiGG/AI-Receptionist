@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { lstatSync, readFileSync } from 'node:fs'
 import receipt from './fixtures/signup-booking-phones-approval.json' with { type: 'json' }
+import { searchLocationContactPriorSource } from './search-location-contact-scope.mjs'
 
 export const SIGNUP_BOOKING_PHONES_BASE = 'a50c524a0eaab5d8b70f3911fc65294f8f5aaa72'
 export const SIGNUP_BOOKING_PHONES_RUNTIME = Object.freeze([
@@ -40,7 +41,7 @@ function exact(path) {
   if (!digest.test(entry.after) || !(entry.before === null || digest.test(entry.before))) return null
   try {
     const file = new URL(path, root), stat = lstatSync(file)
-    return stat.isFile() && !(stat.mode & 0o111) && sha(readFileSync(file)) === entry.after ? entry : null
+    return stat.isFile() && !(stat.mode & 0o111) && sha(searchLocationContactPriorSource(path, readFileSync(file))) === entry.after ? entry : null
   } catch { return null }
 }
 
@@ -50,6 +51,7 @@ export const signupBookingPhonesAllowsFileChange = path => Boolean(exact(path)?.
 
 // Test-only history replay: validate the exact successor bytes before rewinding.
 export function signupBookingPhonesPriorSource(path, source) {
+  source = searchLocationContactPriorSource(path, source)
   const entry = exact(path)
   if (!entry?.before || sha(source) !== entry.after) return source
   if (!predecessors.has(path)) {

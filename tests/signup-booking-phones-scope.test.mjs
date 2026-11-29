@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { lstatSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import receipt from './fixtures/signup-booking-phones-approval.json' with { type: 'json' }
+import { SEARCH_LOCATION_CONTACT_BASE, searchLocationContactAllowsPath, searchLocationContactPriorSource } from './search-location-contact-scope.mjs'
 import {
   SIGNUP_BOOKING_PHONES_BASE, SIGNUP_BOOKING_PHONES_RUNTIME, signupBookingPhonesAllowsPath,
   signupBookingPhonesAllowsNewFile, signupBookingPhonesAllowsFileChange, signupBookingPhonesPriorSource,
@@ -17,12 +18,16 @@ const receiptPath = 'tests/fixtures/signup-booking-phones-approval.json'
 
 test('the signup booking-phone change stays within its exact runtime and validation scope', () => {
   assert.equal(receipt.base, SIGNUP_BOOKING_PHONES_BASE)
+  const priorRelease = new Set(paths(git('diff', '--name-only', '--no-renames', '-z', receipt.base, SEARCH_LOCATION_CONTACT_BASE, '--')))
   const observed = [...new Set([...paths(git('diff', '--name-only', '--no-renames', '-z', receipt.base, '--')),
-    ...paths(git('ls-files', '--others', '--exclude-standard', '-z'))])].filter(path => path !== receiptPath).sort()
+    ...paths(git('ls-files', '--others', '--exclude-standard', '-z'))])]
+    .filter(path => path !== receiptPath && path !== 'tests/fixtures/search-location-contact-approval.json'
+      && (priorRelease.has(path) || !searchLocationContactAllowsPath(path))).sort()
   assert.deepEqual(observed, Object.keys(receipt.files).sort())
   assert.deepEqual(observed.filter(path => !path.startsWith('tests/')), [...SIGNUP_BOOKING_PHONES_RUNTIME].sort())
   for (const path of observed) {
-    const expected = receipt.files[path], file = new URL(path, cwd), stat = lstatSync(file), current = readFileSync(file)
+    const expected = receipt.files[path], file = new URL(path, cwd), stat = lstatSync(file)
+    const current = searchLocationContactPriorSource(path, readFileSync(file))
     assert.ok(stat.isFile() && !(stat.mode & 0o111), path)
     assert.equal(sha(current), expected.after, path)
     assert.equal(signupBookingPhonesAllowsPath(path), true, path)

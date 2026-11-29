@@ -5,6 +5,7 @@ import { lstatSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import receipt from './fixtures/business-signup-hours-approval.json' with { type: 'json' }
 import { SIGNUP_BOOKING_PHONES_BASE, signupBookingPhonesAllowsPath, signupBookingPhonesPriorSource } from './signup-booking-phones-scope.mjs'
+import { searchLocationContactAllowsPath } from './search-location-contact-scope.mjs'
 import { SIGNUP_HOURS_BASE, SIGNUP_HOURS_CHANGED, SIGNUP_HOURS_ADDED,
   businessSignupHoursAllowsFileChange, businessSignupHoursAllowsNewFile,
   businessSignupHoursAllowsPath, businessSignupHoursPriorSource } from './business-signup-hours-scope.mjs'
@@ -49,7 +50,8 @@ test('the signup successor seals each reviewed file against the actual Nov 27 de
   const previous = new Set(paths(git('diff', '--name-only', '--no-renames', '-z', SIGNUP_HOURS_BASE, SIGNUP_BOOKING_PHONES_BASE, '--')))
   for (const path of observed) {
     if (!previous.has(path) && (path === 'tests/fixtures/signup-booking-phones-approval.json'
-      || signupBookingPhonesAllowsPath(path))) observed.delete(path)
+      || path === 'tests/fixtures/search-location-contact-approval.json' || signupBookingPhonesAllowsPath(path)
+      || searchLocationContactAllowsPath(path))) observed.delete(path)
   }
   assert.deepEqual(runtimePaths([...observed]), [...SIGNUP_HOURS_CHANGED, ...SIGNUP_HOURS_ADDED].sort())
   assert.deepEqual([...observed].filter(path => path.startsWith('tests/')).sort(), reviewFiles,

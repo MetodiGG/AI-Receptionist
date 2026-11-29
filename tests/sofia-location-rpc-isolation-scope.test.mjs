@@ -14,6 +14,7 @@ import { posterPolishAllowsNewFile } from './poster-polish-20261126-scope.mjs'
 import { serviceDetailPhotoCoverageAllowsNewFile } from './service-detail-photo-coverage-20261126-scope.mjs'
 import { serviceDetailPhotoExpansionAllowsNewFile } from './service-detail-photo-expansion-20261126-scope.mjs'
 import { discoveryPerformanceAllowsNewFile } from './discovery-performance-scope.mjs'
+import { searchLocationContactPriorSource } from './search-location-contact-scope.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const pathUrl = path => new URL('../' + path, import.meta.url)
@@ -33,7 +34,7 @@ test('the 25 Nov receipt authorizes exactly two changed and two added operationa
   assert.equal(sha(await readFile(pathUrl('tests/fixtures/sofia-location-image-integrity-20261124-approval.json'))),
     'd64e37e3cd53dfc9b14a29ac6a80141ef1f22fe590728703f8863d80e353c677')
   for (const [path, { before, after }] of Object.entries(receipt.changed)) {
-    const current = await readFile(pathUrl(path))
+    const current = searchLocationContactPriorSource(path, await readFile(pathUrl(path)))
     assert.notEqual(before, after, path)
     assert.equal(sha(git('show', receipt.baseline + ':' + path)), before, path)
     assert.equal(sha(current), after, path)

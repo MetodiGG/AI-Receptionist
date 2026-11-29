@@ -9,6 +9,7 @@ import { providerRolePhotosAllowsFileChange, providerRolePhotosAllowsNewFile,
 import { businessOnboardingSofiaAllowsPath } from './business-onboarding-sofia-scope.mjs'
 import { businessSignupHoursAllowsPath } from './business-signup-hours-scope.mjs'
 import { signupBookingPhonesAllowsPath } from './signup-booking-phones-scope.mjs'
+import { searchLocationContactAllowsPath } from './search-location-contact-scope.mjs'
 
 const cwd = new URL('../', import.meta.url)
 const git = (...args) => execFileSync('git', args, { cwd, maxBuffer: 8 * 1024 * 1024 })
@@ -29,7 +30,7 @@ test('the independently sealed role-matching release changes only the two exact 
   assert.deepEqual(added.sort(), [...fixedAdded, ...media].sort(), 'only individually sealed role-assigned art, policy and its documentation belong to this successor')
   const observed = [...new Set([...files(git('diff', '--name-only', '--no-renames', '-z', receipt.baseline, '--')),
     ...files(git('ls-files', '--others', '--exclude-standard', '-z'))])]
-    .filter(path => path !== 'node_modules' && !path.startsWith('tests/') && !businessSignupHoursAllowsPath(path) && !businessOnboardingSofiaAllowsPath(path) && !signupBookingPhonesAllowsPath(path)).sort()
+    .filter(path => path !== 'node_modules' && !path.startsWith('tests/') && !businessSignupHoursAllowsPath(path) && !businessOnboardingSofiaAllowsPath(path) && !signupBookingPhonesAllowsPath(path) && !searchLocationContactAllowsPath(path)).sort()
   assert.deepEqual(observed, [...changed, ...added].sort(), 'business facts, original media, layout, booking and all settings remain frozen')
   for (const [index, path] of changed.entries()) {
     const current = readFileSync(new URL(path, cwd)), original = git('show', receipt.baseline + ':' + path)

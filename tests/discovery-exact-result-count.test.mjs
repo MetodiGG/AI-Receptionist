@@ -222,10 +222,11 @@ test('page merging clears stale or malformed exact totals instead of keeping fir
   assert.equal(mergeCataloguePage(first, next).exactTotal, 20)
 })
 
-test('production forwards only the server full-search freshness option; autocomplete retains its existing default adapter', async () => {
+test('production forwards full-search freshness only to its search adapter; autocomplete can recognize a current snapshot without forcing reloads', async () => {
   const full = await readFile(new URL('../app/api/public/discovery/route.js', import.meta.url), 'utf8')
   const suggestions = await readFile(new URL('../app/api/public/discovery/suggestions/route.js', import.meta.url), 'utf8')
   assert.match(full, /readInternal: \(intent, options\) => readInternalCandidates\(getSupabaseAdmin\(\), intent, options\)/)
-  assert.match(suggestions, /readInventory: options => readPublishedSearchInventory\(getSupabaseAdmin\(\), options\)/)
+  assert.match(suggestions, /readInventory: options => readPublishedSuggestionInventory\(getSupabaseAdmin\(\), options\)/)
+  assert.match(suggestions, /revalidatePartners: ids => readPublishedSearchCandidates\(getSupabaseAdmin\(\), ids\)/)
   assert.doesNotMatch(suggestions, /fresh:\s*true/)
 })

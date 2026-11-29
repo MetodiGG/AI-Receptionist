@@ -16,6 +16,7 @@ import { providerRolePhotosAllowsNewFile } from './provider-role-photo-scope.mjs
 import { businessOnboardingSofiaAllowsPath } from './business-onboarding-sofia-scope.mjs'
 import { businessSignupHoursAllowsPath } from './business-signup-hours-scope.mjs'
 import { signupBookingPhonesAllowsPath } from './signup-booking-phones-scope.mjs'
+import { searchLocationContactAllowsPath } from './search-location-contact-scope.mjs'
 
 test('the performance patch does not change booking, settings, catalogue records or original photography', async () => {
   const cwd = fileURLToPath(new URL('../', import.meta.url))
@@ -30,7 +31,7 @@ test('the performance patch does not change booking, settings, catalogue records
   assert.deepEqual([...Object.keys(receipt.changed), ...Object.keys(receipt.added)].sort(), expected)
   const paths = new Set([...split(git('diff', '--name-only', '-z', receipt.baseline, '--')),
     ...split(git('ls-files', '--others', '--exclude-standard', '-z'))])
-  assert.deepEqual([...paths].filter(path => path !== 'node_modules' && !path.startsWith('tests/') && !businessSignupHoursAllowsPath(path) && !businessOnboardingSofiaAllowsPath(path) && !providerRolePhotosAllowsNewFile(path) && !releaseRuleMatches(path) && (expected.includes(path) || (!signupBookingPhonesAllowsPath(path) && !catalogueIntakeAllowsPath(path) && !detailPreviewAllowsPath(path) && !preparedPhotosAllowsPath(path) && !staticWebpCacheCpuAllowsFileChange(path) && !mobileDiscoveryFirstPaintAllowsFileChange(path) && !homepageBrowseStartAllowsPath(path)))).sort(), expected)
+  assert.deepEqual([...paths].filter(path => path !== 'node_modules' && !path.startsWith('tests/') && !businessSignupHoursAllowsPath(path) && !businessOnboardingSofiaAllowsPath(path) && !providerRolePhotosAllowsNewFile(path) && !releaseRuleMatches(path) && (expected.includes(path) || (!searchLocationContactAllowsPath(path) && !signupBookingPhonesAllowsPath(path) && !catalogueIntakeAllowsPath(path) && !detailPreviewAllowsPath(path) && !preparedPhotosAllowsPath(path) && !staticWebpCacheCpuAllowsFileChange(path) && !mobileDiscoveryFirstPaintAllowsFileChange(path) && !homepageBrowseStartAllowsPath(path)))).sort(), expected)
   for (const path of expected) assert.ok(discoveryPerformanceAllowsPath(path), path)
   for (const path of [...Object.keys(receipt.changed), ...Object.keys(receipt.adapters)]) {
     const current = await readFile(new URL('../' + path, import.meta.url))

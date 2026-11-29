@@ -16,6 +16,7 @@ import { providerRolePhotosAllowsNewFile } from './provider-role-photo-scope.mjs
 import { businessOnboardingSofiaAllowsFileChange, businessOnboardingSofiaAllowsNewFile, businessOnboardingSofiaPriorSource } from './business-onboarding-sofia-scope.mjs'
 import { businessSignupHoursAllowsFileChange, businessSignupHoursAllowsNewFile } from './business-signup-hours-scope.mjs'
 import { signupBookingPhonesAllowsFileChange, signupBookingPhonesAllowsNewFile, signupBookingPhonesPriorSource } from './signup-booking-phones-scope.mjs'
+import { searchLocationContactAllowsFileChange, searchLocationContactAllowsNewFile } from './search-location-contact-scope.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -29,10 +30,10 @@ function currentHash(path, digest, priorSource = (_, source) => source) {
   } catch { return false }
 }
 
-export const discoveryPerformanceAllowsFileChange = path => signupBookingPhonesAllowsFileChange(path) || businessSignupHoursAllowsFileChange(path) || businessOnboardingSofiaAllowsFileChange(path) || releaseRuleMatches(path) || catalogueIntakeAllowsFileChange(path) || publicFirstLoadAllowsFileChange(path) || homepageBrowseStartAllowsFileChange(path) || mobileDiscoveryFirstPaintAllowsFileChange(path) || staticWebpCacheCpuAllowsFileChange(path) || preparedPhotosAllowsFileChange(path) || detailPreviewAllowsFileChange(path) || currentHash(path, receipt.changed[path]?.after)
+export const discoveryPerformanceAllowsFileChange = path => searchLocationContactAllowsFileChange(path) || signupBookingPhonesAllowsFileChange(path) || businessSignupHoursAllowsFileChange(path) || businessOnboardingSofiaAllowsFileChange(path) || releaseRuleMatches(path) || catalogueIntakeAllowsFileChange(path) || publicFirstLoadAllowsFileChange(path) || homepageBrowseStartAllowsFileChange(path) || mobileDiscoveryFirstPaintAllowsFileChange(path) || staticWebpCacheCpuAllowsFileChange(path) || preparedPhotosAllowsFileChange(path) || detailPreviewAllowsFileChange(path) || currentHash(path, receipt.changed[path]?.after)
 // The original cover-only module was NEW here and later acquired one sealed
 // branch illustration. Verify its exact preimage, not just a known pathname.
-export const discoveryPerformanceAllowsNewFile = path => signupBookingPhonesAllowsNewFile(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || catalogueIntakeAllowsNewFile(path) || homepageBrowseStartAllowsNewFile(path) || preparedPhotosAllowsNewFile(path) || detailPreviewAllowsNewFile(path) ||
+export const discoveryPerformanceAllowsNewFile = path => searchLocationContactAllowsNewFile(path) || signupBookingPhonesAllowsNewFile(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || catalogueIntakeAllowsNewFile(path) || homepageBrowseStartAllowsNewFile(path) || preparedPhotosAllowsNewFile(path) || detailPreviewAllowsNewFile(path) ||
   currentHash(path, receipt.added[path], garage46PriorSource)
 export const discoveryPerformanceAllowsPath = path => discoveryPerformanceAllowsFileChange(path) || discoveryPerformanceAllowsNewFile(path)
 

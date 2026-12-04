@@ -443,6 +443,7 @@
     ]
   },
   "names": {
+    "Освежаване на подстригване · редовни клиенти": "Haircut refresh · regular clients",
     "Годишен технически преглед на лек автомобил · М1/M1G": "Annual roadworthiness test for a passenger car · M1/M1G",
     "Полудневна учебна занималня · 1.–4. клас": "Half-day after-school study programme · Grades 1–4",
     "Смяна и баланс на 4 гуми · лек автомобил, 16–17″": "Fitting and balancing 4 tyres · passenger car, 16–17″",
@@ -6632,6 +6633,12 @@
     "смяна на предпазен клапан на бойлер": "change of boiler safety valve"
   },
   "descriptions": {
+    "Допълнение към бръснарска услуга, при Ваня или Ива. Включен ДДС.": "Add-on to a barbering service with Vanya or Iva. VAT included.",
+    "За едно групово посещение без пакет. Може да се изисква предплащане. Отказ или промяна до 12 часа преди началото.": "One group class without a package. Prepayment may be required. Cancel or reschedule up to 12 hours before the start.",
+    "Обща цена за група от 2 до 8 играчи с ДДС. Точната цена зависи от броя играчи.": "Total price for a group of 2 to 8 players, including VAT. The exact price depends on group size.",
+    "Цената зависи от избрания бръснар: Ива или Йордан. Включен ДДС. Допълнителният масаж се заплаща отделно.": "The price depends on your chosen barber: Iva or Yordan. VAT included. Optional massage costs extra.",
+    "Цената зависи от избрания бръснар: Ива или Йордан. Включен ДДС. Допълнителният масаж се заплаща отделно. Само за редовни клиенти.": "The price depends on your chosen barber: Iva or Yordan. VAT included. Optional massage costs extra. Existing clients only.",
+    "Цената зависи от избрания бръснар: Ива или Йордан. Включен ДДС. Допълнителният масаж се заплаща отделно. Ритуал с грижа за косата и тялото.": "The price depends on your chosen barber: Iva or Yordan. VAT included. Optional massage costs extra. Ritual includes hair and body care.",
     "При сваляне на покритие от друг салон се доплащат 5 €.": "Removing a coating applied by another salon costs an additional €5.",
     "Цената зависи от размера, до 22 цола.": "The price depends on size, up to 22 inches.",
     "Цената зависи от дължината на косата. Ако подстригването не е налично в онлайн формата, запиши час по телефона на салона.": "The price depends on hair length. If the haircut is not listed in the online form, call the salon to book.",
@@ -8588,6 +8595,7 @@
     "Часът се уговаря с преподавателя; първоначално се изготвя индивидуален график.": "The class is arranged with the lecturer; an individual schedule is initially drawn up."
   },
   "units": {
+    "общо за групата": "total for the group",
     "гума": "tyre",
     "автомобил": "per vehicle",
     "40 € в сряда": "€40 on Wednesdays",

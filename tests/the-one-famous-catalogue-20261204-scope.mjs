@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync } from 'node:fs'
 import receipt from './fixtures/the-one-famous-catalogue-20261204-scope.json' with { type: 'json' }
 import { detailPriceOrderPriorSource, detailPriceOrderWorkingTreePaths } from './detail-price-order-scope.mjs'
+import { bookingWaveAllowsNewFile, bookingWavePriorCatalogue } from './catalogue-booking-wave-01-scope.mjs'
 
 export const THE_ONE_FAMOUS_BASE = 'c7e0fba53953b70b3c31003b15d99970ceb0bd93'
 export const THE_ONE_FAMOUS_ID = 'sofia-the-one-famous'
@@ -33,7 +34,7 @@ function exactMatch(path, source) {
   }
 }
 
-export const theOneFamousAllowsNewFile = path => entry(path)?.before === null && exactMatch(path)
+export const theOneFamousAllowsNewFile = path => entry(path)?.before === null && exactMatch(path) || bookingWaveAllowsNewFile(path)
 export const theOneFamousAllowsFileChange = path => Boolean(entry(path)?.before) && exactMatch(path)
 
 export function theOneFamousPriorSource(path, source) {
@@ -69,6 +70,7 @@ export function theOneFamousWorkingTreePaths(pathList, historicalBase) {
 }
 
 export function theOneFamousPriorCatalogue(rows) {
+  rows = bookingWavePriorCatalogue(rows)
   if (receipt.base !== THE_ONE_FAMOUS_BASE) return rows
   const reviewedIds = new Set(receipt.variants.map(item => item.id ?? item.row?.id))
   const restored = []

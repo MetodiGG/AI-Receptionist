@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import receipt from './fixtures/detail-price-order-scope.json' with { type: 'json' }
+import { bookingWavePriorSource, bookingWaveWorkingTreePaths } from './catalogue-booking-wave-01-scope.mjs'
 import {
   DETAIL_PRICE_ORDER_BASE, DETAIL_PRICE_ORDER_RECEIPT_PATH, DETAIL_PRICE_ORDER_RUNTIME, DETAIL_PRICE_ORDER_VALIDATION,
   detailPriceOrderAllowsFileChange, detailPriceOrderAllowsNewFile, detailPriceOrderPriorSource,
@@ -14,14 +15,14 @@ const git = (...args) => execFileSync('git', args, { cwd: root, maxBuffer: 8 * 1
 const fileList = bytes => bytes.toString('utf8').split('\0').filter(Boolean)
 
 test('only the two menu components and their display-only price sort change from the catalogue release', () => {
-  const changed = [...new Set([...fileList(git('diff', '--name-only', '--no-renames', '-z', DETAIL_PRICE_ORDER_BASE, '--')),
-    ...fileList(git('ls-files', '--others', '--exclude-standard', '-z'))])]
+  const changed = bookingWaveWorkingTreePaths(new Set([...fileList(git('diff', '--name-only', '--no-renames', '-z', DETAIL_PRICE_ORDER_BASE, '--')),
+    ...fileList(git('ls-files', '--others', '--exclude-standard', '-z'))]), DETAIL_PRICE_ORDER_BASE)
     .filter(path => path !== DETAIL_PRICE_ORDER_RECEIPT_PATH).sort()
   assert.deepEqual(changed, [...DETAIL_PRICE_ORDER_RUNTIME, ...DETAIL_PRICE_ORDER_VALIDATION].sort())
   assert.deepEqual(changed, Object.keys(receipt.files).sort())
   assert.equal(detailPriceOrderReleaseReceiptMatches(), true)
   for (const [path, { before }] of Object.entries(receipt.files)) {
-    const current = readFileSync(new URL(path, root))
+    const current = bookingWavePriorSource(path, readFileSync(new URL(path, root)))
     assert.equal(before === null ? detailPriceOrderAllowsNewFile(path) : detailPriceOrderAllowsFileChange(path), true, path)
     if (before) assert.deepEqual(detailPriceOrderPriorSource(path, current), git('show', DETAIL_PRICE_ORDER_BASE + ':' + path), path)
     else assert.equal(detailPriceOrderPriorSource(path, current), current, path)

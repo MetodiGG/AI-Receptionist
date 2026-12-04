@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { detailPriceOrderPriorSource, detailPriceOrderWorkingTreePaths } from './detail-price-order-scope.mjs'
+import { bookingWavePriorCatalogue } from './catalogue-booking-wave-01-scope.mjs'
 import receipt from './fixtures/the-one-famous-catalogue-20261204-scope.json' with { type: 'json' }
 import {
   THE_ONE_FAMOUS_BASE, THE_ONE_FAMOUS_ID, THE_ONE_FAMOUS_RECEIPT_PATH,
@@ -48,7 +49,8 @@ const fourRanges = [
   ['sofia-lux-mbal-sveta-sofia-carwash', 'Полиране на фарове', 35, 40],
 ]
 const current = PUBLIC_CATALOGUE.find(row => row.id === THE_ONE_FAMOUS_ID)
-const priorCatalogue = theOneFamousPriorCatalogue(PUBLIC_CATALOGUE)
+const priorReleaseCatalogue = bookingWavePriorCatalogue(PUBLIC_CATALOGUE)
+const priorCatalogue = theOneFamousPriorCatalogue(priorReleaseCatalogue)
 const prior = priorCatalogue.find(row => row.id === THE_ONE_FAMOUS_ID)
 const review = BOOKING_PRICE_REVIEWS.find(row => row.id === THE_ONE_FAMOUS_ID)
 const formerRows = new Map(priorCatalogue.map(row => [row.id, row]))
@@ -81,7 +83,7 @@ test('the combined release seals only explicitly reviewed listings and exact fil
     assert.equal(theOneFamousPriorSource(path, tampered), tampered, path)
   }
   const allowedIds = [THE_ONE_FAMOUS_ID, ...handoffIds, ...fourRanges.map(([id]) => id)].sort()
-  assert.deepEqual(PUBLIC_CATALOGUE.filter((row, i) => row !== priorCatalogue[i]).map(row => row.id).sort(), allowedIds)
+  assert.deepEqual(priorReleaseCatalogue.filter((row, i) => JSON.stringify(row) !== JSON.stringify(priorCatalogue[i])).map(row => row.id).sort(), allowedIds)
   assert.deepEqual([...new Set(receipt.variants.map(item => item.id ?? item.row.id))].sort(), allowedIds)
   for (const id of allowedIds) {
     const row = liveRows.get(id)

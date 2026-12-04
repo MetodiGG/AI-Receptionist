@@ -1,0 +1,2124 @@
+{
+  "base": "67df4786bf141c46a87e0adccf557a25269d2e69",
+  "files": {
+    "docs/catalogue-pricing/booking-and-ranges-189-wave-01-20261204.md": {
+      "before": null,
+      "after": "520ac0e813eae55810e72643aed85c8d1a7d09dc42b4dcfa0eaf7c5403ef052c"
+    },
+    "lib/catalogue-service-photo-keys.mjs": {
+      "before": "efe531d1dd789b7af0d34c84306a09e4a0af63bc12b30fe0744fb5e44c7c07fd",
+      "after": "216087cfec0faf2bff4b2115d8246f6d9b79637ff3c132c7d99e93bdadd76c33"
+    },
+    "lib/discovery/catalogue-data/booking-and-ranges-189-wave-01-20261204.mjs": {
+      "before": null,
+      "after": "3a4120055a135a68b81c84410105928838b67109e5c265d4c06da7370c506be8"
+    },
+    "lib/discovery/catalogue-data/pricing-booking-review-v1.mjs": {
+      "before": "77636df2ceba5fdedd63a4b025a2653540863b369150ad33dd2af0867222c1e8",
+      "after": "d136a2f51ecfd1ddcfc4265bb8391951c8fc1a18972e5c7981d9d5c3b63dc906"
+    },
+    "lib/discovery/sofia-catalogue.mjs": {
+      "before": "6b27f0c47d3be0ed60d71246b28c6e50384b3c0cc817174d9e884ef10fa850af",
+      "after": "507d8267c4bc9e424476065c7a3abceb83e3702ad5793d1d881254e15f062cf0"
+    },
+    "lib/locale/service-english.json": {
+      "before": "32dd39fddd8632baeb0c83231518b5f80d23f51911ea5e8bdb76279d4c37f0c5",
+      "after": "903b8afdddceebdd7cb05beecc6b1995bc3a63ef057c0de071264d5bbabccc3b"
+    },
+    "tests/catalogue-booking-wave-01-live.test.mjs": {
+      "before": null,
+      "after": "bd63b0d7f95b2d25f3b3f8735eceff64d90e072b067c774238887a7b5d8dedbf"
+    },
+    "tests/catalogue-booking-wave-01-scope.mjs": {
+      "before": null,
+      "after": "48e037aa145bd37357875e8955f9857e1724e787c5e65212c6201ee12eaafce5"
+    },
+    "tests/neighborhood-expansion-20261111.test.mjs": {
+      "before": "155cb77810352d66c84f23007bc0561de2d8dd99721dd732242f840612f94ae4",
+      "after": "454b032155ea040d92cb8fbffbfc887aac02d86d3592bce66ea259966ce48183"
+    },
+    "tests/catalogue-2000-home016-beauty016.test.mjs": {
+      "before": "3a66ba7243345a8770128890e815544bc988e0435f7f1c13ad300717365c2b80",
+      "after": "686625aa1329d8793e44b90b7670ef957eb862f36249db831e3ca28d3d61f615"
+    },
+    "tests/catalogue-expanded-services.test.mjs": {
+      "before": "da800aca020ab52df90286e763c1d063f4691f53890111a764211bc5decb3f29",
+      "after": "63c25fcfc6af41c075840d74b0f10b9e4a9ca55c55fe73670231d268cf060632"
+    },
+    "tests/catalogue-2000-checkpoint1523.test.mjs": {
+      "before": "ca9f477b38afa06fbf790b4db1a6373dcc51bb197edd90efba96fa3fb071daf2",
+      "after": "729c275260870ce3233b47170d715da79c29f419e9aa6438bff6c9759c86710f"
+    },
+    "tests/catalogue-2000-auto009-beauty008-home009.test.mjs": {
+      "before": "9ef4d28810b608d608cfa57d68487fe420da7b8ed872b4c401f4b3356968a08c",
+      "after": "853c9bb53a39dab9c3270dbdcdf5b9527759124b65b8cfc74746accf93052e95"
+    },
+    "tests/detail-price-order-scope.mjs": {
+      "before": "03c5a2aab6169c9dca0dca3596b85f62a0a081df08724ca1affefd0fe048ece1",
+      "after": "ad87f90d1f8358e1a54e99a9b0b6aa7d443506aee98fb94b018e1a3030749dc9"
+    },
+    "tests/detail-price-order-scope.test.mjs": {
+      "before": "d64e05d8adfbeaa25a97e90fe4f65dfbc994f722f932efa4394a1efc74ad3fd1",
+      "after": "4cdba8a65deb386c67316fe8562f5071a90a7fddab2fe3307e74db33643b0004"
+    },
+    "tests/the-one-famous-catalogue-20261204-scope.mjs": {
+      "before": "b1960d1a845fea841027c7d9e3d98529059f9e640d5d692ac2f9865b30c135c8",
+      "after": "f6b2822bc3fb8e4e46588b71d7c1cdb9b889c69ffc0451510d52f80e47b9891e"
+    },
+    "tests/the-one-famous-catalogue-20261204.test.mjs": {
+      "before": "97fb4fa93da77f70a14b58db72f99f40b00cb730ef6fb8597f2e3366a826750e",
+      "after": "d460adb68c6c98a42e4f037964247445a60cde43e5cf6bab7cff10eb82b70236"
+    }
+  },
+  "variants": [
+    {
+      "id": "sofia-reformer-vibe",
+      "before": "c6275b5b65b3eaaea0ae3c9ec442c4832912f107bbf7e24836973c88cc129221",
+      "after": "628b5d02a7533bd44b14c44428bd3f525679717110fe592da249af3f5fdadb87",
+      "row": {
+        "id": "sofia-reformer-vibe",
+        "name": "Studio REFORMER Vibe",
+        "cityCode": "68134",
+        "neighborhood": "Красно село",
+        "address": "София, Красно село, ул. Княгиня Клементина 38",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.67299122461584,
+          "longitude": 23.28148827948131,
+          "source": "https://urbandata.sofia.bg/dataset/address_sofia-zip",
+          "method": "verified_official_address",
+          "sourceAddress": "София, Красно село, ул. Княгиня Клементина 38",
+          "sourceCityCode": "68134",
+          "sourceNeighborhood": "Красно село",
+          "sourceWebsite": "https://reformer-vibe.com/",
+          "checkedOn": "2026-11-13",
+          "addressId": "101265",
+          "licence": "CC-BY-4.0",
+          "attribution": "ГИС София / Столична община"
+        },
+        "category": "fitness",
+        "website": "https://reformer-vibe.com/",
+        "phone": "+359897650540",
+        "services": [
+          {
+            "name": "Индивидуално занятие на реформър",
+            "category": "fitness",
+            "appointmentModel": "individual_training"
+          },
+          {
+            "name": "Пилатес реформър · групова тренировка",
+            "category": "fitness",
+            "price": {
+              "amount": 19,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "group_reservation",
+            "durationMin": 50,
+            "durationSourceUrl": "https://reformer-vibe.com/pricing",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "Пилатес реформър · индивидуална тренировка",
+            "category": "fitness",
+            "price": {
+              "amount": 29,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training",
+            "durationMin": 50,
+            "durationSourceUrl": "https://reformer-vibe.com/pricing",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "Пилатес реформър · дуетна тренировка за двама",
+            "category": "fitness",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "двама",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training",
+            "durationMin": 50,
+            "durationSourceUrl": "https://reformer-vibe.com/pricing",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "Пилатес реформър · карта 4 групови тренировки",
+            "category": "fitness",
+            "description": "Публикувана обща цена за пакета, не зачеркнатата стойност на единични посещения.",
+            "price": {
+              "amount": 69,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 4 посещения",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "group_reservation"
+          },
+          {
+            "name": "Пилатес реформър · карта 8 групови тренировки",
+            "category": "fitness",
+            "description": "Публикувана обща цена за пакета, не зачеркнатата стойност на единични посещения.",
+            "price": {
+              "amount": 121,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 8 посещения",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "group_reservation"
+          },
+          {
+            "name": "Пилатес реформър · карта 12 групови тренировки",
+            "category": "fitness",
+            "description": "Публикувана обща цена за пакета, не зачеркнатата стойност на единични посещения. Валидност 2 месеца.",
+            "price": {
+              "amount": 167,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 12 посещения",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "group_reservation"
+          },
+          {
+            "name": "Пилатес реформър · карта 4 индивидуални тренировки",
+            "category": "fitness",
+            "description": "Публикувана обща цена за пакета, не зачеркнатата стойност на единични посещения.",
+            "price": {
+              "amount": 91,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 4 посещения",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training"
+          },
+          {
+            "name": "Пилатес реформър · карта 8 индивидуални тренировки",
+            "category": "fitness",
+            "description": "Публикувана обща цена за пакета, не зачеркнатата стойност на единични посещения.",
+            "price": {
+              "amount": 175,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 8 посещения",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training"
+          },
+          {
+            "name": "Пилатес реформър · карта 12 индивидуални тренировки",
+            "category": "fitness",
+            "description": "Публикувана обща цена за пакета, не зачеркнатата стойност на единични посещения.",
+            "price": {
+              "amount": 235,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 12 посещения",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training"
+          }
+        ],
+        "booking": {
+          "kind": "phone",
+          "phone": "+359897650540"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-05",
+          "validUntil": "2027-02-03",
+          "booking": {
+            "url": "https://reformer-vibe.com/",
+            "excerpt": "Запази час"
+          },
+          "contact": "https://reformer-vibe.com/"
+        }
+      }
+    },
+    {
+      "id": "sofia-barberians",
+      "before": "9645cb41703d17f9545a3386af67b3bf965d424de6e2a39f59c3e8ae9369e2e4",
+      "after": "a68659130b1089cd94403e03fb92f162aaed736f2702d9125a135dff1b84006b",
+      "row": {
+        "id": "sofia-barberians",
+        "name": "Barberians",
+        "cityCode": "68134",
+        "neighborhood": null,
+        "address": "София, ул. Рикардо Ваккарини 1",
+        "locationKind": "premises",
+        "coordinates": null,
+        "category": "barber",
+        "website": "https://barberians.bg/",
+        "phone": "+359885349398",
+        "services": [
+          {
+            "name": "Мъжко подстригване",
+            "category": "barber",
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Оформяне на брада",
+            "category": "barber",
+            "price": {
+              "amount": 10,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Подстригване",
+            "category": "barber",
+            "price": {
+              "amount": 18,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Детско подстригване · до 10 години",
+            "category": "barber",
+            "price": {
+              "amount": 10,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Подстригване с един номер",
+            "category": "barber",
+            "price": {
+              "amount": 13,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Подстригване и брада",
+            "category": "barber",
+            "price": {
+              "amount": 23,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Баща и син · дете до 10 години",
+            "category": "barber",
+            "price": {
+              "amount": 23,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Бръснене на глава с бръснач",
+            "category": "barber",
+            "price": {
+              "amount": 15,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Класическо бръснене",
+            "category": "barber",
+            "price": {
+              "amount": 15,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Подстригване за възрастни · 60+",
+            "category": "barber",
+            "price": {
+              "amount": 10,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          }
+        ],
+        "booking": {
+          "kind": "phone",
+          "phone": "+359885349398"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-06",
+          "validUntil": "2027-02-04",
+          "booking": {
+            "url": "https://barberians.bg/contacts/",
+            "excerpt": "Искаш да резервираш час? · За твоето следващо подстригване или оформяне на брада."
+          },
+          "contact": "https://barberians.bg/contacts/"
+        }
+      }
+    },
+    {
+      "id": "sofia-escapeway-crystal-skull",
+      "before": "7ace493dac4b4c8c574e2399bf0186d3244f623e6f4897cfa449141b14986f2e",
+      "after": "ca99626ba19c30568523f3de921c822951447b8c7ae513c62dc232db9fc17a9d",
+      "row": {
+        "id": "sofia-escapeway-crystal-skull",
+        "name": "Escape Way · Кристалният череп",
+        "cityCode": "68134",
+        "neighborhood": "Център",
+        "address": "София, ул. Княз Борис 104, партер",
+        "locationKind": "premises",
+        "coordinates": null,
+        "category": "other",
+        "website": "https://escapeway.bg/",
+        "phone": "+359882321222",
+        "services": [
+          {
+            "name": "Ескейп стая Кристалният череп",
+            "category": "other",
+            "appointmentModel": "appointment"
+          }
+        ],
+        "openingHours": {
+          "days": [
+            {
+              "weekday": 1,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "22:00"
+                }
+              ]
+            },
+            {
+              "weekday": 2,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "22:00"
+                }
+              ]
+            },
+            {
+              "weekday": 3,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "22:00"
+                }
+              ]
+            },
+            {
+              "weekday": 4,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "22:00"
+                }
+              ]
+            },
+            {
+              "weekday": 5,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "22:00"
+                }
+              ]
+            },
+            {
+              "weekday": 6,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "22:00"
+                }
+              ]
+            },
+            {
+              "weekday": 7,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "22:00"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://escapeway.bg/",
+          "checkedOn": "2026-11-06"
+        },
+        "booking": {
+          "kind": "phone",
+          "phone": "+359882321222"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-06",
+          "validUntil": "2027-02-04",
+          "booking": {
+            "url": "https://escapeway.bg/rooms/crystal-skull/book",
+            "excerpt": "ЗАПАЗИ ЧАС"
+          },
+          "contact": "https://escapeway.bg/rooms/crystal-skull/book"
+        }
+      }
+    },
+    {
+      "id": "sofia-balkan-barber-prespa",
+      "before": "731f60f4a971f22828b00d4c2629a64c1b8e6752df7332ab13b0eb3830967f78",
+      "after": "4b8dfed6218d19a1bb90f69663cc61afa3644e2a8c6b7b1c68b81df2a332947d",
+      "row": {
+        "id": "sofia-balkan-barber-prespa",
+        "name": "Balkan Barber",
+        "cityCode": "68134",
+        "neighborhood": "Център",
+        "address": "София, ул. Преспа 7",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.68926701285841,
+          "longitude": 23.326023205544256,
+          "source": "https://urbandata.sofia.bg/dataset/address_sofia-zip",
+          "method": "verified_official_address",
+          "sourceAddress": "София, ул. Преспа 7",
+          "sourceCityCode": "68134",
+          "sourceNeighborhood": "Център",
+          "sourceWebsite": "https://balkanbarber.com/",
+          "checkedOn": "2026-11-13",
+          "addressId": "40234",
+          "licence": "CC-BY-4.0",
+          "attribution": "ГИС София / Столична община"
+        },
+        "category": "barber",
+        "website": "https://balkanbarber.com/",
+        "phone": "+359877456660",
+        "services": [
+          {
+            "name": "Мъжко подстригване · Йордан",
+            "category": "barber",
+            "description": "Тарифа при Йордан; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 55,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 50,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Освежаване на подстригване · редовни клиенти · Йордан",
+            "category": "barber",
+            "description": "Тарифа при Йордан; включен ДДС20%. Услуга за редовни клиенти.",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Подстригване и оформяне на брада · Йордан",
+            "category": "barber",
+            "description": "Тарифа при Йордан; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 65,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Balkan Ritual · Йордан",
+            "category": "barber",
+            "description": "Тарифа при Йордан; включен ДДС20%. Ритуал с грижа за косата и тялото; допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 85,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 90,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Оформяне на брада · Йордан",
+            "category": "barber",
+            "description": "Тарифа при Йордан; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Бръснене · Йордан",
+            "category": "barber",
+            "description": "Тарифа при Йордан; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 40,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Мъжко подстригване · Ива",
+            "category": "barber",
+            "description": "Тарифа при Ива; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 40,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 50,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Освежаване на подстригване · редовни клиенти · Ива",
+            "category": "barber",
+            "description": "Тарифа при Ива; включен ДДС20%. Услуга за редовни клиенти.",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Подстригване и оформяне на брада · Ива",
+            "category": "barber",
+            "description": "Тарифа при Ива; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 50,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Balkan Ritual · Ива",
+            "category": "barber",
+            "description": "Тарифа при Ива; включен ДДС20%. Ритуал с грижа за косата и тялото; допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 75,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 90,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Оформяне на брада · Ива",
+            "category": "barber",
+            "description": "Тарифа при Ива; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Масаж на глава и лице",
+            "category": "barber",
+            "description": "Самостоятелна услуга или допълнение към бръснарска услуга, при Ваня или Ива; включен ДДС20%.",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          }
+        ],
+        "booking": {
+          "kind": "phone",
+          "phone": "+359877456660"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-11",
+          "validUntil": "2027-02-09",
+          "booking": {
+            "url": "https://balkanbarber.com/services-for-man/",
+            "excerpt": "Book in three steps: Choose your barber, Tap Book on a service, Pick a date & time. Balkan Barber, ul. Prespa7, +359877456660."
+          },
+          "contact": "https://balkanbarber.com/services-for-man/"
+        }
+      }
+    },
+    {
+      "id": "sofia-bulgarian-male-cherkovna",
+      "before": "84c07b26312b07169582330e61dc777d65a85e8dcadbb65f6a3dd8edc3b21bd3",
+      "after": "46d7d3d62e70e4e210e4e0318528526aabbfbbb567d83a8b4343b78529056127",
+      "row": {
+        "id": "sofia-bulgarian-male-cherkovna",
+        "name": "Bulgarian Male · СПА и бръснарница",
+        "cityCode": "68134",
+        "neighborhood": null,
+        "address": "София, ул. Черковна 3А",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.7013011,
+          "longitude": 23.3519881,
+          "source": "https://bulgarianmale.com/kontakti/",
+          "method": "first_party_coordinates"
+        },
+        "category": "barber",
+        "website": "https://bulgarianmale.com/",
+        "phone": "+359889977696",
+        "services": [
+          {
+            "name": "Мъжко подстригване, измиване и стилизиране",
+            "category": "barber",
+            "price": {
+              "amount": 28,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://bulgarianmale.com/czeni/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://bulgarianmale.com/czeni/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Подстригване и оформяне на брада с топла кърпа",
+            "category": "barber",
+            "description": "Подстригване и оформяне на къса брада, с измиване и хидратираща грижа.",
+            "price": {
+              "amount": 38,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://bulgarianmale.com/czeni/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://bulgarianmale.com/czeni/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Мъжко подстригване и класическо бръснене",
+            "category": "barber",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://bulgarianmale.com/czeni/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://bulgarianmale.com/czeni/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Класическо бръснене на лице с топла кърпа",
+            "category": "barber",
+            "price": {
+              "amount": 23,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://bulgarianmale.com/czeni/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://bulgarianmale.com/czeni/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Детайлно оформяне на брада с топла кърпа",
+            "category": "barber",
+            "price": {
+              "amount": 20,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://bulgarianmale.com/czeni/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://bulgarianmale.com/czeni/",
+            "durationCheckedOn": "2026-11-11"
+          }
+        ],
+        "openingHours": {
+          "days": [
+            {
+              "weekday": 1,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 2,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 3,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 4,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 5,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 6,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 7,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "18:00"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://bulgarianmale.com/kontakti/",
+          "checkedOn": "2026-11-11"
+        },
+        "booking": {
+          "kind": "phone",
+          "phone": "+359889977696"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-11",
+          "validUntil": "2027-02-09",
+          "booking": {
+            "url": "https://bulgarianmale.com/kontakti/",
+            "excerpt": "Запазете час — BULGARIAN MALE, ул. Черковна3А. Телефон0889977696. Мъжко подстригване и брада, гладко бръснене."
+          },
+          "contact": "https://bulgarianmale.com/kontakti/"
+        }
+      }
+    },
+    {
+      "id": "sofia-a3-maria-luiza",
+      "before": "4168af0b9c21a443b2d0d6b0df78d86e3562aca9a9a8bd941eee1eba03032a87",
+      "after": "edd2717fbdec9d2bb72a9c7fa2b9116e1556a806bb2736fb4fbd03e260097c73",
+      "row": {
+        "id": "sofia-a3-maria-luiza",
+        "name": "Barbershop A3 · Мария Луиза",
+        "cityCode": "68134",
+        "neighborhood": null,
+        "address": "София, бул. Княгиня Мария Луиза 28",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.70168203992613,
+          "longitude": 23.32317971079197,
+          "source": "https://urbandata.sofia.bg/dataset/address_sofia-zip",
+          "method": "verified_official_address",
+          "sourceAddress": "София, бул. Княгиня Мария Луиза 28",
+          "sourceCityCode": "68134",
+          "sourceNeighborhood": null,
+          "sourceWebsite": "https://barbershop-a3.bg/",
+          "checkedOn": "2026-11-13",
+          "addressId": "47968",
+          "licence": "CC-BY-4.0",
+          "attribution": "ГИС София / Столична община"
+        },
+        "category": "barber",
+        "website": "https://barbershop-a3.bg/",
+        "phone": "+359879055401",
+        "services": [
+          {
+            "name": "Мъжко подстригване",
+            "category": "barber",
+            "price": {
+              "amount": 30,
+              "currency": "BGN",
+              "kind": "fixed",
+              "sourceUrl": "https://barbershop-a3.bg/booking/",
+              "checkedOn": "2026-11-13",
+              "validUntil": "2027-02-11"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 45,
+            "durationSourceUrl": "https://barbershop-a3.bg/booking/",
+            "durationCheckedOn": "2026-11-13"
+          },
+          {
+            "name": "Детско подстригване",
+            "category": "barber",
+            "price": {
+              "amount": 20,
+              "currency": "BGN",
+              "kind": "fixed",
+              "sourceUrl": "https://barbershop-a3.bg/booking/",
+              "checkedOn": "2026-11-13",
+              "validUntil": "2027-02-11"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 15,
+            "durationSourceUrl": "https://barbershop-a3.bg/booking/",
+            "durationCheckedOn": "2026-11-13"
+          }
+        ],
+        "booking": {
+          "kind": "phone",
+          "phone": "+359879055401"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-13",
+          "validUntil": "2027-02-11",
+          "booking": {
+            "url": "https://barbershop-a3.bg/booking/",
+            "excerpt": "Запазете час: +359879055401. София, бул. Княгиня Мария Луиза 28. Мъжко и детско подстригване."
+          },
+          "contact": "https://barbershop-a3.bg/booking/"
+        }
+      }
+    },
+    {
+      "id": "sofia-veronique-dance-20ti-april13",
+      "before": "2784ff0628337f84b6be632ca85b4d1a9c40ff6fa8172af784ee778ae628cb13",
+      "after": "df2537f87d01793f86dd72b26f1a5e8584c2a85a479d359b274a1156933b5dd9",
+      "row": {
+        "id": "sofia-veronique-dance-20ti-april13",
+        "name": "Школа по танци VeroniQue · София",
+        "cityCode": "68134",
+        "neighborhood": null,
+        "address": "София, ул. 20-ти април 13, ет. 2, в безистена",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.692735,
+          "longitude": 23.312721,
+          "source": "https://urbandata.sofia.bg/dataset/address_sofia-zip",
+          "method": "verified_official_address",
+          "sourceAddress": "София, ул. 20-ти април 13, ет. 2, в безистена",
+          "sourceCityCode": "68134",
+          "sourceNeighborhood": null,
+          "sourceWebsite": "https://veronique-bg.com/",
+          "checkedOn": "2026-11-13",
+          "addressId": "18316",
+          "licence": "CC-BY-4.0",
+          "attribution": "ГИС София / Столична община"
+        },
+        "category": "fitness",
+        "website": "https://veronique-bg.com/",
+        "phone": "+359883427650",
+        "services": [
+          {
+            "name": "Класически балет за тийнейджъри и възрастни · основи, техника и палци",
+            "category": "fitness",
+            "description": "Редовно групово посещение в София с предварително записване. Класът включва основи, техника и палци според нивото; таксата не е за детската група или месечна карта. Първото пробно посещение е отделна безплатна възможност.",
+            "price": {
+              "amount": 15,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "едно редовно групово посещение, 60 минути",
+              "sourceUrl": "https://veronique-bg.com/grafik-i-ceni",
+              "checkedOn": "2026-11-13",
+              "validUntil": "2027-02-11"
+            },
+            "appointmentModel": "group_reservation",
+            "durationMin": 60,
+            "durationSourceUrl": "https://veronique-bg.com/grafik-i-ceni",
+            "durationCheckedOn": "2026-11-13"
+          }
+        ],
+        "booking": {
+          "kind": "phone",
+          "phone": "+359883427650"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-13",
+          "validUntil": "2027-02-11",
+          "booking": {
+            "url": "https://veronique-bg.com/grafik-i-ceni",
+            "excerpt": "Софийският график изрично дава 0883 427 650 за информация и записвания за класически балет – основи, техника и палци за тийнейджъри и възрастни."
+          },
+          "contact": "https://veronique-bg.com/contacts"
+        }
+      }
+    },
+    {
+      "id": "sofia-house-of-pilates-van-gogh1",
+      "before": "041e99ffbd1b00940c81475fdf6ab6b6ae239b76dd57fcf2daf87e63bf31a0c8",
+      "after": "f8ed8b69559db6f21259c280d1afe59449b558ef862fd6b358fc2d6dfa7ea775",
+      "row": {
+        "id": "sofia-house-of-pilates-van-gogh1",
+        "name": "House of Pilates",
+        "cityCode": "68134",
+        "neighborhood": "Кръстова вада",
+        "address": "София, ж.к. Кръстова вада, ул. Винсент Ван Гог 1, комплекс Амая 3",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.655778,
+          "longitude": 23.32017,
+          "source": "https://urbandata.sofia.bg/dataset/address_sofia-zip",
+          "method": "verified_official_address",
+          "sourceAddress": "София, ж.к. Кръстова вада, ул. Винсент Ван Гог 1, комплекс Амая 3",
+          "sourceCityCode": "68134",
+          "sourceNeighborhood": "Кръстова вада",
+          "sourceWebsite": "https://houseofpilates.bg/",
+          "checkedOn": "2026-11-14",
+          "addressId": "122994",
+          "licence": "CC-BY-4.0",
+          "attribution": "ГИС София / Столична община"
+        },
+        "category": "fitness",
+        "website": "https://houseofpilates.bg/",
+        "phone": "+359878168888",
+        "services": [
+          {
+            "name": "Пилатес реформър · групова тренировка",
+            "category": "fitness",
+            "description": "20,45 EUR за единично групово посещение без пакет. Записване по телефона; може да се изисква предплащане. Отказ или промяна до12часа преди началото. Не е индивидуалната тарифа33,23 EUR или разделен пакет.",
+            "price": {
+              "amount": 20.45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "единично групово посещение без пакет",
+              "sourceUrl": "https://houseofpilates.bg/prices",
+              "checkedOn": "2026-11-13",
+              "validUntil": "2027-02-11"
+            },
+            "appointmentModel": "group_reservation"
+          }
+        ],
+        "openingHours": {
+          "days": [
+            {
+              "weekday": 1,
+              "periods": [
+                {
+                  "open": "07:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 2,
+              "periods": [
+                {
+                  "open": "07:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 3,
+              "periods": [
+                {
+                  "open": "07:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 4,
+              "periods": [
+                {
+                  "open": "07:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 5,
+              "periods": [
+                {
+                  "open": "07:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 6,
+              "periods": [
+                {
+                  "open": "09:00",
+                  "close": "17:00"
+                }
+              ]
+            },
+            {
+              "weekday": 7,
+              "periods": [
+                {
+                  "open": "09:00",
+                  "close": "17:00"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://houseofpilates.bg/contacts",
+          "checkedOn": "2026-11-13"
+        },
+        "booking": {
+          "kind": "phone",
+          "phone": "+359878168888"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-13",
+          "validUntil": "2027-02-11",
+          "booking": {
+            "url": "https://houseofpilates.bg/contacts",
+            "excerpt": "Контактната страница изрично дава0878168888 за резервации; FAQ и условия§3.1 приемат резервации по телефон, онлайн или на място."
+          },
+          "contact": "https://houseofpilates.bg/contacts"
+        }
+      }
+    },
+    {
+      "id": "sofia-kosara-style-knyaz-boris132",
+      "before": "37b6f022f1c6f087b2f6da8cde707fca17f2bf83ccc97aea5e8c6180b3e2830f",
+      "after": "6beccc5d17dd0224fc5ad46ded34600a7672fae5099b0e93757fc3ff5722cc75",
+      "row": {
+        "id": "sofia-kosara-style-knyaz-boris132",
+        "name": "Kosara Style",
+        "cityCode": "68134",
+        "neighborhood": null,
+        "address": "София, ул. Княз Борис I 132",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.697364,
+          "longitude": 23.319175,
+          "source": "https://urbandata.sofia.bg/dataset/address_sofia-zip",
+          "method": "verified_official_address",
+          "sourceAddress": "София, ул. Княз Борис I 132",
+          "sourceCityCode": "68134",
+          "sourceNeighborhood": null,
+          "sourceWebsite": "https://kosara.style/",
+          "checkedOn": "2026-11-14",
+          "addressId": "44950",
+          "licence": "CC-BY-4.0",
+          "attribution": "ГИС София / Столична община"
+        },
+        "category": "hair",
+        "website": "https://kosara.style/",
+        "phone": "+359879136733",
+        "services": [
+          {
+            "name": "Дамско подстригване",
+            "category": "hair",
+            "description": "От самостоятелната тарифа за подстригване, представена при Велислава Крумова. Сешоар и цвят се избират отделно. Общите условия уточняват, че крайната цена се договаря в салона преди услугата; без приложени промоционални отстъпки.",
+            "price": {
+              "amount": 20,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://kosara.style/podstrigvane-sofia",
+              "checkedOn": "2026-11-14",
+              "validUntil": "2027-02-12"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://kosara.style/podstrigvane-sofia",
+            "durationCheckedOn": "2026-11-14"
+          },
+          {
+            "name": "Мъжко подстригване",
+            "category": "barber",
+            "description": "От самостоятелната тарифа за подстригване, представена при Велислава Крумова. Сешоар и цвят се избират отделно. Общите условия уточняват, че крайната цена се договаря в салона преди услугата; без приложени промоционални отстъпки.",
+            "price": {
+              "amount": 20,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://kosara.style/podstrigvane-sofia",
+              "checkedOn": "2026-11-14",
+              "validUntil": "2027-02-12"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://kosara.style/podstrigvane-sofia",
+            "durationCheckedOn": "2026-11-14"
+          },
+          {
+            "name": "Детско подстригване",
+            "category": "hair",
+            "description": "От самостоятелната тарифа за подстригване, представена при Велислава Крумова. Сешоар и цвят се избират отделно. Общите условия уточняват, че крайната цена се договаря в салона преди услугата; без приложени промоционални отстъпки.",
+            "price": {
+              "amount": 15,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://kosara.style/podstrigvane-sofia",
+              "checkedOn": "2026-11-14",
+              "validUntil": "2027-02-12"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://kosara.style/podstrigvane-sofia",
+            "durationCheckedOn": "2026-11-14"
+          }
+        ],
+        "openingHours": {
+          "days": [
+            {
+              "weekday": 1,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "19:00"
+                }
+              ]
+            },
+            {
+              "weekday": 2,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "19:00"
+                }
+              ]
+            },
+            {
+              "weekday": 3,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "19:00"
+                }
+              ]
+            },
+            {
+              "weekday": 4,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "19:00"
+                }
+              ]
+            },
+            {
+              "weekday": 5,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "19:00"
+                }
+              ]
+            },
+            {
+              "weekday": 6,
+              "periods": [
+                {
+                  "open": "11:00",
+                  "close": "17:00"
+                }
+              ]
+            },
+            {
+              "weekday": 7,
+              "periods": []
+            }
+          ],
+          "sourceUrl": "https://kosara.style/kontakti-kosara-style",
+          "checkedOn": "2026-11-14"
+        },
+        "booking": {
+          "kind": "phone",
+          "phone": "+359879136733"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-14",
+          "validUntil": "2027-02-12",
+          "booking": {
+            "url": "https://kosara.style/",
+            "excerpt": "Как да запазя час? Освен онлайн можеш да се обадиш на +359879136733 в работно време. Запази своя час — онлайн или по телефона."
+          },
+          "contact": "https://kosara.style/kontakti-kosara-style"
+        }
+      }
+    },
+    {
+      "id": "sofia-barberians",
+      "before": "113d510fa55c20ce08133604da209eb89627d47931aece6f817fcf7b21611213",
+      "after": "ceae8b394d59459c3ccf66ea2ace9462aafdf6aefdea82a6b60f6f8251f90e27",
+      "row": {
+        "id": "sofia-barberians",
+        "checkedOn": "2026-11-10",
+        "website": "https://barberians.bg/",
+        "bookingEntry": "phone",
+        "reviewedUrls": [
+          "https://barberians.bg/",
+          "https://barberians.bg/pricing/",
+          "https://booking.setmore.com/scheduleappointment/7ee0b86a-5128-4ed8-91c8-9b8b30ab84aa?lang=Bulgarian",
+          "https://barberians.setmore.com/bg"
+        ],
+        "bookingReview": "phone_booking_reviewed",
+        "notes": "Read actual owner-linked public Setmore service menu first; no staff/date/slot selected. Preserved existing owner phone entry and used only literal standalone owner EUR tariff values. Nine matching service rows retained; haircut+toner omitted because owner says 28 EUR but booking says 23. Provider durations/hours/reviews/photos not imported. Owner and appointment contact match Riccardo Vakkarini 1.",
+        "services": [
+          {
+            "name": "Подстригване",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 18,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Детско подстригване · до 10 години",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 10,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Подстригване с един номер",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 13,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Подстригване и брада",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 23,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Баща и син · дете до 10 години",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 23,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Оформяне на брада",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 10,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Бръснене на глава с бръснач",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 15,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Класическо бръснене",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 15,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Подстригване за възрастни · 60+",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 10,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://barberians.bg/pricing/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          }
+        ],
+        "inventoryIdentity": "68340508bf222c8c447b82c2e753c05761c409327a008849c3ac1ddbfaad7da1"
+      }
+    },
+    {
+      "id": "sofia-reformer-vibe",
+      "before": "7ba88cd053ae90dc7895b7dfa00a5677dc06854fbb6393c7704c6d3fe6f671e0",
+      "after": "7a7cfe04af1f29734f6a87c20a6e664742306626fcf8dfca83f621e6c6996c80",
+      "row": {
+        "id": "sofia-reformer-vibe",
+        "checkedOn": "2026-11-10",
+        "website": "https://reformer-vibe.com/",
+        "bookingEntry": "phone",
+        "reviewedUrls": [
+          "https://reformer-vibe.com/",
+          "https://reformer-vibe.com/booking",
+          "https://reformer-vibe.com/pricing"
+        ],
+        "bookingReview": "phone_booking_reviewed",
+        "notes": "Actual owner reservation date selector read without selecting dates. Price page rendered in browser because text-only extraction omits numeric values. Read current single, duo and package amounts; struck comparison totals and rounded per-session equivalents not imported. Three-visit introductory promotion and annual commitments omitted.",
+        "services": [
+          {
+            "name": "Пилатес реформър · групова тренировка",
+            "category": "fitness",
+            "appointmentModel": "group_reservation",
+            "price": {
+              "amount": 19,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "durationMin": 50,
+            "durationSourceUrl": "https://reformer-vibe.com/pricing",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "Пилатес реформър · индивидуална тренировка",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "price": {
+              "amount": 29,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "durationMin": 50,
+            "durationSourceUrl": "https://reformer-vibe.com/pricing",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "Пилатес реформър · дуетна тренировка за двама",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "двама"
+            },
+            "durationMin": 50,
+            "durationSourceUrl": "https://reformer-vibe.com/pricing",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "Пилатес реформър · карта 4 групови тренировки",
+            "category": "fitness",
+            "appointmentModel": "group_reservation",
+            "description": "Публикувана обща цена за пакета, не зачеркнатата стойност на единични посещения.",
+            "price": {
+              "amount": 69,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 4 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 8 групови тренировки",
+            "category": "fitness",
+            "appointmentModel": "group_reservation",
+            "description": "Публикувана обща цена за пакета, не зачеркнатата стойност на единични посещения.",
+            "price": {
+              "amount": 121,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 8 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 12 групови тренировки",
+            "category": "fitness",
+            "appointmentModel": "group_reservation",
+            "description": "Публикувана обща цена за пакета, не зачеркнатата стойност на единични посещения. Валидност 2 месеца.",
+            "price": {
+              "amount": 167,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 12 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 4 индивидуални тренировки",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "description": "Публикувана обща цена за пакета, не зачеркнатата стойност на единични посещения.",
+            "price": {
+              "amount": 91,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 4 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 8 индивидуални тренировки",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "description": "Публикувана обща цена за пакета, не зачеркнатата стойност на единични посещения.",
+            "price": {
+              "amount": 175,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 8 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 12 индивидуални тренировки",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "description": "Публикувана обща цена за пакета, не зачеркнатата стойност на единични посещения.",
+            "price": {
+              "amount": 235,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://reformer-vibe.com/pricing",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 12 посещения"
+            }
+          }
+        ],
+        "inventoryIdentity": "6619e1a4b8ff6be758948b7e725433e24d800b684316aacdee98e30a9fafb1ba"
+      }
+    },
+    {
+      "id": "sofia-balkan-barber-prespa",
+      "before": "e55705b51b94ad5c16f633ef7cf65cf9fd2221707df400ab9080a1d6f0c844f8",
+      "after": "23e503479e8ba8e5a999a1f85acb841bfc0dbe6ed0c274f5d7c13e4bf526bcac",
+      "row": {
+        "id": "sofia-balkan-barber-prespa",
+        "website": "https://balkanbarber.com/",
+        "bookingEntry": "phone",
+        "bookingReview": "phone_booking_reviewed",
+        "checkedOn": "2026-11-11",
+        "reviewedUrls": [
+          "https://balkanbarber.com/",
+          "https://balkanbarber.com/services/",
+          "https://balkanbarber.com/services-for-man/",
+          "https://balkanbarber.com/robots.txt",
+          "https://book.balkanbarber.com/robots.txt",
+          "https://balkanbarber.com/refund_returns/"
+        ],
+        "notes": "Actual owner Book entry followed first: /services/ -> Men actual page_id1937 redirect /services-for-man/. Live toggled Yordan and Iva individually,12 factual published EUR service variants/actual durations retained, no rank or specialist-price assumptions. Iva has no Shave row, not invented. Hairtouchup expressly regularcustomers; VAT20%, paid extra30EUR massage and staff qualifiers retained. Headface massage clearly separately bookable, not retail/addon-only; included once common Vanya/Iva. Actual linked calendar book.balkanbarber.com/reservations/start?site=1 robotsDisallow:/; stopped without entering restricted host, no bypass/booking/login. Current own matching phone fallback used. Main owner robots permits reviewed pages. Own /refund_returns/ Terms read fully: retail/order and general copyright conditions, no explicit factual tariff reuse licence; not represented as legal clearance, no prose/images/reviews/retail catalog copied. Women/curlies/colour/massagewellness menus not claimed reviewed. Exact premises and contact from own footer/terms; no coordinates or hours invented.",
+        "services": [
+          {
+            "name": "Мъжко подстригване · Йордан",
+            "category": "barber",
+            "description": "Тарифа при Йордан; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 55,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 50,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Освежаване на подстригване · редовни клиенти · Йордан",
+            "category": "barber",
+            "description": "Тарифа при Йордан; включен ДДС20%. Услуга за редовни клиенти.",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Подстригване и оформяне на брада · Йордан",
+            "category": "barber",
+            "description": "Тарифа при Йордан; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 65,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Balkan Ritual · Йордан",
+            "category": "barber",
+            "description": "Тарифа при Йордан; включен ДДС20%. Ритуал с грижа за косата и тялото; допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 85,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 90,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Оформяне на брада · Йордан",
+            "category": "barber",
+            "description": "Тарифа при Йордан; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Бръснене · Йордан",
+            "category": "barber",
+            "description": "Тарифа при Йордан; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 40,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Мъжко подстригване · Ива",
+            "category": "barber",
+            "description": "Тарифа при Ива; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 40,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 50,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Освежаване на подстригване · редовни клиенти · Ива",
+            "category": "barber",
+            "description": "Тарифа при Ива; включен ДДС20%. Услуга за редовни клиенти.",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Подстригване и оформяне на брада · Ива",
+            "category": "barber",
+            "description": "Тарифа при Ива; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 50,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Balkan Ritual · Ива",
+            "category": "barber",
+            "description": "Тарифа при Ива; включен ДДС20%. Ритуал с грижа за косата и тялото; допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 75,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 90,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Оформяне на брада · Ива",
+            "category": "barber",
+            "description": "Тарифа при Ива; включен ДДС20%. Допълнителен масаж не е включен в тази цена.",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Масаж на глава и лице",
+            "category": "barber",
+            "description": "Самостоятелна услуга или допълнение към бръснарска услуга, при Ваня или Ива; включен ДДС20%.",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://balkanbarber.com/services-for-man/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://balkanbarber.com/services-for-man/",
+            "durationCheckedOn": "2026-11-11"
+          }
+        ],
+        "inventoryIdentity": "4ca2eecb47076e9af7b4bc21840dc0a777b359920553cc12be066fabf0e7acc0"
+      }
+    },
+    {
+      "id": "sofia-bulgarian-male-cherkovna",
+      "before": "9604b76f7449afcd0f45a6b0122abcf9f87d58d3fb185ffbaed4159a224d950c",
+      "after": "873ef733c54d58653a8c5c071ffcdc145309ec9e86943d20a94637ab5ebe15be",
+      "row": {
+        "id": "sofia-bulgarian-male-cherkovna",
+        "website": "https://bulgarianmale.com/",
+        "bookingEntry": "phone",
+        "bookingReview": "phone_booking_reviewed",
+        "checkedOn": "2026-11-11",
+        "reviewedUrls": [
+          "https://bulgarianmale.com/",
+          "https://bulgarianmale.com/czeni/",
+          "https://bulgarianmale.com/kontakti/",
+          "https://bulgarianmale.com/robots.txt",
+          "https://book.bulgarianmale.com/robots.txt"
+        ],
+        "notes": "SMALL5 factual own-price subset only, not fullmenu collection. Actual owner Book target book.bulgarianmale.com robotsDisallow:/, stopped before any booking-host content, no bypass. Main domain robots permits homepage/contact/czeni pricing but specifically disallows Terms/privacy/cookies pages. Terms navigation attempt rejected before navigation; no retry/indirect fetch to restricted terms. Consequently terms/access remain UNREVIEWED, no reuse permission or legal clearance claimed. Parent explicitly authorized bounded own factual subset with caveat. Owner visible current /czeni/ five literal EUR prices and real60min durations, not our BGNconversion, no promotions/retail/therapy facts. Own contact matches exact address/phone/hours and actual reservation invitation; phone fallback, not fabricated native availability. No comments, ratings, photos, commercial prose, staff identity or health services copied. Remaining tariffs not exhaustively imported or certified. Exact owner contact does not assert a neighborhood; Poduyane is a municipal district, so neighborhood withheld rather than inferred from building-permit locality.",
+        "services": [
+          {
+            "name": "Мъжко подстригване, измиване и стилизиране",
+            "category": "barber",
+            "price": {
+              "amount": 28,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://bulgarianmale.com/czeni/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://bulgarianmale.com/czeni/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Подстригване и оформяне на брада с топла кърпа",
+            "category": "barber",
+            "description": "Подстригване и оформяне на къса брада, с измиване и хидратираща грижа.",
+            "price": {
+              "amount": 38,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://bulgarianmale.com/czeni/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://bulgarianmale.com/czeni/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Мъжко подстригване и класическо бръснене",
+            "category": "barber",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://bulgarianmale.com/czeni/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://bulgarianmale.com/czeni/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Класическо бръснене на лице с топла кърпа",
+            "category": "barber",
+            "price": {
+              "amount": 23,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://bulgarianmale.com/czeni/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://bulgarianmale.com/czeni/",
+            "durationCheckedOn": "2026-11-11"
+          },
+          {
+            "name": "Детайлно оформяне на брада с топла кърпа",
+            "category": "barber",
+            "price": {
+              "amount": 20,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://bulgarianmale.com/czeni/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2027-02-09"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://bulgarianmale.com/czeni/",
+            "durationCheckedOn": "2026-11-11"
+          }
+        ],
+        "inventoryIdentity": "fb2158468b3f4dba8b6c19c12ce2e9f31c37d391fda31d58ba65fb1eb2ca3ec7"
+      }
+    },
+    {
+      "id": "sofia-a3-maria-luiza",
+      "before": "9b217b0b04ef83a3debd589407f70827a6b7a99cbb938104f81fd784a84f5554",
+      "after": "8d2a12c244e41480770330717119d1d535e2e88a51438d741dede436df79bc5c",
+      "row": {
+        "id": "sofia-a3-maria-luiza",
+        "website": "https://barbershop-a3.bg/",
+        "bookingEntry": "phone",
+        "bookingReview": "phone_booking_reviewed",
+        "checkedOn": "2026-11-13",
+        "reviewedUrls": [
+          "https://barbershop-a3.bg/",
+          "https://barbershop-a3.bg/booking/",
+          "https://barbershop-a3.bg/services-x/",
+          "https://barbershop-a3.bg/saloni-barbershop-sofia-center/"
+        ],
+        "notes": "Own booking page fully read with actual step1of6 named service menu and separate exact venue/appointment phone for София, бул. Княгиня Мария Луиза 28. Retained existing explicit phone path, not a completed branch-selection flow. Only two invariant fees across both own tariff groups imported: male30BGN45min, child20BGN15min; literal BGN retained, not a calculated EUR conversion. Beard15versus20BGN conflicts across own groups, excluded. Saturday10-14 mainbody conflicts with10-19 branchfooter, so all hours omitted; no coordinates guessed. Separate salons page challenge noted, but exact address/phone published independently on root and actual booking page. No service/date/customer selected, reservation made, reviews/ratings/photos copied.",
+        "inventoryIdentity": "adece94ecd2ee0ff76b03434f4f8c030fb00e14c0051132b8f4d783e28dce54c"
+      }
+    },
+    {
+      "id": "sofia-veronique-dance-20ti-april13",
+      "before": "7147142368b45928e2132ef8ea997be7f578c3da991cb82804eabf32fba3e00e",
+      "after": "6789e5f28091cc996f45178b411f49554e011d9fe99faf5be7ad2fa13ee4b4bc",
+      "row": {
+        "id": "sofia-veronique-dance-20ti-april13",
+        "checkedOn": "2026-11-13",
+        "website": "https://veronique-bg.com/",
+        "bookingEntry": "phone",
+        "bookingReview": "phone_booking_reviewed",
+        "reviewedUrls": [
+          "https://veronique-bg.com/",
+          "https://veronique-bg.com/grafik-i-ceni",
+          "https://veronique-bg.com/contacts",
+          "https://veronique-bg.com/classical-ballet",
+          "https://veronique-bg.com/savremenen-tanc"
+        ],
+        "notes": "Own contact route inspected FIRST, then actual Sofia schedule's explicit adult/teen ballet enrolmentphone0883427650 and complete branch tariff. No livecalendar configured on owner navigation; generic messageform not treated as automatic booking. Selected ONLY exact60min classicalballet foundations/technique/pointe teen/adult tariff15EURsingle;90EURmonthly/50EURindividual/12.50EURchild/70EURwedding are distinct, not projected. Programme explicitly givesselectedphone0883, full contact also lists0888 under sameownerVeronikaBratanova; both are public businesscontacts, no conflict. Firsttrialfree not regularprice0 and qualified in publicdescription. Modernchildprogrammeages6–12 conflicts price-row8–14, therefore NOTselected. ExactSofiapremise20tiApril13/floor2/inpassage; BurgasDrama10excluded. ExistingSenSib sharedsamehall has differentindependentownerphone0888341881/ownsite/yoga55+, and is visible as rented morningyoga inVeroniqueprogramme, not sameoperator or newroomclone. Complete current contact/tariff/footers read, ordinarycopyright, no distinct source-use/termslink visible; unshowntermsnotclaimedreviewed. No timetableavailability/openinghoursguessed. No sourceimages/reviews/textcopy, no maps/customerfields/consents/bookings. Coordinatesnull.",
+        "inventoryIdentity": "8bedc40ff53d2625bbcb71c5d64b44c2d7929599e0e6738ce27f282485a7db03"
+      }
+    },
+    {
+      "id": "sofia-house-of-pilates-van-gogh1",
+      "before": "b37a1e1c3e7db7c7cd6aa33ceb9fe477c9a8195b8b2376797d3bfb25a86a79d9",
+      "after": "e8677cccf21489f81d85892dd6090e444d5b53f8b6437237477dc1ab4a2b1bb4",
+      "row": {
+        "id": "sofia-house-of-pilates-van-gogh1",
+        "checkedOn": "2026-11-13",
+        "website": "https://houseofpilates.bg/",
+        "bookingEntry": "phone",
+        "bookingReview": "phone_booking_reviewed",
+        "reviewedUrls": [
+          "https://houseofpilates.bg/",
+          "https://houseofpilates.bg/contacts",
+          "https://houseofpilates.bg/prices",
+          "https://houseofpilates.bg/pilates-reformer",
+          "https://book.houseofpilates.bg/",
+          "https://houseofpilates.bg/terms"
+        ],
+        "notes": "Actual own Book https://book.houseofpilates.bg/ followed first; reader hasnoHTMLlines(JSshell), no claim calendar/onlinefee cleared and noUIretry. Independent own contact explicitly 'Forreservationsandquestions0878168888', FAQ+terms3.1 permitphonebooking; selectedphonepathqualifies withcomplete separate ownregular20.45EUR grouptariff. Fullservicepage identifies realReformer equipment; no durationinvented. Fullterms read:9protectsexpressive materials(text/images/videos/logos), not explicitautomatedextraction/database/factrestriction; minimal publicfacts/freshplainlabels only, no sourcephotos/descriptionslogos. Current dedicatedcontact/service/price/footer repeatVanGogh1Amaya3/0878168888. Terms14hasdifferentcorrespondenceBulgaria102/placeholder0888123456, notusedasnewbranch/contact; candidwarningforroot. OldtermsBGNwording not usedtoconvertfees; literalpublishedEURretained. ContacthoursMonFri07–20weekend09–17read, callhoursnotvenuehours. NoMaps/consent/bookings.",
+        "inventoryIdentity": "8959456d65940f4042cd8f72623691d3f096f0e4ee51bf395f3baa1b7803777d"
+      }
+    },
+    {
+      "id": "sofia-kosara-style-knyaz-boris132",
+      "before": "e03dbda97c5a017695497f4c9106f1055e869faa2f355517f3483c704a638b5d",
+      "after": "cc21c09decd18d0ca4a8ee98f12b879f7c311d3ba28fd3288d41e82fbdcdd067",
+      "row": {
+        "id": "sofia-kosara-style-knyaz-boris132",
+        "website": "https://kosara.style/",
+        "checkedOn": "2026-11-14",
+        "bookingEntry": "phone",
+        "bookingReview": "phone_booking_reviewed",
+        "reviewedUrls": [
+          "https://kosara.style/robots.txt",
+          "https://kosara.style/",
+          "https://kosara.style/zapazi-chas",
+          "https://kosara.style/obshti-usloviya",
+          "https://kosara.style/poveritelnost",
+          "https://kosara.style/biskvitki",
+          "https://kosara.style/friziorski-uslugi-koafior",
+          "https://kosara.style/podstrigvane-sofia",
+          "https://kosara.style/kontakti-kosara-style",
+          "https://kosara.style/za-nas"
+        ],
+        "notes": "Actual owner root Book /zapazi-chas followed FIRST, normalcurrentHTML has nativebookingheader/shell and explicittelephonefallback but no renderedcalendar/menucontrols; NO completedonlinecalendar/availability claim. Independently selectedPHONE path fullyexplicit in rootFAQ/footer and Bookpage: call879136733 in workinghours for appointment. Wholecurrentnative pricepage plus separate /podstrigvane-sofia fullyread via normalHTTP, each agrees women20EUR,men20EUR,child15EUR; dedicatedhaircuttable prints30min each andFAQfixedprices. DedicatedpagepresentedПриВили/VelislavaKrumova, retained in publicdescription ratherthan staff-tiertransfer. Blowdry/colorseparate bysameFAQ, no wash/inclusion/ageguess. GeneralTermsfinalpriceagreedinsalon condition public; no first/fifthvisit/birthdaypromotion applied. Oldersearch/reader cachedsameURL17.89EUR andhours11/16 are superseded by currentnativeHTTP pages, NOTunresolvedsame-timecurrenttariffs or feesconvertedbyus. CurrentContact/About/Terms/Privacy/Cookies allprint exactKnyazBorisI132/879136733 andweekdays10–19/Sat11–17/Sunclosed; holidays24–26Dec/31Dec–2Jan notedledger not ordinaryweeklyhoursinvented. PrivacyregisteredGorublyaneaddress islegalofficeNOTa secondsalon. About confirms ordinaryhair salonwithfounderVelislavaKrumova/SonyaStoychevahair/ViliPetrovanails onepremise, no stafforacademyclone. No clinic/hairlosslaser/scalptreatment/academycourse/modelservice imported. WholeTerms27Oct26 section8 owns text/photo/video/logo/brand and forbids theircopy/usewithoutwrittenpermission; ordinaryIPclause distinguished from expressfacts/database/extraction/automation/personalnoncommercial prohibition notidentified. No content/media/prosecopy or blanketlegalclearance; Privacy/Cookies ordinarydata/cookiecontent. Robots publicpathsallowed, /admin,/dev,/vhod,/api notaccessed. Runtime1681+ALL2000modules normalizeddomain/name/phone879136733/staff878629292/allBoris132 premises no overlap. No accounts, MyAppointments/MyData/privatecontent, subscriptions, consent, inputs/actions/calls/submission, providerrequests, Maps/geocoding/GPS or staticidentity/sharedphoto edits.",
+        "inventoryIdentity": "57e1fadd3fff966a23f1de991b58ba76667b59a2270f23de183032ccad996abd"
+      }
+    },
+    {
+      "id": "sofia-escapeway-crystal-skull",
+      "before": null,
+      "after": "43f5e5dfd51f0c50c5a5652162d36711cddb30bf6ca3b3b2e71edd70b09053bd",
+      "row": null
+    }
+  ]
+}

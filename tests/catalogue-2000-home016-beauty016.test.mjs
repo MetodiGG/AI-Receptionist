@@ -2,7 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import home from '../lib/discovery/catalogue-data/neighborhood-home-education-2000-016-20261113.mjs'
 import beauty from '../lib/discovery/catalogue-data/neighborhood-beauty-2000-016-20261113.mjs'
-import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
+import { SOFIA_CATALOGUE as currentCatalogue } from '../lib/discovery/sofia-catalogue.mjs'
+import { bookingWavePriorCatalogue } from './catalogue-booking-wave-01-scope.mjs'
 import { NEIGHBORHOOD_20261113_REVIEWS as reviews } from '../lib/discovery/catalogue-data/neighborhood-expansion-20261113.mjs'
 import { approvedCatalogueRecord, validateCatalogue } from '../lib/discovery/catalogue-policy.mjs'
 import { assessPricingReview } from '../lib/discovery/catalogue-pricing-review.mjs'
@@ -11,6 +12,7 @@ import { catalogueServicePhotoFields } from '../lib/catalogue-service-photo-keys
 import { serviceThumbnail } from '../lib/service-thumbnail.mjs'
 import { priorCatalogue as beforeNovember27AddressReview } from './catalogue-zapaden-iztok-20261127-scope.mjs'
 
+const SOFIA_CATALOGUE = bookingWavePriorCatalogue(currentCatalogue)
 const now = Date.parse('2026-11-14T12:00:00Z')
 const sources = validateCatalogue([...home.records, ...beauty.records])
 const sourceRow = id => sources.find(business => business.id === id)

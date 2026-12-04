@@ -1,13 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
+import { SOFIA_CATALOGUE as currentCatalogue } from '../lib/discovery/sofia-catalogue.mjs'
+import { bookingWavePriorCatalogue } from './catalogue-booking-wave-01-scope.mjs'
 import { validateCatalogue, approvedCatalogueRecord } from '../lib/discovery/catalogue-policy.mjs'
 import { assessPricingReview, pricingIdentity } from '../lib/discovery/catalogue-pricing-review.mjs'
 import { NEIGHBORHOOD_20261111_RECORDS as records, NEIGHBORHOOD_20261111_REVIEWS as reviews } from '../lib/discovery/catalogue-data/neighborhood-expansion-20261111.mjs'
 import approvedOfficialLocations from '../public/catalogue-official-address-points-20261113.json' with { type: 'json' }
 import { quarterNextPriorCatalogue } from './catalogue-quarter-next-20261123-scope.mjs'
 import { pricedGrowthPriorCatalogue } from './catalogue-priced-growth-20261123-scope.mjs'
+const SOFIA_CATALOGUE = bookingWavePriorCatalogue(currentCatalogue)
 const now = Date.parse('2026-11-11T12:00:00Z')
 const officialById = new Map(approvedOfficialLocations.points.map(row => [row.id, row]))
 function assertReviewedCoordinates(row, originalCoordinates) {

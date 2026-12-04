@@ -12,6 +12,7 @@ export const DETAIL_PRICE_ORDER_RUNTIME = Object.freeze([
 ])
 export const DETAIL_PRICE_ORDER_VALIDATION = Object.freeze([
   'tests/catalogue-offer-recheck-20261204-scope.mjs',
+  'tests/catalogue-only-release-scope.mjs',
   'tests/detail-price-order-scope.mjs',
   'tests/detail-price-order-scope.test.mjs',
   'tests/discovery-detail-price-order.test.mjs',

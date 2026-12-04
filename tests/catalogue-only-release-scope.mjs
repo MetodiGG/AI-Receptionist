@@ -10,6 +10,7 @@ import { searchLocationContactAllowsPath } from './search-location-contact-scope
 import { preparedPhotosPriorSource } from './mobile-details-prepared-photos-scope.mjs'
 import { offerRecheckAllowsFileChange, offerRecheckAllowsNewFile, offerRecheckPriorSource, offerRecheckValidationPriorSource } from './catalogue-offer-recheck-20261204-scope.mjs'
 import { homeServicePriceOrderMatches, homeServicePriceOrderPriorSource } from './home-service-price-order-scope.mjs'
+import { DETAIL_PRICE_ORDER_RUNTIME, detailPriceOrderAllowsFileChange, detailPriceOrderPriorSource } from './detail-price-order-scope.mjs'
 
 // Immutable verification anchors for the two independent, tested histories.
 // A historical test may ignore only the exact unchanged blob from the other
@@ -120,6 +121,18 @@ function priceOrderPreimageMatchesSnapshot(path, commit) {
   return !original.equals(current) && original.equals(git('show', commit + ':' + path))
 }
 
+function detailPriceOrderPreimageMatchesSnapshot(path, commit) {
+  if (!DETAIL_PRICE_ORDER_RUNTIME.includes(path) || !detailPriceOrderAllowsFileChange(path)) return false
+  try {
+    const current = readFileSync(new URL('../' + path, import.meta.url))
+    const original = detailPriceOrderPriorSource(path, current)
+    const snapshot = git('show', commit + ':' + path)
+    // The approved catalogue snapshot predates prepared photos. Both exact
+    // later receipts must unwind to that same immutable historical source.
+    return !original.equals(current) && (original.equals(snapshot) || preparedPhotosPriorSource(path, original).equals(snapshot))
+  } catch { return false }
+}
+
 export const publishedBaselineMatches = path => {
   const snapshot = publishedRuntime.get(path)
   return priceOrderPreimageMatchesSnapshot(path, publishedBaseline) || offerRecheckAllowsNewFile(path) || offerRecheckPreimageMatchesSnapshot(path, publishedBaseline) ||
@@ -129,6 +142,6 @@ export const publishedBaselineMatches = path => {
 }
 export const approvedCatalogueMatches = path => {
   const snapshot = approvedCatalogueRuntime.get(path)
-  return priceOrderPreimageMatchesSnapshot(path, verifiedCatalogueTip) || offerRecheckAllowsNewFile(path) || offerRecheckPreimageMatchesSnapshot(path, verifiedCatalogueTip) || searchLocationContactAllowsPath(path) || signupBookingPhonesAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
+  return priceOrderPreimageMatchesSnapshot(path, verifiedCatalogueTip) || detailPriceOrderPreimageMatchesSnapshot(path, verifiedCatalogueTip) || offerRecheckAllowsNewFile(path) || offerRecheckPreimageMatchesSnapshot(path, verifiedCatalogueTip) || searchLocationContactAllowsPath(path) || signupBookingPhonesAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
     Boolean(snapshot && matches(path, snapshot.hash, snapshot.mode)) || roleMatchedPreimageMatchesSnapshot(path, verifiedCatalogueTip) || onboardingPreimageMatchesSnapshot(path, verifiedCatalogueTip)
 }

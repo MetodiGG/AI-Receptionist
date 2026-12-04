@@ -17,9 +17,13 @@
       "before": "b471733500d70052e9150c12240fbf56f7bc9660193be4a2515cad20f745fa5c",
       "after": "6091245ce6f20d7a39b90644dea419ace4e14273f7367def908eae8a75c2544c"
     },
+    "tests/catalogue-only-release-scope.mjs": {
+      "before": "4a125a0366c015d277c8384876c492328dd022a76cfe0cae6413e3e9f871f7f7",
+      "after": "94cbd2ac4609f374f319795fd2b626981237b27722d12a97c8021220beeca43c"
+    },
     "tests/detail-price-order-scope.mjs": {
       "before": null,
-      "after": "b648db45cd0646bd47b6182e344a1bf30546bd60b2229420cb9e5ea03908ec65"
+      "after": "03c5a2aab6169c9dca0dca3596b85f62a0a081df08724ca1affefd0fe048ece1"
     },
     "tests/detail-price-order-scope.test.mjs": {
       "before": null,

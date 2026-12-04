@@ -1,0 +1,45 @@
+{
+  "base": "a8bb5d9f6862362268c68c159be95d92dce6b488",
+  "files": {
+    "tests/catalogue-offer-recheck-20261204-scope.mjs": {
+      "before": "637cbcf2da6c5ac8bb6d7c9692899918831717a03c97e6187412477a2a2f0f3c",
+      "after": "589ead0fabc9ce544b9625965b35453938a7ceda5d18985623074a5c6ffe50cb"
+    },
+    "tests/catalogue-offer-recheck-20261204.test.mjs": {
+      "before": "f4f5f1d7bb74bcea32f7f45b11e487701aa2df305e05cf5804659559fad6f842",
+      "after": "d9caba522f4d4616776b9b6f8e0821d1b8e409bdcc8e9ea59abd7d7eb777bb00"
+    },
+    "tests/catalogue-only-release-scope.mjs": {
+      "before": "d12470031808cbc39d91278447cec0090f7b1ee71c5a24cbb4bb2ee5cc0da843",
+      "after": "4a125a0366c015d277c8384876c492328dd022a76cfe0cae6413e3e9f871f7f7"
+    },
+    "tests/discovery-card-location-services.test.mjs": {
+      "before": "089acdd1a7beb77f18de5c7ab8cbb5df15790a3438109d9d2de99fcdee1ad557",
+      "after": "aeedbe9e97babf13185b36470658c47cf4c79f283753d1e701f02e846ec7ef09"
+    },
+    "tests/discovery-performance-scope.mjs": {
+      "before": "a541a97f45caca56f099c19f304b332dbe9664f3a67632df2464c54ba199f478",
+      "after": "95785a15c5b1ff3fb9d11a7d2252387c4aa3cd623cec1adc40664b0907c53f68"
+    },
+    "tests/discovery-performance-scope.test.mjs": {
+      "before": "13d18f08f251fa0134f9d93c237098e76ca650567613a3700a11bd94b7824e31",
+      "after": "e5ec54e0131bd91053dbd84b6a9efe553f249a5370d123ca0cf3a224ab2394bf"
+    },
+    "tests/home-service-price-order-scope.mjs": {
+      "before": null,
+      "after": "8f7f836bee9f28235d2d0e9fc95fd3f2ead91c7e28e0bdd0a6d4d0bc34105f63"
+    },
+    "tests/public-detail-photo-preview-scope.mjs": {
+      "before": "487459fe1e3a1dc16f2d227a8aefb5d04becc8b93da6b98f5c6a32e3f84a86f4",
+      "after": "f52b9c1e3610f92a76b7326bc723300a6fcb6dc822ba1237f11b6c8ff9c49592"
+    },
+    "tests/quick-choice-cards.test.mjs": {
+      "before": "5f518714d95ba18e8e734f26e89fac1199f812c681d1907c205eee8d519c73e0",
+      "after": "457704669314de28b4eb659c9bed64512ff45a584c6f45b2f1e6ed1109c141e6"
+    },
+    "tests/sofia-location-image-integrity-20261124-scope.mjs": {
+      "before": "e6270bdf076af4917e6d1d849d35509189aa6063670b5ee7888271d010afdc6e",
+      "after": "163b182d14a558c15be7c4a908c8f73573a6322667baa6e69c0140dd86358a02"
+    }
+  }
+}

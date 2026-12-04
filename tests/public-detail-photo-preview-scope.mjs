@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import receipt from './fixtures/public-detail-photo-preview-approval.json' with { type: 'json' }
 import { preparedPhotosPriorSource } from './mobile-details-prepared-photos-scope.mjs'
 import { appointmentGrowthPriorSource } from './catalogue-verified-sofia-appointment-growth-20261127-scope.mjs'
+import { homeServicePriceOrderPriorSource } from './home-service-price-order-scope.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -13,6 +14,7 @@ const prior = new Map()
 // Both lines of work can follow the same preview snapshot. Each adapter
 // requires its reviewed whole-file digest; unrelated edits survive both.
 function atPreview(path, source, expected) {
+  source = homeServicePriceOrderPriorSource(path, source)
   if (sha(source) === expected) return source
   const withoutPrepared = preparedPhotosPriorSource(path, source)
   return sha(withoutPrepared) === expected ? withoutPrepared : appointmentGrowthPriorSource(path, withoutPrepared)

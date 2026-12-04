@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync } from 'node:fs'
 import receipt from './fixtures/catalogue-offer-recheck-20261204-scope.json' with { type: 'json' }
+import { homeServicePriceOrderValidationPriorSource, priceOrderWorkingTreePaths } from './home-service-price-order-scope.mjs'
 
 export const OFFER_RECHECK_BASE = 'a71fc0a511fd5d678107900bfd91ca3af636d8c4'
 export const OFFER_RECHECK_RECEIPT_PATH = 'tests/fixtures/catalogue-offer-recheck-20261204-scope.json'
@@ -22,7 +23,7 @@ function exactBytes(path, after, source) {
     const file = new URL(path, root)
     const info = lstatSync(file)
     if (!info.isFile() || (info.mode & 0o111)) return false
-    const bytes = readFileSync(file)
+    const bytes = homeServicePriceOrderValidationPriorSource(path, readFileSync(file))
     return (source === undefined || bytes.equals(Buffer.from(source))) && digest(bytes) === after
   } catch {
     return false
@@ -49,13 +50,14 @@ export const offerRecheckAllowsFileChange = path => releaseMatches(path, receipt
 export const offerRecheckAllowsNewFile = path => releaseMatches(path, receipt.runtime, false)
 export const offerRecheckAllowsPath = path => releaseMatches(path, receipt.runtime)
 export const offerRecheckPriorSource = (path, source) => predecessor(path, source, receipt.runtime)
-export const offerRecheckValidationPriorSource = (path, source) => predecessor(path, source, receipt.validation)
+export const offerRecheckValidationPriorSource = (path, source) =>
+  predecessor(path, homeServicePriceOrderValidationPriorSource(path, source), receipt.validation)
 
 // Keep paths belonging to a historical release in that release's own scope.
 // Only exact later additions may be hidden from the earlier path checks.
 export function offerRecheckWorkingTreePaths(pathList, historicalBase) {
   const historicalPaths = new Set(git('diff', '--name-only', '--no-renames', '-z', historicalBase, OFFER_RECHECK_BASE, '--').toString('utf8').split('\0'))
-  return [...pathList].filter(path => historicalPaths.has(path) || (
+  return priceOrderWorkingTreePaths(pathList, historicalBase).filter(path => historicalPaths.has(path) || (
     path === OFFER_RECHECK_RECEIPT_PATH ? !offerRecheckReleaseReceiptMatches()
       : !offerRecheckAllowsPath(path) && !releaseMatches(path, receipt.validation)
   ))

@@ -6,6 +6,7 @@ import receipt from './fixtures/sofia-location-image-integrity-20261124-approval
 import subcategoryReceipt from './fixtures/subcategory-photo-disclosure-20261126-approval.json' with { type: 'json' }
 import { sofiaRpcAllowsFileChange, sofiaRpcAllowsNewFile, sofiaRpcMatchesPriorHash, sofiaRpcPriorSource } from './sofia-location-rpc-isolation-20261125-scope.mjs'
 import { posterPolishKeepsEarlierAddedMenuFile } from './poster-polish-20261126-scope.mjs'
+import { homeServicePriceOrderMatches, homeServicePriceOrderPriorSource } from './home-service-price-order-scope.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const sha = content => createHash('sha256').update(content).digest('hex')
@@ -13,6 +14,7 @@ const prior = new Map()
 const priorSubcategoryDisclosure = new Map()
 
 export function preSubcategoryDisclosureSource(path, source) {
+  source = homeServicePriceOrderPriorSource(path, source)
   if (!Object.hasOwn(subcategoryReceipt.changed, path)) return source
   const { before, after } = subcategoryReceipt.changed[path]
   if (sha(source) !== after) return source
@@ -40,7 +42,7 @@ function exactFile(path, map, pick) {
   catch { return false }
 }
 export const sofiaIntegrityAllowsFileChange = path => Object.hasOwn(receipt.changed, path)
-  ? exactFile(path, receipt.changed, value => value.after) : sofiaRpcAllowsFileChange(path)
+  ? exactFile(path, receipt.changed, value => value.after) : homeServicePriceOrderMatches(path) || sofiaRpcAllowsFileChange(path)
 export const sofiaIntegrityAllowsNewFile = path => Object.hasOwn(receipt.added, path)
   ? exactFile(path, receipt.added, value => value) : sofiaRpcAllowsNewFile(path) || posterPolishKeepsEarlierAddedMenuFile(path)
 export const sofiaIntegrityMatchesPriorHash = (path, hash) => Object.hasOwn(receipt.changed, path)

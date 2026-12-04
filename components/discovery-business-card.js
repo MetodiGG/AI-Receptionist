@@ -11,7 +11,7 @@ import { OutboundBookingButton } from './outbound-booking-button'
 import { PublicAction, PublicActionPair } from './public-action'
 import { isOffsiteBooking } from '../lib/booking-mode.mjs'
 import { homeBusinessPhoto } from '../lib/discovery/home.mjs'
-import { railDirections, railExternalAction, railServiceItems } from '../lib/discovery/rail.mjs'
+import { orderCardServicesByPrice, railDirections, railExternalAction, railServiceItems } from '../lib/discovery/rail.mjs'
 import { detailPriceLabel } from '../lib/discovery/business-details.mjs'
 import { serviceDisplayFacts } from '../lib/discovery/service-presentation.mjs'
 import { businessPhotoStyle } from '../lib/business-photo-layout.mjs'
@@ -28,7 +28,7 @@ export const DiscoveryBusinessCard = memo(function DiscoveryBusinessCard({ row, 
   const en = locale === 'en', internal = row.source === 'gorez'
   const copy = DISCOVERY_COPY[locale] || DISCOVERY_COPY.bg
   const directionsLabel = en ? copy.directions : 'Маршрут'
-  const services = railServiceItems(row)
+  const services = orderCardServicesByPrice(railServiceItems(row))
   const [failedPhoto, setFailedPhoto] = useState(null)
   const [detailsOpen, setDetailsOpen] = useState(false), detailsTrigger = useRef(null)
   const detailRequest = useRef(null)

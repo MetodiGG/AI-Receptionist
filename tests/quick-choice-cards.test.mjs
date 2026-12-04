@@ -246,7 +246,7 @@ test('the type poster removes an already stated package size but preserves its e
   assert.deepEqual(nodeClass(f.tree,'home-business-preview-unit').map(node=>node.props.children),['Валидна 2 месеца'])
   const amounts=nodeClass(f.tree,'home-business-preview-amount')
   assert.equal(amounts.length,2)
-  assert.deepEqual(amounts.map(node=>node.props.children.props.children.replace(/\s/gu,'')),['210€','36€'])
+  assert.deepEqual(amounts.map(node=>node.props.children.props.children.replace(/\s/gu,'')),['36€','210€'])
   const different=fixture({row:business({services:[{...pass,name:'Индивидуален пилатес реформър — карта за 9 тренировки'}]})})
   assert.equal(nodeClass(different.tree,'home-business-preview-unit')[0].props.children,pass.priceUnit)
   assert.deepEqual(row,before)

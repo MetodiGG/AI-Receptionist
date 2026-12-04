@@ -7,6 +7,7 @@ import { NEIGHBORHOOD_20261113_REVIEWS as reviews } from '../lib/discovery/catal
 import { assessPricingReview } from '../lib/discovery/catalogue-pricing-review.mjs'
 import { catalogueServicePhotoFields } from '../lib/catalogue-service-photo-keys.mjs'
 import { serviceThumbnail } from '../lib/service-thumbnail.mjs'
+import { theOneFamousPriorCatalogue } from './the-one-famous-catalogue-20261204-scope.mjs'
 
 const now = Date.parse('2026-11-13T21:00:00Z')
 const row = id => SOFIA_CATALOGUE.find(value => value.id === id)
@@ -20,8 +21,9 @@ test('frozen auto and beauty intakes retain nineteen real businesses and invento
   assert.equal(source.flatMap(item => item.services).length, 35)
   for (const item of source) {
     const current = row(item.id)
-    const assessment = assessPricingReview(current, reviews.find(review => review.id === item.id), now)
-    assert.equal(assessment.state, current.services.some(service => service.price) ? 'reviewed' : 'service_reviewed', item.id)
+    const [historical] = theOneFamousPriorCatalogue([current])
+    const assessment = assessPricingReview(historical, reviews.find(review => review.id === item.id), now)
+    assert.equal(assessment.state, historical.services.some(service => service.price) ? 'reviewed' : 'service_reviewed', item.id)
     for (let index = 0; index < current.services.length; index++) {
       const image = photo(current, index)
       assert.equal(image.type, 'photo', `${item.id}: ${index}`)

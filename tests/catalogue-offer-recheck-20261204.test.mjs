@@ -15,14 +15,16 @@ import { assessPricingReview } from '../lib/discovery/catalogue-pricing-review.m
 import { PUBLIC_CATALOGUE, PUBLIC_CATALOGUE_PRICE_REVIEWS } from '../lib/discovery/public-catalogue.mjs'
 import { cataloguePublicationState } from '../scripts/check-sofia-catalogue.mjs'
 import { priceOrderWorkingTreePaths } from './home-service-price-order-scope.mjs'
+import { theOneFamousPriorCatalogue, theOneFamousPriorSource } from './the-one-famous-catalogue-20261204-scope.mjs'
 
 const root = new URL('../', import.meta.url)
 const git = (...args) => execFileSync('git', args, { cwd: root, maxBuffer: 8 * 1024 * 1024 })
 const split = bytes => bytes.toString('utf8').split('\0').filter(Boolean)
 const now = Date.parse('2026-12-04T12:00:00Z')
-const catalogue = byId(PUBLIC_CATALOGUE)
-const prior = byId(offerRecheckPriorCatalogue(PUBLIC_CATALOGUE))
-const reviews = byId([...BOOKING_PRICE_REVIEWS, ...PUBLIC_CATALOGUE_PRICE_REVIEWS])
+const predecessorCatalogue = theOneFamousPriorCatalogue(PUBLIC_CATALOGUE)
+const catalogue = byId(predecessorCatalogue)
+const prior = byId(offerRecheckPriorCatalogue(predecessorCatalogue))
+const reviews = byId(theOneFamousPriorCatalogue([...BOOKING_PRICE_REVIEWS, ...PUBLIC_CATALOGUE_PRICE_REVIEWS]))
 const max = 'sofia-maxplus-triaditsa-courses', mobile = 'sofia-mobile-luxury-carwash', svet = 'sofia-svetlinki-sheynovo13a'
 const excluding = (value, keys) => Object.fromEntries(Object.entries(value).filter(([key]) => !keys.includes(key)))
 
@@ -35,7 +37,7 @@ test('December 4 price recheck seals exact files, full row variants and the hist
     .filter(path => path !== OFFER_RECHECK_RECEIPT_PATH).sort()
   assert.deepEqual(observed, [...Object.keys(receipt.runtime), ...Object.keys(receipt.validation)].sort())
   for (const [path, { before }] of Object.entries(receipt.runtime)) {
-    const current = readFileSync(new URL(path, root))
+    const current = theOneFamousPriorSource(path, readFileSync(new URL(path, root)))
     assert.ok(offerRecheckAllowsPath(path), path)
     if (before) assert.deepEqual(offerRecheckPriorSource(path, current), git('show', OFFER_RECHECK_BASE + ':' + path), path)
     else assert.equal(offerRecheckPriorSource(path, current), current, path)

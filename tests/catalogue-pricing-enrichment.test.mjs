@@ -8,6 +8,7 @@ import { enrichCataloguePricing } from '../lib/discovery/catalogue-pricing-enric
 import { catalogueBusinessDetails, detailPriceLabel } from '../lib/discovery/business-details.mjs'
 import { normalizeSearchText } from '../lib/discovery/categories.mjs'
 import { BOOKING_REVIEWED_PRICING } from '../lib/discovery/catalogue-data/pricing-booking-review-v1.mjs'
+import { theOneFamousPriorCatalogue } from './the-one-famous-catalogue-20261204-scope.mjs'
 
 test('the historical pricing audit covers its original inventory and registered profiles', () => {
   assert.equal(report.businesses.length, 599)
@@ -21,8 +22,9 @@ test('the historical pricing audit covers its original inventory and registered 
 })
 
 test('reviewed pricing merges into the same IDs without duplicate named services or changed identity', () => {
+  const historicalCatalogue = theOneFamousPriorCatalogue(SOFIA_CATALOGUE)
   for (const update of updates) {
-    const row = SOFIA_CATALOGUE.find(item => item.id === update.id)
+    const row = historicalCatalogue.find(item => item.id === update.id)
     assert.ok(row, update.id)
     assert.equal(new Set(row.services.map(service => normalizeSearchText(service.name))).size, row.services.length, row.id)
     for (const service of update.services) {

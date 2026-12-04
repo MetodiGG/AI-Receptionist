@@ -1,0 +1,2907 @@
+{
+  "base": "c7e0fba53953b70b3c31003b15d99970ceb0bd93",
+  "files": {
+    "docs/catalogue-pricing/booking-and-ranges-20261204.md": {
+      "before": null,
+      "after": "e6e98a03888b0a96b3e37cecd947b5b56464f06fe7beb70ad22771b471b92320"
+    },
+    "docs/catalogue-pricing/the-one-famous-20261204.md": {
+      "before": null,
+      "after": "83da99d8631cb3e72d043e1002c8c33dff7f0fff0f232b8e69a2b3aecabf86a7"
+    },
+    "lib/catalogue-service-photo-associations.mjs": {
+      "before": "3d59cebfff9b58d403666e14867c692ba5b22ce09d22659d102b89af14edaaa4",
+      "after": "bdcf175efa1f7e71cf73f1ca9babfb66bb6b9c0f8cc582597fc9c80be5cee0a3"
+    },
+    "lib/discovery/catalogue-data/pricing-booking-review-v1.mjs": {
+      "before": "bf0efe16cde1deaf5c2638cf1c80447d016bfd8b3497c4692a5ef5bbd16cb95b",
+      "after": "77636df2ceba5fdedd63a4b025a2653540863b369150ad33dd2af0867222c1e8"
+    },
+    "lib/discovery/catalogue-data/the-one-famous-prices-20261204.mjs": {
+      "before": null,
+      "after": "ab51bc7129379d0596487961e9df88ead980ce64c7f2dd0bd30341b1142b878e"
+    },
+    "lib/discovery/catalogue-data/verified-booking-and-ranges-20261204.mjs": {
+      "before": null,
+      "after": "9a72015fdb3745de15d7b8951b439d009554ce8e9d937249a2502ce3b1f4088d"
+    },
+    "lib/discovery/sofia-catalogue.mjs": {
+      "before": "7ba6ff020e081ae6778da2d92f2491e6c190320d1c0bd7469722a2e321ddd7d7",
+      "after": "6b27f0c47d3be0ed60d71246b28c6e50384b3c0cc817174d9e884ef10fa850af"
+    },
+    "lib/locale/service-english.json": {
+      "before": "a05d7b02e150cce515589e80ed9a198f60ac8923ebdf0b582bb7a9ffcd0c0bd7",
+      "after": "32dd39fddd8632baeb0c83231518b5f80d23f51911ea5e8bdb76279d4c37f0c5"
+    },
+    "scripts/audit-catalogue-booking-and-ranges.mjs": {
+      "before": null,
+      "after": "bbcb7f49d0a43d11ee31a7f03e8419fae267fe801dd6c20c46243fcb620ce3bf"
+    },
+    "tests/catalogue-2000-auto003-beauty004.test.mjs": {
+      "before": "4f0a40ae1b393cbfffa09aeeb83ccccbfb821370b631c6c6229c9d80d82fbb38",
+      "after": "f87d129b834850a16a75372085e4d72b2a69b713cae80d4901b64ad9c95a5ae1"
+    },
+    "tests/catalogue-auto-area-20261123.test.mjs": {
+      "before": "158ad35234d9bfd925e923a563a85f5ca73d665e0f234533d542c5228016802c",
+      "after": "b6ff7b8555c58a48a4177ff12291452ac7eb571b57de313008b45bbf003b9b7b"
+    },
+    "tests/catalogue-details-prices-distance.test.mjs": {
+      "before": "699e79d2f22360347226a3885d7640f108dd32259a4ab43eb14af121c01ce4e9",
+      "after": "24078b046025dbe6785088878237298837684e7e38a0a213a387eaf9c81fa44c"
+    },
+    "tests/catalogue-offer-recheck-20261204-scope.mjs": {
+      "before": "589ead0fabc9ce544b9625965b35453938a7ceda5d18985623074a5c6ffe50cb",
+      "after": "b471733500d70052e9150c12240fbf56f7bc9660193be4a2515cad20f745fa5c"
+    },
+    "tests/catalogue-offer-recheck-20261204.test.mjs": {
+      "before": "d9caba522f4d4616776b9b6f8e0821d1b8e409bdcc8e9ea59abd7d7eb777bb00",
+      "after": "db86f1b5543a93707ef37a7195b365b5c170aa5492751efaa02f38c5f8b9229d"
+    },
+    "tests/catalogue-pricing-enrichment.test.mjs": {
+      "before": "750c9b848ad7c7877d18bb522cf8ee6848509a7cef087600e0c486104e7df025",
+      "after": "a571ce44acf9f86626237c14c528df7b2496f8b0671497b56642deddf7442a24"
+    },
+    "tests/discovery-card-location-services.test.mjs": {
+      "before": "aeedbe9e97babf13185b36470658c47cf4c79f283753d1e701f02e846ec7ef09",
+      "after": "663373b7ef65c32ad5488cb366b945c27423dcbcbe9a748a3c18bcc4828b7f44"
+    },
+    "tests/home-service-price-order-scope.mjs": {
+      "before": "8f7f836bee9f28235d2d0e9fc95fd3f2ead91c7e28e0bdd0a6d4d0bc34105f63",
+      "after": "cb33278937c7df82ea23697a13fe0c7ff42dabfb400be294988728b2775b0483"
+    },
+    "tests/the-one-famous-catalogue-20261204-scope.mjs": {
+      "before": null,
+      "after": "e66b51541bd69987ee90ed3d72420479b18d902b5f64505c3f9055d395e2f240"
+    },
+    "tests/the-one-famous-catalogue-20261204.test.mjs": {
+      "before": null,
+      "after": "d7cf306f8689bffb509bce264bd1692dab2f60ea9865155e35890f71dc2b1c60"
+    }
+  },
+  "variants": [
+    {
+      "id": "sofia-abi-beauty-lozenets",
+      "after": "6b0c679983903ff366eb0380baf966beba8f18a9bad95dbe3fc7095d60d5d3bf",
+      "before": "30885d8fc73d8a66d3425a1660a6d10352b642b0a6581814e870f7aec8982a2c",
+      "row": {
+        "id": "sofia-abi-beauty-lozenets",
+        "name": "Abi Beauty · Лозенец",
+        "cityCode": "68134",
+        "neighborhood": "Лозенец",
+        "address": "София, ул. Златовръх 5",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.6740164,
+          "longitude": 23.3340596,
+          "source": "https://www.openstreetmap.org/way/489805870",
+          "method": "verified_address_geocode",
+          "sourceAddress": "София, ул. Златовръх 5",
+          "checkedOn": "2026-11-06",
+          "licence": "ODbL-1.0",
+          "attribution": "© OpenStreetMap contributors"
+        },
+        "category": "beauty",
+        "website": "https://abibeauty.bg/",
+        "phone": "+359890200100",
+        "services": [
+          {
+            "name": "Маникюр с гел лак",
+            "category": "nails",
+            "price": {
+              "amount": 24.99,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Педикюр с гел лак",
+            "category": "nails",
+            "price": {
+              "amount": 39.99,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Лазерно обезкосмяване",
+            "category": "beauty",
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Лазерна епилация на цяло тяло · жени",
+            "category": "beauty",
+            "description": "Една процедура при онлайн резервация. Включва цели крака, цели ръце, пълен интим и подмишници.",
+            "price": {
+              "amount": 105,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Лазерна епилация на цяло тяло · мъже",
+            "category": "beauty",
+            "description": "Една процедура при онлайн резервация. Включените зони са посочени в ценоразписа.",
+            "price": {
+              "amount": 280,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Маникюр с обикновен лак",
+            "category": "nails",
+            "price": {
+              "amount": 15.99,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Сваляне на гел лак",
+            "category": "nails",
+            "price": {
+              "amount": 7.99,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Дамско подстригване със сешоар",
+            "category": "hair",
+            "description": "Публикуван диапазон 23,01–28,12 € според косата.",
+            "price": {
+              "amount": 23.01,
+              "currency": "EUR",
+              "kind": "from",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Мъжко подстригване с машинка",
+            "category": "hair",
+            "price": {
+              "amount": 10.23,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Мъжко подстригване с ножица",
+            "category": "hair",
+            "price": {
+              "amount": 12.78,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          }
+        ],
+        "openingHours": {
+          "days": [
+            {
+              "weekday": 1,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 2,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 3,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 4,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 5,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 6,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 7,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://abibeauty.bg/kontakti/",
+          "checkedOn": "2026-11-06"
+        },
+        "booking": {
+          "kind": "form",
+          "url": "https://reservation.abibeauty.bg/appointment"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-05",
+          "validUntil": "2027-02-03",
+          "booking": {
+            "url": "https://abibeauty.bg/kontakti/",
+            "excerpt": "Запази час онлайн"
+          },
+          "contact": "https://abibeauty.bg/kontakti/"
+        }
+      }
+    },
+    {
+      "id": "sofia-abi-beauty-druzhba-1",
+      "after": "625a9163573d90548f46a9e0d75132639657eefd8429892f75229351fd7dc015",
+      "before": "c0670f411c6099272e21811b52ba04967c7ed417efcf1f3c5711c3725c626c90",
+      "row": {
+        "id": "sofia-abi-beauty-druzhba-1",
+        "name": "Abi Beauty · Дружба 1",
+        "cityCode": "68134",
+        "neighborhood": "Дружба 1",
+        "address": "София, ул. Тирана 187, бл. 187",
+        "locationKind": "premises",
+        "coordinates": null,
+        "category": "beauty",
+        "website": "https://abibeauty.bg/",
+        "phone": "+359890200100",
+        "services": [
+          {
+            "name": "Маникюр с гел лак",
+            "category": "nails",
+            "price": {
+              "amount": 24.99,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Педикюр с гел лак",
+            "category": "nails",
+            "price": {
+              "amount": 39.99,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Лазерно обезкосмяване",
+            "category": "beauty",
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Лазерна епилация на цяло тяло · жени",
+            "category": "beauty",
+            "description": "Една процедура при онлайн резервация. Включва цели крака, цели ръце, пълен интим и подмишници.",
+            "price": {
+              "amount": 105,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Лазерна епилация на цяло тяло · мъже",
+            "category": "beauty",
+            "description": "Една процедура при онлайн резервация. Включените зони са посочени в ценоразписа.",
+            "price": {
+              "amount": 280,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Маникюр с обикновен лак",
+            "category": "nails",
+            "price": {
+              "amount": 15.99,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Сваляне на гел лак",
+            "category": "nails",
+            "price": {
+              "amount": 7.99,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Дамско подстригване със сешоар",
+            "category": "hair",
+            "description": "Публикуван диапазон 23,01–28,12 € според косата.",
+            "price": {
+              "amount": 23.01,
+              "currency": "EUR",
+              "kind": "from",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Мъжко подстригване с машинка",
+            "category": "hair",
+            "price": {
+              "amount": 10.23,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Мъжко подстригване с ножица",
+            "category": "hair",
+            "price": {
+              "amount": 12.78,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://abibeauty.bg/tseni/",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          }
+        ],
+        "openingHours": {
+          "days": [
+            {
+              "weekday": 1,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 2,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 3,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 4,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 5,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 6,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 7,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "20:00"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://abibeauty.bg/kontakti/",
+          "checkedOn": "2026-11-06"
+        },
+        "booking": {
+          "kind": "form",
+          "url": "https://reservation.abibeauty.bg/appointment"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-05",
+          "validUntil": "2027-02-03",
+          "booking": {
+            "url": "https://abibeauty.bg/kontakti/",
+            "excerpt": "Запази час онлайн"
+          },
+          "contact": "https://abibeauty.bg/kontakti/"
+        }
+      }
+    },
+    {
+      "id": "sofia-the-one-famous",
+      "after": "a1c83e55ec854cc1a0d2d1caa0cc87141fa6fe7a06c5bb3eb74f8a817cceae4d",
+      "before": "e74fcd42b8d5593fb418983bd357327ab59b4bc1e8273b3521d635171794d26e",
+      "row": {
+        "id": "sofia-the-one-famous",
+        "name": "The One Famous",
+        "cityCode": "68134",
+        "neighborhood": "Център",
+        "address": "София, ул. Цар Калоян 6",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.6957562279491,
+          "longitude": 23.32275578809672,
+          "source": "https://urbandata.sofia.bg/dataset/address_sofia-zip",
+          "method": "verified_official_address",
+          "sourceAddress": "София, ул. Цар Калоян 6",
+          "sourceCityCode": "68134",
+          "sourceNeighborhood": "Център",
+          "sourceWebsite": "https://www.wearetheone.bg/",
+          "checkedOn": "2026-11-13",
+          "addressId": "43853",
+          "licence": "CC-BY-4.0",
+          "attribution": "ГИС София / Столична община"
+        },
+        "category": "barber",
+        "website": "https://www.wearetheone.bg/",
+        "phone": "+359883442333",
+        "services": [
+          {
+            "name": "Подстригване за мъже",
+            "category": "barber",
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Подравняване и оформяне на брада",
+            "category": "barber",
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Подстригване · Senan",
+            "category": "barber",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 25,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "Коса и брада · Senan",
+            "category": "barber",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 35,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 45,
+            "durationSourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "VIP комбо · коса, брада, вежди и маска · Senan",
+            "category": "barber",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 60,
+            "durationSourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "Оформяне на брада · Senan",
+            "category": "barber",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 20,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 30,
+            "durationSourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "VIP ROOM комбо · Senan",
+            "category": "barber",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 80,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 90,
+            "durationSourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "VIP СПА комбо · Senan",
+            "category": "barber",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 60,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment",
+            "durationMin": 90,
+            "durationSourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "Оформяне на вежди · Senan",
+            "category": "barber",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 10,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          }
+        ],
+        "booking": {
+          "kind": "phone",
+          "phone": "+359883442333"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-05",
+          "validUntil": "2027-02-03",
+          "booking": {
+            "url": "https://www.wearetheone.bg/studio.php?id=10",
+            "excerpt": "Book an appointment"
+          },
+          "contact": "https://www.wearetheone.bg/studio.php?id=10"
+        }
+      }
+    },
+    {
+      "id": "sofia-pilates-maria-reduta",
+      "after": "f6f498c862809951dcf3b761854d59ad9a0d85f4b65e5af3bd460e835f1270bf",
+      "before": "21e2e9930b7dc550f5dd03ad75bfd3cb01740d93afdb5640181b73c9e3333c8c",
+      "row": {
+        "id": "sofia-pilates-maria-reduta",
+        "name": "Pilates Maria · Редута",
+        "cityCode": "68134",
+        "neighborhood": "Редута",
+        "address": "София, Редута, ул. Георги Пеячевич 11",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.695140934250986,
+          "longitude": 23.358238472847127,
+          "source": "https://urbandata.sofia.bg/dataset/address_sofia-zip",
+          "method": "verified_official_address",
+          "sourceAddress": "София, Редута, ул. Георги Пеячевич 11",
+          "sourceCityCode": "68134",
+          "sourceNeighborhood": "Редута",
+          "sourceWebsite": "https://www.pilatesmaria.com/",
+          "checkedOn": "2026-11-13",
+          "addressId": "43198",
+          "licence": "CC-BY-4.0",
+          "attribution": "ГИС София / Столична община"
+        },
+        "category": "fitness",
+        "website": "https://www.pilatesmaria.com/",
+        "phone": "+359898811880",
+        "services": [
+          {
+            "name": "Занятие на реформър",
+            "category": "fitness",
+            "appointmentModel": "group_reservation"
+          }
+        ],
+        "booking": {
+          "kind": "phone",
+          "phone": "+359898811880"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-05",
+          "validUntil": "2027-02-03",
+          "booking": {
+            "url": "https://www.pilatesmaria.com/реформър-студио",
+            "excerpt": "Ако няма подходящ за вас час, звъннете или пишете на 0898 811 880."
+          },
+          "contact": "https://www.pilatesmaria.com/реформър-студио"
+        }
+      }
+    },
+    {
+      "id": "sofia-motorista-carwash",
+      "after": "683571d8fd802db8fb76e5a23869a83265745e47a98a1bf5c980781792f34aa5",
+      "before": "927d923fd4a6c11faeccff769f51576f1249da9751fece1615a8f3206d67d59a",
+      "row": {
+        "id": "sofia-motorista-carwash",
+        "name": "Автокомплекс Моториста · автомивка",
+        "cityCode": "68134",
+        "neighborhood": "Младост 4",
+        "address": "София, Младост 4, ул. Доктор Атанас Москов 7",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.633707,
+          "longitude": 23.3754383,
+          "source": "https://www.openstreetmap.org/node/254476862",
+          "method": "verified_address_geocode",
+          "sourceAddress": "София, Младост 4, ул. Доктор Атанас Москов 7",
+          "checkedOn": "2026-11-06",
+          "licence": "ODbL-1.0",
+          "attribution": "© OpenStreetMap contributors"
+        },
+        "category": "car_wash",
+        "website": "https://www.motorista.bg/",
+        "phone": "+359895822018",
+        "services": [
+          {
+            "name": "Комплексно почистване · лек автомобил",
+            "category": "car_wash",
+            "description": "За поддържан седан или хечбек. При силно замърсяване цената се договаря.",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://www.motorista.bg/avtomivka/leki-avtomobili",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Безконтактно външно измиване · лек автомобил",
+            "category": "car_wash",
+            "price": {
+              "amount": 18,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://www.motorista.bg/avtomivka/leki-avtomobili",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Вътрешно почистване · лек автомобил",
+            "category": "car_wash",
+            "description": "За поддържан седан или хечбек.",
+            "price": {
+              "amount": 18,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://www.motorista.bg/avtomivka/leki-avtomobili",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Външно измиване с гъба · лек автомобил",
+            "category": "car_wash",
+            "price": {
+              "amount": 25,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://www.motorista.bg/avtomivka/leki-avtomobili",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Пране на целия салон · лек автомобил",
+            "category": "car_wash",
+            "description": "Публикуван диапазон 200–340 € за седан или хечбек.",
+            "price": {
+              "amount": 200,
+              "currency": "EUR",
+              "kind": "from",
+              "sourceUrl": "https://www.motorista.bg/avtomivka/leki-avtomobili",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Полиране на комплект фарове",
+            "category": "detailing",
+            "price": {
+              "amount": 50,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://www.motorista.bg/avtomivka/leki-avtomobili",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          }
+        ],
+        "openingHours": {
+          "days": [
+            {
+              "weekday": 1,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "19:00"
+                }
+              ]
+            },
+            {
+              "weekday": 2,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "19:00"
+                }
+              ]
+            },
+            {
+              "weekday": 3,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "19:00"
+                }
+              ]
+            },
+            {
+              "weekday": 4,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "19:00"
+                }
+              ]
+            },
+            {
+              "weekday": 5,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "19:00"
+                }
+              ]
+            },
+            {
+              "weekday": 6,
+              "periods": [
+                {
+                  "open": "09:00",
+                  "close": "19:00"
+                }
+              ]
+            },
+            {
+              "weekday": 7,
+              "periods": [
+                {
+                  "open": "09:00",
+                  "close": "19:00"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://www.motorista.bg/avtomivka",
+          "checkedOn": "2026-11-06"
+        },
+        "booking": {
+          "kind": "form",
+          "url": "https://www.motorista.bg/avtomivka"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-06",
+          "validUntil": "2027-02-04",
+          "booking": {
+            "url": "https://www.motorista.bg/avtomivka",
+            "excerpt": "запазването на час за автомивка става само през он-лайн платформата."
+          },
+          "contact": "https://www.motorista.bg/avtomivka"
+        }
+      }
+    },
+    {
+      "id": "sofia-lux-mbal-sveta-sofia-carwash",
+      "after": "592d28e5146054e267f43d28a0098ce1008749249630c92ba10f5525c63594ef",
+      "before": "a54144ab4be33677c5d6a560195e8a39f68664665a203a3916753e324c37439f",
+      "row": {
+        "id": "sofia-lux-mbal-sveta-sofia-carwash",
+        "name": "Автомивка LUX · МБАЛ Света София",
+        "cityCode": "68134",
+        "neighborhood": "Манастирски ливади",
+        "address": "София, бул. България 104, Корпус 2, ниво -1",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.6595902,
+          "longitude": 23.2843285,
+          "source": "https://www.openstreetmap.org/way/1551254006",
+          "method": "verified_address_geocode",
+          "sourceAddress": "София, бул. България 104, Корпус 2, ниво -1",
+          "checkedOn": "2026-11-06",
+          "licence": "ODbL-1.0",
+          "attribution": "© OpenStreetMap contributors"
+        },
+        "category": "car_wash",
+        "website": "https://www.mbal-sofia.com/",
+        "phone": "+359894405887",
+        "services": [
+          {
+            "name": "Комплексно почистване · лек автомобил",
+            "category": "car_wash",
+            "price": {
+              "amount": 20,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://www.mbal-sofia.com/services/1",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Външно измиване · лек автомобил",
+            "category": "car_wash",
+            "price": {
+              "amount": 13,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://www.mbal-sofia.com/services/1",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Вътрешно почистване · лек автомобил",
+            "category": "car_wash",
+            "price": {
+              "amount": 10,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://www.mbal-sofia.com/services/1",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Цялостно пране · лек автомобил",
+            "category": "car_wash",
+            "price": {
+              "amount": 150,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://www.mbal-sofia.com/services/1",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Пране на една автомобилна седалка",
+            "category": "car_wash",
+            "description": "За една седалка, не за целия автомобил.",
+            "price": {
+              "amount": 20,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://www.mbal-sofia.com/services/1",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Почистване на четири джанти",
+            "category": "car_wash",
+            "price": {
+              "amount": 15,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://www.mbal-sofia.com/services/1",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Почистване и освежаване на кожен салон",
+            "category": "car_wash",
+            "price": {
+              "amount": 70,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://www.mbal-sofia.com/services/1",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Полиране на фарове",
+            "category": "detailing",
+            "description": "Публикуван диапазон 35–40 €.",
+            "price": {
+              "amount": 35,
+              "currency": "EUR",
+              "kind": "from",
+              "sourceUrl": "https://www.mbal-sofia.com/services/1",
+              "checkedOn": "2026-11-06"
+            },
+            "appointmentModel": "appointment"
+          }
+        ],
+        "openingHours": {
+          "days": [
+            {
+              "weekday": 1,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "17:30"
+                }
+              ]
+            },
+            {
+              "weekday": 2,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "17:30"
+                }
+              ]
+            },
+            {
+              "weekday": 3,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "17:30"
+                }
+              ]
+            },
+            {
+              "weekday": 4,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "17:30"
+                }
+              ]
+            },
+            {
+              "weekday": 5,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "17:30"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://www.mbal-sofia.com/services/1",
+          "checkedOn": "2026-11-06"
+        },
+        "booking": {
+          "kind": "phone",
+          "phone": "+359894405887"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-06",
+          "validUntil": "2027-02-04",
+          "booking": {
+            "url": "https://www.mbal-sofia.com/services/",
+            "excerpt": "За запазване на час: 0894 405 887"
+          },
+          "contact": "https://www.mbal-sofia.com/contacts/"
+        }
+      }
+    },
+    {
+      "id": "sofia-flowhaven-pilates",
+      "after": "2276e42f4f424d2ace505dc91d75cf16baea220ded267ae70c7afc0f9de64e0e",
+      "before": "60a9c905c245c64f84f5ceb1454ce8a67c3f737fe59d258bdee900c5f58e1409",
+      "row": {
+        "id": "sofia-flowhaven-pilates",
+        "name": "FlowHaven Pilates",
+        "cityCode": "68134",
+        "neighborhood": "Овча купел 2",
+        "address": "София, ж.к. Овча купел 2, ул. Пиер дьо Ронсар 12",
+        "locationKind": "premises",
+        "coordinates": null,
+        "category": "fitness",
+        "website": "https://flowhavenpilates.com/",
+        "phone": "+359878444944",
+        "services": [
+          {
+            "name": "Групова тренировка по пилатес реформър",
+            "category": "fitness",
+            "appointmentModel": "group_reservation"
+          },
+          {
+            "name": "Пилатес на реформър · 1 посещение",
+            "category": "fitness",
+            "price": {
+              "amount": 17,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://flowhavenpilates.com/pages/%D1%86%D0%B5%D0%BD%D0%B8",
+              "checkedOn": "2026-11-10"
+            },
+            "appointmentModel": "group_reservation"
+          }
+        ],
+        "openingHours": {
+          "days": [
+            {
+              "weekday": 1,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 2,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 3,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 4,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 5,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 6,
+              "periods": [
+                {
+                  "open": "09:00",
+                  "close": "16:00"
+                }
+              ]
+            },
+            {
+              "weekday": 7,
+              "periods": [
+                {
+                  "open": "09:00",
+                  "close": "16:00"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://flowhavenpilates.com/",
+          "checkedOn": "2026-11-06"
+        },
+        "booking": {
+          "kind": "phone",
+          "phone": "+359878444944"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-06",
+          "validUntil": "2027-02-04",
+          "booking": {
+            "url": "https://flowhavenpilates.com/",
+            "excerpt": "Запазете своя час"
+          },
+          "contact": "https://flowhavenpilates.com/"
+        }
+      }
+    },
+    {
+      "id": "sofia-mobile-luxury-carwash",
+      "after": "d31c1e3fc5d59ff4ef2555a323a603e917473ece2fdfdc83ea1dd0dae7205728",
+      "before": "55d1edd882a09a8bccfedbc2fcddcac3f9721a8bd514e07402430a9f1b3574e2",
+      "row": {
+        "id": "sofia-mobile-luxury-carwash",
+        "name": "Mobile Luxury · мобилна автомивка",
+        "cityCode": "68134",
+        "neighborhood": null,
+        "address": null,
+        "locationKind": "service_area",
+        "coordinates": null,
+        "category": "car_wash",
+        "website": "https://www.mobileluxurybg.com/",
+        "phone": "+359899939441",
+        "services": [
+          {
+            "name": "Външно и вътрешно почистване на автомобил · зимна оферта",
+            "category": "car_wash",
+            "description": "На адрес в София след записване. Публикувана зимна оферта до 30 ноември; достъпът и мястото за обслужващия бус се уточняват. При неподходящо време външното миене се пренасрочва.",
+            "price": {
+              "amount": 34,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "зимна оферта до 30.11.2026",
+              "sourceUrl": "https://www.mobileluxurybg.com/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2026-11-30"
+            },
+            "appointmentModel": "home_visit"
+          },
+          {
+            "name": "Външно и вътрешно почистване на автомобил",
+            "category": "car_wash",
+            "description": "Мобилно почистване на един автомобил на адрес в София след записване. Допълнителните услуги се заплащат отделно.",
+            "price": {
+              "amount": 40,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "автомобил",
+              "sourceUrl": "https://www.mobileluxurybg.com/uslugi-otvatre-i-otvan.html",
+              "checkedOn": "2026-12-04",
+              "validUntil": "2026-12-18"
+            },
+            "appointmentModel": "home_visit"
+          }
+        ],
+        "openingHours": {
+          "days": [
+            {
+              "weekday": 1,
+              "periods": [
+                {
+                  "open": "06:00",
+                  "close": "22:00"
+                }
+              ]
+            },
+            {
+              "weekday": 2,
+              "periods": [
+                {
+                  "open": "06:00",
+                  "close": "22:00"
+                }
+              ]
+            },
+            {
+              "weekday": 3,
+              "periods": [
+                {
+                  "open": "06:00",
+                  "close": "22:00"
+                }
+              ]
+            },
+            {
+              "weekday": 4,
+              "periods": [
+                {
+                  "open": "06:00",
+                  "close": "22:00"
+                }
+              ]
+            },
+            {
+              "weekday": 5,
+              "periods": [
+                {
+                  "open": "06:00",
+                  "close": "22:00"
+                }
+              ]
+            },
+            {
+              "weekday": 6,
+              "periods": [
+                {
+                  "open": "06:00",
+                  "close": "22:00"
+                }
+              ]
+            },
+            {
+              "weekday": 7,
+              "periods": [
+                {
+                  "open": "06:00",
+                  "close": "22:00"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://www.mobileluxurybg.com/",
+          "checkedOn": "2026-11-11"
+        },
+        "booking": {
+          "kind": "phone",
+          "phone": "+359899939441"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-11",
+          "validUntil": "2027-02-09",
+          "booking": {
+            "url": "https://www.mobileluxurybg.com/",
+            "excerpt": "Мобилно посещение на адрес в София след записване по телефон, Viber или собствената онлайн форма; телефонът е реалният публикуван контакт."
+          },
+          "contact": "https://www.mobileluxurybg.com/"
+        }
+      }
+    },
+    {
+      "id": "sofia-pilates54-mladost1-block54a",
+      "after": "1ed86a3a943574464760d35abfddc95cdc87fde1f0ade0903278fe014adba095",
+      "before": "d8d2d5c6915d2bd79cf83783422883dc06bbacd13a3bfbc3740324f7aeb56744",
+      "row": {
+        "id": "sofia-pilates54-mladost1-block54a",
+        "name": "Pilates Reformer 54",
+        "cityCode": "68134",
+        "neighborhood": "Младост 1",
+        "address": "София, Младост 1, бл. 54А",
+        "locationKind": "premises",
+        "coordinates": null,
+        "category": "fitness",
+        "website": "https://pilates54.bg/",
+        "phone": "+359885454544",
+        "services": [
+          {
+            "name": "Групова тренировка по пилатес реформър · единично посещение",
+            "category": "fitness",
+            "description": "Водена тренировка на реформър в група до четирима в помещение. Единично посещение с ДДС и предварително плащане. Безплатна отмяна до 4 часа преди началото; след това посещението се отчита като използвано.",
+            "price": {
+              "amount": 20,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "единична групова тренировка с ДДС",
+              "sourceUrl": "https://pilates54.bg/pricing/",
+              "checkedOn": "2026-11-13",
+              "validUntil": "2027-02-11"
+            },
+            "appointmentModel": "group_reservation",
+            "durationMin": 50,
+            "durationSourceUrl": "https://pilates54.bg/",
+            "durationCheckedOn": "2026-11-13"
+          }
+        ],
+        "openingHours": {
+          "days": [
+            {
+              "weekday": 1,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "13:00"
+                },
+                {
+                  "open": "14:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 2,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "13:00"
+                },
+                {
+                  "open": "14:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 3,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "13:00"
+                },
+                {
+                  "open": "14:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 4,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "13:00"
+                },
+                {
+                  "open": "14:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 5,
+              "periods": [
+                {
+                  "open": "08:00",
+                  "close": "13:00"
+                },
+                {
+                  "open": "14:00",
+                  "close": "20:00"
+                }
+              ]
+            },
+            {
+              "weekday": 6,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "16:00"
+                }
+              ]
+            },
+            {
+              "weekday": 7,
+              "periods": [
+                {
+                  "open": "10:00",
+                  "close": "16:00"
+                }
+              ]
+            }
+          ],
+          "sourceUrl": "https://pilates54.bg/contact/",
+          "checkedOn": "2026-11-13"
+        },
+        "booking": {
+          "kind": "phone",
+          "phone": "+359885454544"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-13",
+          "validUntil": "2027-02-11",
+          "booking": {
+            "url": "https://pilates54.bg/terms/",
+            "excerpt": "Предварителното записване е задължително за всички тренировки; възможно е онлайн или по телефона."
+          },
+          "contact": "https://pilates54.bg/contact/"
+        }
+      }
+    },
+    {
+      "id": "sofia-the-one-famous",
+      "after": "b153081736016029c2ae0b8fba3336fb8524955e764024c204decc64c3769c18",
+      "before": "26d634a00d148f15f77893cfb30b37f1756923f1a5d20aebb50bc1d366b9ddf8",
+      "row": {
+        "id": "sofia-the-one-famous",
+        "checkedOn": "2026-11-10",
+        "website": "https://www.wearetheone.bg/",
+        "bookingEntry": "phone",
+        "reviewedUrls": [
+          "https://www.wearetheone.bg/",
+          "https://studiotheone.customer.fitsys.co/reservations/start?site=5"
+        ],
+        "bookingReview": "phone_booking_reviewed",
+        "notes": "Followed owner branch link into actual rendered Fitsys menu for Senan. Import only that named specialist's visible service tariff, not chain-wide teaser rates or other staff. All missing-duration entries remain blank; explicit nail ranges retained. No service selected (0 selected throughout), no next/date/slot/booking action. Existing published branch phone preserved.",
+        "services": [
+          {
+            "name": "Подстригване · Senan",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 25,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "durationMin": 30,
+            "durationSourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "Коса и брада · Senan",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 35,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "durationMin": 45,
+            "durationSourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "VIP комбо · коса, брада, вежди и маска · Senan",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "durationMin": 60,
+            "durationSourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "Оформяне на брада · Senan",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 20,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "durationMin": 30,
+            "durationSourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "VIP ROOM комбо · Senan",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 80,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "durationMin": 90,
+            "durationSourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "VIP СПА комбо · Senan",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 60,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "durationMin": 90,
+            "durationSourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+            "durationCheckedOn": "2026-11-10"
+          },
+          {
+            "name": "Оформяне на вежди · Senan",
+            "category": "barber",
+            "appointmentModel": "appointment",
+            "description": "Публикувана тарифа само при Senan в този обект; другите специалисти имат отделни менюта.",
+            "price": {
+              "amount": 10,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://studiotheone.customer.fitsys.co/reservations/start?site=5",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          }
+        ],
+        "inventoryIdentity": "ed12aec1b80f350bfe528f15f5ed3eead773267daec47272385942c0e36ab7eb"
+      }
+    },
+    {
+      "id": "sofia-mobile-luxury-carwash",
+      "after": "21a53974aa12155056c93bd221a6aebef89ba8138861425b607d48b951b21c2e",
+      "before": "c0473e3a86790f1bef31ed7b99b34c91299137805e26d6b39eb3ab86dbaf820a",
+      "row": {
+        "id": "sofia-mobile-luxury-carwash",
+        "website": "https://www.mobileluxurybg.com/",
+        "bookingEntry": "phone",
+        "bookingReview": "phone_booking_reviewed",
+        "checkedOn": "2026-12-04",
+        "reviewedUrls": [
+          "https://www.mobileluxurybg.com/",
+          "https://www.mobileluxurybg.com/uslugi-otvatre-i-otvan.html",
+          "https://www.mobileluxurybg.com/rezervatsia.html?usluga=full"
+        ],
+        "notes": "Owner service page and corresponding booking form both list EUR 40 for full exterior and interior cleaning. The EUR 34 winter promotion expired and stays unpublished. This is a mobile business without a public visit address; the existing phone booking and service area are unchanged. No booking was started or sent.",
+        "services": [
+          {
+            "name": "Външно и вътрешно почистване на автомобил · зимна оферта",
+            "category": "car_wash",
+            "description": "На адрес в София след записване. Публикувана зимна оферта до 30 ноември; достъпът и мястото за обслужващия бус се уточняват. При неподходящо време външното миене се пренасрочва.",
+            "price": {
+              "amount": 34,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "зимна оферта до 30.11.2026",
+              "sourceUrl": "https://www.mobileluxurybg.com/",
+              "checkedOn": "2026-11-11",
+              "validUntil": "2026-11-30"
+            },
+            "appointmentModel": "home_visit"
+          }
+        ],
+        "inventoryIdentity": "ae453900bd83233d44f728d2b8bf16f6ff5a7a84b6e1f9acc17b673bf33951a0"
+      }
+    },
+    {
+      "id": "sofia-pilates54-mladost1-block54a",
+      "after": "9aacee8e2cc43ccb4fa6958be0c0610d0f4947c05841adc5d4021b326e8e7809",
+      "before": "5c57211c127453f927d8f99fd44ff789d48fb1d46547e52cf90e53059b7e0b61",
+      "row": {
+        "id": "sofia-pilates54-mladost1-block54a",
+        "checkedOn": "2026-11-13",
+        "website": "https://pilates54.bg/",
+        "bookingEntry": "phone",
+        "bookingReview": "phone_booking_reviewed",
+        "reviewedUrls": [
+          "https://pilates54.bg/",
+          "https://pilates54.bg/terms/",
+          "https://pilates54.bg/contact/",
+          "https://pilates54.bg/pricing/",
+          "https://book.pilates54.bg/"
+        ],
+        "notes": "Actual owner Book entry followed FIRST from homepage to https://book.pilates54.bg/: public JS shell only, no service menu rendered in reader or ordinary public GET. No guessed /calendar path, login, account, slot, customer input or booking submitted. Selected PHONE fallback independently explicit in full own /terms section II.8: advance reservation mandatory for all group/individual classes, online system OR phone. Actual branch contact 0885454544 and Mladost1 block54A verified on full /contact and homepage/footer. Registered company address block54B/ap40 in terms is explicitly legal company address, not a second exercise venue; no duplicated branch or fabricated street. Full owner /pricing tariff: group20EUR single,4/64 and10/150 TOTAL packages,duo36 andprivate30 separate; selected only group20EUR with VAT as terms III.10. Homepage explicitly 50min and4 participants per room; trainer-led Reformer selected, not generic gym, medical rehabilitation, Cadillac therapy or chair-service assumption. Literal contact opening periods include13–14 weekday break and10–16 weekends, not calendar availability. Full133-line terms read including cancellation4h/prepayment/ordinary intellectual-property clause25; no explicit automated-extraction/database prohibition found, not a licence conclusion. Public description retains4h late-cancel use condition; packages not divided, trial/deposits/retail omitted. Online menu is honestly unread JS, not priced-reviewed or unavailable forever; no online-only price projected onto phone tariff. Only minimal owner facts and fresh service wording retained, no photos/reviews/Maps harvesting. Coords null.",
+        "inventoryIdentity": "d8830d4c90f36591411fbcf6add47c73624cabf723893df092e5027759021f12"
+      }
+    },
+    {
+      "id": "sofia-flowhaven-pilates",
+      "after": "e170b3e286c7dea397b4d42ba9c903d4f10e371dbb532cc71242d516ee63fbd7",
+      "before": null,
+      "row": null
+    },
+    {
+      "id": "sofia-pilates-maria-reduta",
+      "after": "f5c5a68015d671638e377d06c3a2d57a47200e7e8d7c73981da57b73288bd80b",
+      "before": null,
+      "row": null
+    },
+    {
+      "id": "sofia-motorista-carwash",
+      "after": "c5c16ba87ddd81f096577f287f047877ba10d9f49760b8d139bbc5d057c78f0c",
+      "before": null,
+      "row": null
+    },
+    {
+      "id": "sofia-abi-beauty-lozenets",
+      "after": "c6588c3b7cd57834db7dda63c7ea07461b4bd46d452cbbd90498f2665797834b",
+      "before": null,
+      "row": null
+    },
+    {
+      "id": "sofia-abi-beauty-druzhba-1",
+      "after": "fbae0860020ccd78ec6f71615315b2ad0362bd90ab74c8b5098685377e35221e",
+      "before": null,
+      "row": null
+    },
+    {
+      "id": "sofia-lux-mbal-sveta-sofia-carwash",
+      "after": "401b1a10036768fb7a2f23225183e6d303f5193f9d2ba3ee48f8285a9886ecc5",
+      "before": null,
+      "row": null
+    },
+    {
+      "id": "sofia-jp-studio-reformer",
+      "after": "0eb46f081892f46d4c99c2bed706280c59b9e9ddd483ee07ea3b7938ee77be7a",
+      "before": "0f06565399e5a5d618bff20ce3a12fa07ca01201aa84705cb1d6328a020203ab",
+      "row": {
+        "id": "sofia-jp-studio-reformer",
+        "name": "JP Studio",
+        "cityCode": "68134",
+        "neighborhood": "Студентски град",
+        "address": "София, Студентски град, ул. Проф. д-р Димитър Добрев 8, вх. Б, ет. 2",
+        "locationKind": "premises",
+        "coordinates": null,
+        "category": "fitness",
+        "website": "https://jpstudio.bg/",
+        "phone": "+359885005665",
+        "services": [
+          {
+            "name": "Занятие по реформър пилатес за жени",
+            "category": "fitness",
+            "appointmentModel": "individual_training"
+          },
+          {
+            "name": "Групова тренировка по пилатес реформър · само за жени",
+            "category": "fitness",
+            "description": "Студиото работи само с жени.",
+            "price": {
+              "amount": 15,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "group_reservation"
+          },
+          {
+            "name": "Индивидуална тренировка по пилатес реформър · само за жени",
+            "category": "fitness",
+            "description": "Студиото работи само с жени.",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training"
+          },
+          {
+            "name": "Дуо тренировка по пилатес реформър · само за жени",
+            "category": "fitness",
+            "description": "Обща цена за двете трениращи. Студиото работи само с жени.",
+            "price": {
+              "amount": 50,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "двама",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training"
+          },
+          {
+            "name": "Пилатес реформър · карта 4 групови тренировки · жени",
+            "category": "fitness",
+            "description": "Обща цена за картата. Валидност 30 дни.",
+            "price": {
+              "amount": 56,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 4 посещения",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "group_reservation"
+          },
+          {
+            "name": "Пилатес реформър · карта 8 групови тренировки · жени",
+            "category": "fitness",
+            "description": "Обща цена за картата. Валидност 30 дни.",
+            "price": {
+              "amount": 104,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 8 посещения",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "group_reservation"
+          },
+          {
+            "name": "Пилатес реформър · карта 12 групови тренировки · жени",
+            "category": "fitness",
+            "description": "Обща цена за картата. Валидност 45 дни.",
+            "price": {
+              "amount": 144,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 12 посещения",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "group_reservation"
+          },
+          {
+            "name": "Пилатес реформър · карта 4 индивидуални тренировки · жени",
+            "category": "fitness",
+            "description": "Обща цена за картата. Валидност 30 дни.",
+            "price": {
+              "amount": 116,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 4 посещения",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training"
+          },
+          {
+            "name": "Пилатес реформър · карта 8 индивидуални тренировки · жени",
+            "category": "fitness",
+            "description": "Обща цена за картата. Валидност 30 дни.",
+            "price": {
+              "amount": 224,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 8 посещения",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training"
+          },
+          {
+            "name": "Пилатес реформър · карта 12 индивидуални тренировки · жени",
+            "category": "fitness",
+            "description": "Обща цена за картата. Валидност 45 дни.",
+            "price": {
+              "amount": 312,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 12 посещения",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training"
+          },
+          {
+            "name": "Пилатес реформър · карта 4 дуо тренировки · жени",
+            "category": "fitness",
+            "description": "Обща цена за картата за двете трениращи. Валидност 30 дни.",
+            "price": {
+              "amount": 192,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 4 посещения",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training"
+          },
+          {
+            "name": "Пилатес реформър · карта 8 дуо тренировки · жени",
+            "category": "fitness",
+            "description": "Обща цена за картата за двете трениращи. Валидност 30 дни.",
+            "price": {
+              "amount": 376,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 8 посещения",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training"
+          },
+          {
+            "name": "Пилатес реформър · карта 12 дуо тренировки · жени",
+            "category": "fitness",
+            "description": "Обща цена за картата за двете трениращи. Валидност 45 дни.",
+            "price": {
+              "amount": 540,
+              "currency": "EUR",
+              "kind": "fixed",
+              "unit": "пакет 12 посещения",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "individual_training"
+          }
+        ],
+        "booking": {
+          "kind": "phone",
+          "phone": "+359885005665"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-05",
+          "validUntil": "2027-02-03",
+          "booking": {
+            "url": "https://jpstudio.bg/",
+            "excerpt": "Резервирайте вашият час за Reformer Pilates сега"
+          },
+          "contact": "https://jpstudio.bg/"
+        }
+      }
+    },
+    {
+      "id": "sofia-kometa-autocenter",
+      "after": "509798b3e58937dde9e9b54f5a6001f679c733ea28af739bb5d39eaeaac694f0",
+      "before": "597c53c6da1b249051cbe839a146ea3680953628e41fc5e429e9231998837b08",
+      "row": {
+        "id": "sofia-kometa-autocenter",
+        "name": "Автокомплекс Комета",
+        "cityCode": "68134",
+        "neighborhood": null,
+        "address": "София, Самоковско шосе 181",
+        "locationKind": "premises",
+        "coordinates": null,
+        "category": "auto_repair",
+        "website": "https://autocenter-sofia.bg/",
+        "phone": "+359888450166",
+        "services": [
+          {
+            "name": "Сервизна диагностика и ремонт",
+            "category": "auto_repair",
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Сезонна смяна на гуми",
+            "category": "auto_repair",
+            "appointmentModel": "appointment"
+          }
+        ],
+        "booking": {
+          "kind": "phone",
+          "phone": "+359888450166"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-05",
+          "validUntil": "2027-02-03",
+          "booking": {
+            "url": "https://autocenter-sofia.bg/",
+            "excerpt": "Запазете час онлайн или по телефона"
+          },
+          "contact": "https://autocenter-sofia.bg/"
+        }
+      }
+    },
+    {
+      "id": "sofia-topal-center",
+      "after": "092c42de1bc4327a1185b8db8db38c9d033b02f1388430ec8a8c6534785dd987",
+      "before": "c1266df5eb09321745c2662f4a804426c565b7b452bf47551511449c2cf72004",
+      "row": {
+        "id": "sofia-topal-center",
+        "name": "TOPAL Center",
+        "cityCode": "68134",
+        "neighborhood": "Манастирски ливади",
+        "address": "София, кв. Манастирски ливади, ул. Синанишко езеро 11, бл. 10, ет. 1",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.66478911074433,
+          "longitude": 23.284168480736653,
+          "source": "https://urbandata.sofia.bg/dataset/address_sofia-zip",
+          "method": "verified_official_address",
+          "sourceAddress": "София, кв. Манастирски ливади, ул. Синанишко езеро 11, бл. 10, ет. 1",
+          "sourceCityCode": "68134",
+          "sourceNeighborhood": "Манастирски ливади",
+          "sourceWebsite": "https://topalcenter.com/",
+          "checkedOn": "2026-11-13",
+          "addressId": "98030",
+          "licence": "CC-BY-4.0",
+          "attribution": "ГИС София / Столична община"
+        },
+        "category": "health",
+        "website": "https://topalcenter.com/",
+        "phone": "+359899530539",
+        "services": [
+          {
+            "name": "Физиотерапевтична и мануална терапия",
+            "category": "health",
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Лечебен масаж",
+            "category": "health",
+            "price": {
+              "amount": 70,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Класически масаж",
+            "category": "health",
+            "price": {
+              "amount": 65,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Спортен масаж",
+            "category": "health",
+            "price": {
+              "amount": 70,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Масаж при бременност",
+            "category": "health",
+            "price": {
+              "amount": 70,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Релаксиращ масаж",
+            "category": "health",
+            "price": {
+              "amount": 65,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Антицелулитен масаж",
+            "category": "health",
+            "price": {
+              "amount": 50,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Лимфен дренаж",
+            "category": "health",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Shockwave - Брич",
+            "category": "health",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Shockwave - Вътрешна част бедра",
+            "category": "health",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Shockwave - Дупе",
+            "category": "health",
+            "price": {
+              "amount": 40,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Shockwave - Задна част бедра",
+            "category": "health",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Shockwave - Корем",
+            "category": "health",
+            "price": {
+              "amount": 35,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Shockwave - Прасци",
+            "category": "health",
+            "price": {
+              "amount": 35,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Shockwave - Предна част бедра",
+            "category": "health",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Shockwave - Ръце",
+            "category": "health",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Shockwave - Цели бедра",
+            "category": "health",
+            "price": {
+              "amount": 105,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Преглед и консултация",
+            "category": "health",
+            "description": "Без терапевтична процедура; частна тарифа, без НЗОК.",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Мануална терапия",
+            "category": "health",
+            "price": {
+              "amount": 50,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Комплексна мануална терапия",
+            "category": "health",
+            "price": {
+              "amount": 80,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Физиотерапия и рехабилитация",
+            "category": "health",
+            "price": {
+              "amount": 55,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Първоначална консултация · сколиоза и стойка",
+            "category": "health",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Комплексна оценка и индивидуален терапевтичен план",
+            "category": "health",
+            "price": {
+              "amount": 60,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Индивидуална терапевтична сесия · гръбначни изкривявания",
+            "category": "health",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            },
+            "appointmentModel": "appointment"
+          }
+        ],
+        "booking": {
+          "kind": "phone",
+          "phone": "+359899530539"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-05",
+          "validUntil": "2027-02-03",
+          "booking": {
+            "url": "https://topalcenter.com/kontakti/",
+            "excerpt": "Запишете час"
+          },
+          "contact": "https://topalcenter.com/kontakti/"
+        }
+      }
+    },
+    {
+      "id": "sofia-autobic-asen-yordanov-6b",
+      "after": "4c1c6eec967bcfbaa412ad303008449f1e2c8aa9728c24676c23ffcc124d956f",
+      "before": "fe595e51b641f6fed3451dbc93fe7ab966b722650217f51163c1101161768819",
+      "row": {
+        "id": "sofia-autobic-asen-yordanov-6b",
+        "name": "Ауто Бик · Асен Йорданов 6б",
+        "cityCode": "68134",
+        "neighborhood": null,
+        "address": "София, бул. Асен Йорданов 6б",
+        "locationKind": "premises",
+        "coordinates": {
+          "latitude": 42.674341024365006,
+          "longitude": 23.378557001814542,
+          "source": "https://urbandata.sofia.bg/dataset/address_sofia-zip",
+          "method": "verified_official_address",
+          "sourceAddress": "София, бул. Асен Йорданов 6б",
+          "sourceCityCode": "68134",
+          "sourceNeighborhood": null,
+          "sourceWebsite": "https://autobic.bg/",
+          "checkedOn": "2026-11-13",
+          "addressId": "96439",
+          "licence": "CC-BY-4.0",
+          "attribution": "ГИС София / Столична община"
+        },
+        "category": "auto_repair",
+        "website": "https://autobic.bg/",
+        "phone": "+359888355015",
+        "services": [
+          {
+            "name": "Смяна и баланс на гуми",
+            "category": "auto_repair",
+            "appointmentModel": "appointment"
+          }
+        ],
+        "booking": {
+          "kind": "phone",
+          "phone": "+359888355015"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-06",
+          "validUntil": "2027-02-04",
+          "booking": {
+            "url": "https://autobic.bg/",
+            "excerpt": "Онлайн резервации за смяна на гуми"
+          },
+          "contact": "https://autobic.bg/"
+        }
+      }
+    },
+    {
+      "id": "sofia-noa-beauty-dragan-tsankov",
+      "after": "034d9588e496f4858734f3dd2f5a2f02af6d70387f7c9e1046c970a0c9b46a2e",
+      "before": "8d408e9670bc0bb4c99c0864936c98e86b916c50eb1a2126fce78e670f7dcc05",
+      "row": {
+        "id": "sofia-noa-beauty-dragan-tsankov",
+        "name": "NOĀ Beauty Lounge",
+        "cityCode": "68134",
+        "neighborhood": null,
+        "address": "София, ул. Драган Цанков 23",
+        "locationKind": "premises",
+        "coordinates": null,
+        "category": "nails",
+        "website": "https://noabeautylounge.com/",
+        "phone": "+359885102407",
+        "services": [
+          {
+            "name": "Класически маникюр без лак · Наталия или Елена",
+            "category": "nails",
+            "price": {
+              "amount": 27,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://noabeautylounge.com/manicure/",
+              "checkedOn": "2026-11-13",
+              "validUntil": "2027-02-11"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Класически маникюр с лак · Наталия или Елена",
+            "category": "nails",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://noabeautylounge.com/manicure/",
+              "checkedOn": "2026-11-13",
+              "validUntil": "2027-02-11"
+            },
+            "appointmentModel": "appointment"
+          },
+          {
+            "name": "Маникюр с гел и гел лак · къси нокти · Наталия или Елена",
+            "category": "nails",
+            "price": {
+              "amount": 40,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://noabeautylounge.com/manicure/",
+              "checkedOn": "2026-11-13",
+              "validUntil": "2027-02-11"
+            },
+            "appointmentModel": "appointment"
+          }
+        ],
+        "booking": {
+          "kind": "phone",
+          "phone": "+359885102407"
+        },
+        "verification": {
+          "status": "approved",
+          "checkedOn": "2026-11-13",
+          "validUntil": "2027-02-11",
+          "booking": {
+            "url": "https://noabeautylounge.com/ceni/",
+            "excerpt": "Можете да запазите час онлайн или да се свържете директно с нас по телефона според услугата. Маникюр и педикюр: +359885102407"
+          },
+          "contact": "https://noabeautylounge.com/"
+        }
+      }
+    },
+    {
+      "id": "sofia-jp-studio-reformer",
+      "after": "d4eedb204858289964e0ac5021846d1a87c8b2d610d3663c2cc7139e29c77659",
+      "before": "205460dc37222257c53815de8bc534b231e7530aa23ea2ecba87689329693ee8",
+      "row": {
+        "id": "sofia-jp-studio-reformer",
+        "checkedOn": "2026-11-10",
+        "website": "https://jpstudio.bg/",
+        "bookingEntry": "phone",
+        "reviewedUrls": [
+          "https://jpstudio.bg/",
+          "https://book.jpstudio.bg/?from=top_nav"
+        ],
+        "bookingReview": "phone_booking_reviewed",
+        "notes": "Followed owner Book button to public weekly calendar, with group €15 and individual €30 entries, without selecting a slot. Owner single/group/individual/duo price lists read separately; ladies-only rule and package validity/total-for-two kept. Ignored misleading €5 teaser not backed by a current tariff.",
+        "services": [
+          {
+            "name": "Групова тренировка по пилатес реформър · само за жени",
+            "category": "fitness",
+            "appointmentModel": "group_reservation",
+            "description": "Студиото работи само с жени.",
+            "price": {
+              "amount": 15,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Индивидуална тренировка по пилатес реформър · само за жени",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "description": "Студиото работи само с жени.",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Дуо тренировка по пилатес реформър · само за жени",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "description": "Обща цена за двете трениращи. Студиото работи само с жени.",
+            "price": {
+              "amount": 50,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "двама"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 4 групови тренировки · жени",
+            "category": "fitness",
+            "appointmentModel": "group_reservation",
+            "description": "Обща цена за картата. Валидност 30 дни.",
+            "price": {
+              "amount": 56,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 4 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 8 групови тренировки · жени",
+            "category": "fitness",
+            "appointmentModel": "group_reservation",
+            "description": "Обща цена за картата. Валидност 30 дни.",
+            "price": {
+              "amount": 104,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 8 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 12 групови тренировки · жени",
+            "category": "fitness",
+            "appointmentModel": "group_reservation",
+            "description": "Обща цена за картата. Валидност 45 дни.",
+            "price": {
+              "amount": 144,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 12 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 4 индивидуални тренировки · жени",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "description": "Обща цена за картата. Валидност 30 дни.",
+            "price": {
+              "amount": 116,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 4 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 8 индивидуални тренировки · жени",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "description": "Обща цена за картата. Валидност 30 дни.",
+            "price": {
+              "amount": 224,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 8 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 12 индивидуални тренировки · жени",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "description": "Обща цена за картата. Валидност 45 дни.",
+            "price": {
+              "amount": 312,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 12 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 4 дуо тренировки · жени",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "description": "Обща цена за картата за двете трениращи. Валидност 30 дни.",
+            "price": {
+              "amount": 192,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 4 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 8 дуо тренировки · жени",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "description": "Обща цена за картата за двете трениращи. Валидност 30 дни.",
+            "price": {
+              "amount": 376,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 8 посещения"
+            }
+          },
+          {
+            "name": "Пилатес реформър · карта 12 дуо тренировки · жени",
+            "category": "fitness",
+            "appointmentModel": "individual_training",
+            "description": "Обща цена за картата за двете трениращи. Валидност 45 дни.",
+            "price": {
+              "amount": 540,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://jpstudio.bg/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08",
+              "unit": "пакет 12 посещения"
+            }
+          }
+        ],
+        "inventoryIdentity": "0f1194f8722af22999a9e86aa859655bf2edee6e8a786f9a4f69884888f637e1"
+      }
+    },
+    {
+      "id": "sofia-topal-center",
+      "after": "d7ae6708f3e5cc5ed31ca5ace52550b275911f8688c1a38523ba97f41d987cab",
+      "before": "548790e0aae6a81bc31396f41859ad8c5cd85440f62f9055d352ee8bbe892dee",
+      "row": {
+        "id": "sofia-topal-center",
+        "checkedOn": "2026-11-10",
+        "website": "https://topalcenter.com/",
+        "bookingEntry": "phone",
+        "reviewedUrls": [
+          "https://topalcenter.com/",
+          "https://topalcenter.com/prices/",
+          "https://book.topalcenter.com/reservations/start?site=1"
+        ],
+        "bookingReview": "phone_booking_reviewed",
+        "notes": "Owner explicitly offers appointment phone. Actual online-book link returned 502 in this read-only check; retained existing published phone route. Own EUR prices and ML address verified; no invented duration or claimed online availability. Private prices, not NHIF.",
+        "services": [
+          {
+            "name": "Преглед и консултация",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "description": "Без терапевтична процедура; частна тарифа, без НЗОК.",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Мануална терапия",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 50,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Комплексна мануална терапия",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 80,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Физиотерапия и рехабилитация",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 55,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Първоначална консултация · сколиоза и стойка",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Комплексна оценка и индивидуален терапевтичен план",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 60,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Индивидуална терапевтична сесия · гръбначни изкривявания",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 45,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Лечебен масаж",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 70,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Класически масаж",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 65,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Спортен масаж",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 70,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Масаж при бременност",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 70,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Релаксиращ масаж",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 65,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Антицелулитен масаж",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 50,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          },
+          {
+            "name": "Лимфен дренаж",
+            "category": "health",
+            "appointmentModel": "appointment",
+            "price": {
+              "amount": 30,
+              "currency": "EUR",
+              "kind": "fixed",
+              "sourceUrl": "https://topalcenter.com/prices/",
+              "checkedOn": "2026-11-10",
+              "validUntil": "2027-02-08"
+            }
+          }
+        ],
+        "inventoryIdentity": "b290790827cfff95092bc71348a390f5a5474c8f50475f6f27f062ee9d0146b0"
+      }
+    },
+    {
+      "id": "sofia-noa-beauty-dragan-tsankov",
+      "after": "d65f1d92622a91cd2a9cfaf520366778bea49667136b50efe24c6b98f5b91d46",
+      "before": "33f2d2811572270297fc4771520010fd4b0a9c7738dbea2e417d60526bc60d19",
+      "row": {
+        "id": "sofia-noa-beauty-dragan-tsankov",
+        "website": "https://noabeautylounge.com/",
+        "bookingEntry": "phone",
+        "bookingReview": "phone_booking_reviewed",
+        "checkedOn": "2026-11-13",
+        "reviewedUrls": [
+          "https://noabeautylounge.com/",
+          "https://noabeautylounge.com/manicure/",
+          "https://noabeautylounge.com/ceni/",
+          "https://noabeautylounge.com/salon/",
+          "https://book.noabeautylounge.com/reservations/create"
+        ],
+        "notes": "Own full tariff FAQ explicitly permits phone appointments by service and publishes dedicated nail telephone; exact venue from own root. Nail detail explicitly labels Natalia/Elena tier27/30/40EUR for withoutpolish/polish/shortgel+gelpolish, independently confirmed in current general tariff. Different unnamed tier30/32/42 was not substituted. Old bottom pedicure/add-on tariff conflicts with current rows, excluded. Root independently read real browser booking notice: online reservations temporarily suspended; call or write for appointments. Phone route retained, not a form claim, and actual published own fees are not called unpublished. Salon subpage timed out; no weekly hours published in other reviewed pages, omitted. No durations or neighborhood guessed; no medical/outcome claims or Google review/photo content copied.",
+        "inventoryIdentity": "0c8b804e0f35c3e224f483e035022b6f95d6bfb1700c6d59cfaa4e8250551e82"
+      }
+    },
+    {
+      "id": "sofia-autobic-asen-yordanov-6b",
+      "after": "bcaf5db58ff52e47eed7ba44afecbc05fb874eb82748188c8125167fcdd094e9",
+      "before": null,
+      "row": null
+    },
+    {
+      "id": "sofia-kometa-autocenter",
+      "after": "781f6d56caf4351150c65846cacc7b7598b990b791875737a758e52ac1d3fb9d",
+      "before": null,
+      "row": null
+    }
+  ]
+}

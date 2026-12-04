@@ -364,6 +364,14 @@
         "reason": "The standard exterior/interior package replaces the expired winter offer in public views. Preserve its mobile service scope and separately priced extras.",
         "entriesAdded": { "names": 1, "descriptions": 1, "units": 1 },
         "certifiedHumanTranslation": false
+      },
+      {
+        "checkedOn": "2026-12-04",
+        "businessId": "sofia-the-one-famous",
+        "inventoryIdentity": "2ac5a0c29a237c8a230af0cc6f23581afe4a4532b62a2b453cfb8d6596585991",
+        "reason": "Keep the exact branch booking tariffs distinct from advertised Junior starting prices that were not selectable when checked.",
+        "entriesAdded": { "names": 3, "descriptions": 3, "units": 0 },
+        "certifiedHumanTranslation": false
       }
     ],
     "sourceInventorySha256": "3dc68153b6dbd333d0990cf3c7658bb4e0235f79d7d1e8081cfc226034bab456",
@@ -373,9 +381,9 @@
       "suggestionPairs": "7cc072a02e5afc3310abd0fe61556bde065bd7bc34c39559d82d951cdb9f5760"
     },
     "counts": {
-      "names": 6047,
-      "descriptions": 1795,
-      "units": 662,
+      "names": 6051,
+      "descriptions": 1804,
+      "units": 663,
       "contextualNames": 335
     },
     "review": {
@@ -916,13 +924,16 @@
     "Sylfirm X RF микронидлинг · лице, шия и деколте": "Sylfirm X RF microneedling · face, neck and décolletage",
     "TANITA телесен анализ": "TANITA body analysis",
     "Trawenmoor · тяло": "Trawenmoor · Body",
+    "VIP ROOM комбо": "VIP Room Combo",
     "VIP ROOM комбо · Senan": "VIP ROOM Combo · Senan",
     "VIP ROOM комбо · Teodor": "VIP ROOM Combo · Teodor",
+    "VIP СПА комбо": "VIP Spa Combo",
     "VIP СПА комбо · Abudi": "VIP SPA Combo · Abudi",
     "VIP СПА комбо · Aws": "VIP SPA Combo · Aws",
     "VIP СПА комбо · Senan": "VIP SPA Combo · Senan",
     "VIP комбо · Еди": "VIP combo · Edi",
     "VIP комбо · Емо": "VIP Combo · Emo",
+    "VIP комбо · коса, брада, вежди и маска": "VIP Combo · hair, beard, eyebrows and mask",
     "VIP комбо · коса, брада, вежди и маска · Aws": "VIP Combo · hair, beard, eyebrows and mask · Aws",
     "VIP комбо · коса, брада, вежди и маска · Senan": "VIP Combo · hair, beard, eyebrows and mask · Senan",
     "VIP комбо · коса, брада, вежди, кола маска уши/нос · Abudi": "VIP Combo · hair, beard, eyebrows, waxing ears/nose · Abudi",
@@ -5619,6 +5630,7 @@
     "Смяна и баланс на гума 22″ · джип, кросоувър или бус N1 до 3,5 т": "Tire change and balance 22″ · SUV, crossover or van N1 up to 3,5 t",
     "Смяна и баланс на гума 22″ · лек автомобил": "Tire change and balance 22″ · passenger car",
     "Смяна и баланс на гуми": "Tire change and balance",
+    "Смяна и баланс · за една гума": "Tyre change and balancing · per tyre",
     "Смяна и монтаж на автомобилно стъкло": "Change and installation of automotive glass",
     "Смяна каре": "CV joint replacement",
     "Смяна кормилен накрайник": "Tie-rod end replacement",
@@ -6620,6 +6632,15 @@
     "смяна на предпазен клапан на бойлер": "change of boiler safety valve"
   },
   "descriptions": {
+    "При сваляне на покритие от друг салон се доплащат 5 €.": "Removing a coating applied by another salon costs an additional €5.",
+    "Цената зависи от размера, до 22 цола.": "The price depends on size, up to 22 inches.",
+    "Цената зависи от дължината на косата. Ако подстригването не е налично в онлайн формата, запиши час по телефона на салона.": "The price depends on hair length. If the haircut is not listed in the online form, call the salon to book.",
+    "За седан или хечбек.": "For a sedan or hatchback.",
+    "За едно групово посещение. Отмяна или промяна без загуба на посещението до 12 часа преди тренировката.": "For one group class. Cancel or reschedule up to 12 hours before the class without losing the session.",
+    "Ценоразписът посочва две цени. Коя важи за автомобила се уточнява при записване.": "The price list shows two rates. Confirm which one applies to your car when booking.",
+    "Цената зависи от избрания бръснар и неговия опит. Сайтът обявява Junior тарифа от 10 €, но при проверката тази опция не беше налична за онлайн избор.": "The price depends on the barber and their experience. The website advertises a Junior rate from €10, but that option was not listed for online booking when checked.",
+    "Цената зависи от избрания бръснар и неговия опит. Продължителност: 45–60 мин. Сайтът обявява Junior тарифа от 15 €, но при проверката тази опция не беше налична за онлайн избор.": "The price depends on the barber and their experience. Duration: 45–60 min. The website advertises a Junior rate from €15, but that option was not listed for online booking when checked.",
+    "Цената зависи от избрания бръснар и неговия опит. Сайтът обявява Junior тарифа от 8 €, но при проверката тази опция не беше налична за онлайн избор.": "The price depends on the barber and their experience. The website advertises a Junior rate from €8, but that option was not listed for online booking when checked.",
     "Мобилно почистване на един автомобил на адрес в София след записване. Допълнителните услуги се заплащат отделно.": "Mobile cleaning for one vehicle at a Sofia address, by appointment. Additional services are charged separately.",
     "Обявена цена при онлайн записване. Провери условията за онлайн плащане преди потвърждение.": "Listed price for online booking. Check the online payment terms before confirming.",
     "Присъствен урок по рисуване и приложно изкуство за деца и възрастни. Занятието е индивидуално; записването е по телефона.": "An in-person drawing and applied art lesson for children and adults. The lesson is one-to-one; book by phone.",
@@ -8567,6 +8588,7 @@
     "Часът се уговаря с преподавателя; първоначално се изготвя индивидуален график.": "The class is arranged with the lecturer; an individual schedule is initially drawn up."
   },
   "units": {
+    "гума": "tyre",
     "автомобил": "per vehicle",
     "40 € в сряда": "€40 on Wednesdays",
     "30 € в сряда": "€30 on Wednesdays",

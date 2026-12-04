@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { lstatSync, readFileSync } from 'node:fs'
 import validationReceipt from './fixtures/home-service-price-order-validation.json' with { type: 'json' }
+import { theOneFamousPriorSource, theOneFamousWorkingTreePaths } from './the-one-famous-catalogue-20261204-scope.mjs'
 
 // Exact, reviewed source changes for the homepage card's two selected prices.
 // Historical guards must still catch unsanctioned edits in these same files.
@@ -39,8 +40,8 @@ function exactBytes(path, expected, source) {
   try {
     const file = new URL(path, root), mode = lstatSync(file)
     if (!mode.isFile() || (mode.mode & 0o111)) return false
-    const bytes = readFileSync(file)
-    return (source === undefined || bytes.equals(Buffer.from(source))) && hash(bytes) === expected
+    const bytes = theOneFamousPriorSource(path, readFileSync(file))
+    return (source === undefined || bytes.equals(Buffer.from(theOneFamousPriorSource(path, source)))) && hash(bytes) === expected
   } catch {
     return false
   }
@@ -72,13 +73,14 @@ function validationEntry(path) {
 }
 
 export function homeServicePriceOrderValidationPriorSource(path, source) {
+  source = theOneFamousPriorSource(path, source)
   const entry = validationEntry(path)
   return entry?.before && exactBytes(path, entry.after, source) ? predecessor(path, source, entry.before) : source
 }
 
 export function priceOrderWorkingTreePaths(pathList, historicalBase) {
   const historicalPaths = new Set(git('diff', '--name-only', '--no-renames', '-z', historicalBase, HOME_SERVICE_PRICE_ORDER_BASE, '--').toString('utf8').split('\0'))
-  return [...pathList].filter(path => {
+  return theOneFamousWorkingTreePaths(pathList, historicalBase).filter(path => {
     if (historicalPaths.has(path)) return true
     if (path === HOME_SERVICE_PRICE_ORDER_VALIDATION_RECEIPT) return !priceOrderValidationReceiptMatches()
     const entry = validationEntry(path)

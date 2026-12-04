@@ -356,6 +356,14 @@
         "reason": "Review covers two distinct automotive services, the Volkswagen Group brand scope and the need to confirm time and price with the workshop.",
         "entriesAdded": { "names": 2, "descriptions": 2, "units": 0 },
         "certifiedHumanTranslation": false
+      },
+      {
+        "checkedOn": "2026-12-04",
+        "businessId": "sofia-mobile-luxury-carwash",
+        "inventoryIdentity": "ae453900bd83233d44f728d2b8bf16f6ff5a7a84b6e1f9acc17b673bf33951a0",
+        "reason": "The standard exterior/interior package replaces the expired winter offer in public views. Preserve its mobile service scope and separately priced extras.",
+        "entriesAdded": { "names": 1, "descriptions": 1, "units": 1 },
+        "certifiedHumanTranslation": false
       }
     ],
     "sourceInventorySha256": "3dc68153b6dbd333d0990cf3c7658bb4e0235f79d7d1e8081cfc226034bab456",
@@ -365,9 +373,9 @@
       "suggestionPairs": "7cc072a02e5afc3310abd0fe61556bde065bd7bc34c39559d82d951cdb9f5760"
     },
     "counts": {
-      "names": 6046,
-      "descriptions": 1793,
-      "units": 661,
+      "names": 6047,
+      "descriptions": 1795,
+      "units": 662,
       "contextualNames": 335
     },
     "review": {
@@ -1391,6 +1399,7 @@
     "Възстановяваща терапия за ръце": "Restorative Hand Therapy",
     "Външен детайлинг · Exterior Premium": "External detailing · Exterior Premium",
     "Външна детайлна обработка на автомобил": "Vehicle exterior detailing",
+    "Външно и вътрешно почистване на автомобил": "Exterior and interior car cleaning",
     "Външно и вътрешно почистване на автомобил · зимна оферта": "External and internal car cleaning · winter offer",
     "Външно измиване · Exterior Basic": "External washing · Exterior Basic",
     "Външно измиване · лек автомобил": "External washing · passenger car",
@@ -6611,6 +6620,8 @@
     "смяна на предпазен клапан на бойлер": "change of boiler safety valve"
   },
   "descriptions": {
+    "Мобилно почистване на един автомобил на адрес в София след записване. Допълнителните услуги се заплащат отделно.": "Mobile cleaning for one vehicle at a Sofia address, by appointment. Additional services are charged separately.",
+    "Обявена цена при онлайн записване. Провери условията за онлайн плащане преди потвърждение.": "Listed price for online booking. Check the online payment terms before confirming.",
     "Присъствен урок по рисуване и приложно изкуство за деца и възрастни. Занятието е индивидуално; записването е по телефона.": "An in-person drawing and applied art lesson for children and adults. The lesson is one-to-one; book by phone.",
     "Цената е с ДДС. За допълнително монтирана газова или метанова уредба се доплащат 5 €. Онлайн записването е за следващия работен ден; заявка за същия ден може да бъде отказана.": "VAT is included. An aftermarket LPG or CNG system costs €5 extra. Online booking applies to the next working day; same-day requests may be declined.",
     "Месечна такса. Включва подготовка на домашни, дигитална математика и 2 учебни часа английски или немски седмично. Отстъпки: 5% за второ дете или 5% при предплащане на срок; сайтът не уточнява дали се комбинират. Формата е за пробно посещение, не за плащане или прием.": "Monthly fee. Includes homework support, digital maths and 2 weekly academic hours of English or German. A 5% discount is listed for a second child and a 5% discount for prepaying a school term; the site does not say whether they combine. The form requests a trial visit, not payment or enrolment.",
@@ -8556,6 +8567,7 @@
     "Часът се уговаря с преподавателя; първоначално се изготвя индивидуален график.": "The class is arranged with the lecturer; an individual schedule is initially drawn up."
   },
   "units": {
+    "автомобил": "per vehicle",
     "40 € в сряда": "€40 on Wednesdays",
     "30 € в сряда": "€30 on Wednesdays",
     "едно посещение · 2 учебни часа": "one visit · 2 school periods",

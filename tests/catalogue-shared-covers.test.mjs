@@ -113,10 +113,12 @@ test('the real public catalogue search attaches the shared source from one expan
 })
 
 test('the real public detail handler attaches the same cover without changing actual branch information or booking', async () => {
+  const { offerRecheckPriorCatalogue } = await import('./catalogue-offer-recheck-20261204-scope.mjs')
+  const [record] = offerRecheckPriorCatalogue([entry(target)])
   const reads = []
   let clock = now
   const handler = createPublicBusinessDetailsHandler({ config: { enabled: true, environment: 'development' }, now: () => clock,
-    findCatalogue: id => entry(id), allowAttempt: async () => true,
+    findCatalogue: id => id === target ? record : entry(id), allowAttempt: async () => true,
     readCataloguePhotos: async ids => { reads.push(sharedCataloguePhotoIds(ids)); return [sourceRow()] } })
   const request = () => new Request('https://gorez.test/api/public/discovery/business/' + target, { headers: { Origin: 'https://gorez.test' } })
   const response = await handler(request(), target)

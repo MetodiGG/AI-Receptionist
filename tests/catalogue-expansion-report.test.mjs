@@ -32,8 +32,9 @@ test('report distinguishes real specialties without mutating underlying categori
 })
 
 test('expansion report counts unique new businesses separately from services, prices, mobile providers and excluded clinics', async () => {
+  const { offerRecheckPriorCatalogue } = await import('./catalogue-offer-recheck-20261204-scope.mjs')
   const baseline = JSON.parse(await readFile(new URL('../docs/catalogue-pricing/expansion-baseline-20261111.json', import.meta.url), 'utf8'))
-  const report = catalogueExpansionReport(SOFIA_CATALOGUE, { baseline, now: Date.parse('2026-11-11T12:00:00Z') })
+  const report = catalogueExpansionReport(offerRecheckPriorCatalogue(SOFIA_CATALOGUE), { baseline, now: Date.parse('2026-11-11T12:00:00Z') })
   assert.equal(report.comparison.addedBusinesses, NEIGHBORHOOD_20261111_RECORDS.length)
   assert.equal(report.comparison.addedPremises + report.comparison.addedMobileProviders, report.comparison.addedBusinesses)
   assert.equal(report.comparison.addedByNeighborhood.reduce((sum, row) => sum + row.businesses, 0), report.comparison.addedBusinesses)

@@ -9,6 +9,8 @@ import {
   searchLocationContactAllowsFileChange, searchLocationContactPriorSource,
 } from './search-location-contact-scope.mjs'
 
+import { offerRecheckValidationPriorSource, offerRecheckWorkingTreePaths } from './catalogue-offer-recheck-20261204-scope.mjs'
+
 const cwd = new URL('../', import.meta.url)
 const git = (...args) => execFileSync('git', args, { cwd, maxBuffer: 8 * 1024 * 1024 })
 const sha = data => createHash('sha256').update(data).digest('hex')
@@ -17,12 +19,13 @@ const receiptPath = 'tests/fixtures/search-location-contact-approval.json'
 
 test('the search, nearby and signup contact fixes are sealed against the previous GoRez production revision', () => {
   assert.equal(receipt.base, SEARCH_LOCATION_CONTACT_BASE)
-  const observed = [...new Set([...paths(git('diff', '--name-only', '--no-renames', '-z', receipt.base, '--')),
-    ...paths(git('ls-files', '--others', '--exclude-standard', '-z'))])].filter(path => path !== receiptPath).sort()
+  const observed = offerRecheckWorkingTreePaths(new Set([...paths(git('diff', '--name-only', '--no-renames', '-z', receipt.base, '--')),
+    ...paths(git('ls-files', '--others', '--exclude-standard', '-z'))]), receipt.base).filter(path => path !== receiptPath).sort()
   assert.deepEqual(observed, Object.keys(receipt.files).sort())
   assert.deepEqual(observed.filter(path => !path.startsWith('tests/')), [...SEARCH_LOCATION_CONTACT_RUNTIME].sort())
   for (const path of observed) {
-    const expected = receipt.files[path], file = new URL(path, cwd), stat = lstatSync(file), current = readFileSync(file)
+    const expected = receipt.files[path], file = new URL(path, cwd), stat = lstatSync(file)
+    const current = offerRecheckValidationPriorSource(path, readFileSync(file))
     assert.ok(stat.isFile() && !(stat.mode & 0o111), path)
     assert.equal(sha(current), expected.after, path)
     assert.equal(searchLocationContactAllowsPath(path), true, path)

@@ -3,8 +3,10 @@ import assert from 'node:assert/strict'
 import { serviceDisplayFacts, servicePresentation } from '../lib/discovery/service-presentation.mjs'
 import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
 import { catalogueBusinessDetails } from '../lib/discovery/business-details.mjs'
+import { offerRecheckPriorCatalogue } from './catalogue-offer-recheck-20261204-scope.mjs'
 
 const audit = 'Текуща цена с отстъпка, валидна САМО при онлайн записване, проверена на 10.11.2026. Условията се потвърждават при записване; не е зачеркнатата стара цена.'
+const historicalGpoint = offerRecheckPriorCatalogue(SOFIA_CATALOGUE).filter(row => row.id.startsWith('sofia-gpoint-'))
 
 test('G Point review narration becomes one compact online-only discount condition in both locales', () => {
   const service = Object.freeze({ name: 'Лазерна епилация · Цяло лице · жени', price: 30, priceUnit: 'процедура', priceKind: 'fixed', description: audit })
@@ -16,8 +18,8 @@ test('G Point review narration becomes one compact online-only discount conditio
   assert.equal(service.price, 30)
 })
 
-test('all current G Point catalogue service descriptions are shortened without changing source facts', () => {
-  const records = SOFIA_CATALOGUE.filter(row => row.id.startsWith('sofia-gpoint-'))
+test('the November 22 G Point service descriptions are shortened without changing source facts', () => {
+  const records = historicalGpoint
   const before = JSON.stringify(records)
   let services = 0
   for (const record of records) {
@@ -38,7 +40,7 @@ test('all current G Point catalogue service descriptions are shortened without c
 test('fresh G Point prices and discount badges cannot leak into a date before the source review', () => {
   const beforeReview = Date.parse('2026-11-11T00:00:00Z')
   let withheld = 0
-  for (const record of SOFIA_CATALOGUE.filter(row => row.id.startsWith('sofia-gpoint-'))) {
+  for (const record of historicalGpoint) {
     const promotions = record.services.filter(service => service.description?.includes('Текуща цена с отстъпка'))
     assert.ok(promotions.every(service => Date.parse(service.price?.checkedOn) > beforeReview))
     const promotionNames = new Set(promotions.map(service => service.name))

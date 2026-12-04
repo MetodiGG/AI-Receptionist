@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { lstatSync, readFileSync } from 'node:fs'
 import receipt from './fixtures/search-location-contact-approval.json' with { type: 'json' }
+import { offerRecheckValidationPriorSource } from './catalogue-offer-recheck-20261204-scope.mjs'
 
 export const SEARCH_LOCATION_CONTACT_BASE = '75908879281528f002dedd33acad23eb5634be50'
 export const SEARCH_LOCATION_CONTACT_RUNTIME = Object.freeze([
@@ -32,7 +33,7 @@ function sealed(path) {
   if (!(entry.before === null || digests.test(entry.before)) || !digests.test(entry.after)) return null
   try {
     const file = new URL(path, root), stat = lstatSync(file)
-    return stat.isFile() && !(stat.mode & 0o111) && sha(readFileSync(file)) === entry.after ? entry : null
+    return stat.isFile() && !(stat.mode & 0o111) && sha(offerRecheckValidationPriorSource(path, readFileSync(file))) === entry.after ? entry : null
   } catch { return null }
 }
 
@@ -43,6 +44,7 @@ export const searchLocationContactAllowsFileChange = path => Boolean(sealed(path
 // Preserve earlier single-release assertions without giving their files a
 // path-only exemption. Both the disk bytes and the supplied bytes must match.
 export function searchLocationContactPriorSource(path, source) {
+  source = offerRecheckValidationPriorSource(path, source)
   const entry = sealed(path)
   if (!entry?.before || sha(source) !== entry.after) return source
   if (!historical.has(path)) {

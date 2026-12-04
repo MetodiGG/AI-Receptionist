@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import receipt from './fixtures/catalogue-verified-lyulin-batch-20261127.json' with { type: 'json' }
 import { providerRolePhotosPriorSource } from './provider-role-photo-scope.mjs'
 import { businessOnboardingSofiaPriorSource } from './business-onboarding-sofia-scope.mjs'
+import { offerRecheckPriorCatalogue, offerRecheckPriorSource } from './catalogue-offer-recheck-20261204-scope.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -14,7 +15,8 @@ function matchesFile(path, expected) {
   if (!digests.test(expected ?? '')) return false
   try {
     const file = new URL('../' + path, import.meta.url), stat = lstatSync(file)
-    return stat.isFile() && !(stat.mode & 0o111) && sha(providerRolePhotosPriorSource(path, businessOnboardingSofiaPriorSource(path, readFileSync(file)))) === expected
+    const source = offerRecheckPriorSource(path, readFileSync(file))
+    return stat.isFile() && !(stat.mode & 0o111) && sha(providerRolePhotosPriorSource(path, businessOnboardingSofiaPriorSource(path, source))) === expected
   } catch { return false }
 }
 
@@ -28,6 +30,7 @@ export function exactCatalogueIntakeScope(receipt, label) {
   const allowsNewFile = path => Object.hasOwn(receipt.added, path) && matchesFile(path, receipt.added[path])
   const allowsPath = path => allowsFileChange(path) || allowsNewFile(path)
   function priorSource(path, source) {
+    source = offerRecheckPriorSource(path, source)
     source = businessOnboardingSofiaPriorSource(path, source)
     source = providerRolePhotosPriorSource(path, source)
     if (!Object.hasOwn(receipt.changed, path)) return source
@@ -43,7 +46,7 @@ export function exactCatalogueIntakeScope(receipt, label) {
   }
   function priorCatalogue(rows) {
     const seen = new Set()
-    return rows.filter(row => {
+    return offerRecheckPriorCatalogue(rows).filter(row => {
       if (!records.has(row?.id)) return true
       if (seen.has(row.id)) throw Error('Duplicate ' + recordLabel + ' record: ' + row.id)
       seen.add(row.id)

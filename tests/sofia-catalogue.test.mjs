@@ -58,7 +58,9 @@ test('the expanded individually sourced catalogue is committed; records are not 
   assert.ok(validateCatalogue(SOFIA_CATALOGUE).length >= 200)
   // Validate the complete current source snapshot on its latest review day;
   // the historical Nov11 search fixtures must still exclude future receipts.
-  const publicationClock = Math.max(...SOFIA_CATALOGUE.map(row => Date.parse(`${row.verification.checkedOn}T12:00:00Z`)))
+  const publicationClock = Math.max(...SOFIA_CATALOGUE.flatMap(row =>
+    [row.verification.checkedOn, ...row.services.map(service => service.price?.checkedOn)]
+      .filter(Boolean).map(date => Date.parse(`${date}T12:00:00Z`))))
   const manualSourceReviews = new Set(cataloguePublicationState(SOFIA_CATALOGUE, publicationClock)
     .manualIntakeResolutions.map(review => review.id))
   for (const row of SOFIA_CATALOGUE) {

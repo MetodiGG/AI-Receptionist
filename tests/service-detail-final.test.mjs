@@ -20,6 +20,7 @@ import mechanical from '../lib/service-detail-final-mechanical.json' with { type
 import wellness from '../lib/service-detail-final-wellness.json' with { type: 'json' }
 import lessons from '../lib/service-detail-final-lessons.json' with { type: 'json' }
 import provenance from '../docs/service-detail-final-20261127.json' with { type: 'json' }
+import { offerRecheckPriorCatalogue } from './catalogue-offer-recheck-20261204-scope.mjs'
 
 const now = Date.parse('2026-11-26T12:00:00Z')
 const publicDirectory = fileURLToPath(new URL('../public', import.meta.url))
@@ -58,7 +59,7 @@ test('the final wave starts from the 194 remaining slots without changing a visi
 test('every effective final-wave image differs visually from that branch’s covers, other offers, and navigation', async () => {
   const { newRows, gained } = await audit()
   assert.equal(newRows.length, gained)
-  const rawById = new Map(PUBLIC_CATALOGUE.map(row => [row.id, row]))
+  const rawById = new Map(offerRecheckPriorCatalogue(PUBLIC_CATALOGUE).map(row => [row.id, row]))
   const branchImages = new Map()
   const checked = new Set()
   for (const [businessId, category, name, source] of newRows) {

@@ -11,6 +11,8 @@ import { businessSignupHoursAllowsPath } from './business-signup-hours-scope.mjs
 import { signupBookingPhonesAllowsPath } from './signup-booking-phones-scope.mjs'
 import { searchLocationContactAllowsPath } from './search-location-contact-scope.mjs'
 
+import { offerRecheckWorkingTreePaths } from './catalogue-offer-recheck-20261204-scope.mjs'
+
 const cwd = new URL('../', import.meta.url)
 const git = (...args) => execFileSync('git', args, { cwd, maxBuffer: 8 * 1024 * 1024 })
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -28,8 +30,8 @@ test('the independently sealed role-matching release changes only the two exact 
   for (const path of media) assert.match(path, /^public\/(?:business-cover-photos|service-photos)\/role-matched-[a-z0-9-]+-20261127-v1\.webp$/u)
   const added = Object.keys(receipt.added)
   assert.deepEqual(added.sort(), [...fixedAdded, ...media].sort(), 'only individually sealed role-assigned art, policy and its documentation belong to this successor')
-  const observed = [...new Set([...files(git('diff', '--name-only', '--no-renames', '-z', receipt.baseline, '--')),
-    ...files(git('ls-files', '--others', '--exclude-standard', '-z'))])]
+  const observed = offerRecheckWorkingTreePaths(new Set([...files(git('diff', '--name-only', '--no-renames', '-z', receipt.baseline, '--')),
+    ...files(git('ls-files', '--others', '--exclude-standard', '-z'))]), receipt.baseline)
     .filter(path => path !== 'node_modules' && !path.startsWith('tests/') && !businessSignupHoursAllowsPath(path) && !businessOnboardingSofiaAllowsPath(path) && !signupBookingPhonesAllowsPath(path) && !searchLocationContactAllowsPath(path)).sort()
   assert.deepEqual(observed, [...changed, ...added].sort(), 'business facts, original media, layout, booking and all settings remain frozen')
   for (const [index, path] of changed.entries()) {

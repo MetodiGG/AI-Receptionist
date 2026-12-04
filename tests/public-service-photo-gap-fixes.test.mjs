@@ -13,6 +13,7 @@ import nativeSamples from './fixtures/native-partner-services-20261113.json' wit
 import { visiblePublicServices } from '../lib/public-service-eligibility.mjs'
 import { compareDiscoveryPhotos, fingerprintDiscoveryPhoto } from '../scripts/discovery-photo-fingerprint.mjs'
 import { arhollPricePriorCatalogue } from './catalogue-arholl-reformer-price-refresh-20261127-scope.mjs'
+import { offerRecheckPriorCatalogue } from './catalogue-offer-recheck-20261204-scope.mjs'
 
 const now = Date.parse('2026-11-26T12:00:00Z')
 
@@ -70,11 +71,12 @@ test('an inventory-wide check covers final static detail output, never the busin
   // Compare the original threshold against its dated tariff snapshot. The
   // refreshed price is future-dated relative to that audit; fail-closed
   // eligibility correctly withholds it until the date it was reviewed.
-  const result = auditPublicDetailServicePhotos(arhollPricePriorCatalogue(PUBLIC_CATALOGUE), { now })
+  const prior = offerRecheckPriorCatalogue(PUBLIC_CATALOGUE)
+  const result = auditPublicDetailServicePhotos(arhollPricePriorCatalogue(prior), { now })
   assert.ok(result.services >= 10_284)
   assert.ok(result.withPhoto >= 9_169, 'keep the new audited coverage of actual service details')
   assert.deepEqual(result.unsafe, [])
-  const current = auditPublicDetailServicePhotos(undefined, { now: Date.parse('2026-11-27T12:00:00Z') })
+  const current = auditPublicDetailServicePhotos(prior, { now: Date.parse('2026-11-27T12:00:00Z') })
   assert.ok(current.services >= result.services)
   assert.ok(current.withPhoto >= result.withPhoto)
   assert.deepEqual(current.unsafe, [])

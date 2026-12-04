@@ -893,7 +893,8 @@ test('independent private dental prices are indicative and do not copy placehold
   assert.equal(shabab.services.find(service => /Вътрешно избелване/.test(service.name)).price.unit, 'на апликация')
 })
 
-test('new education and beauty rows preserve true delivery, package totals and published place markers', () => {
+test('new education and beauty rows preserve true delivery, package totals and published place markers', async () => {
+  const { offerRecheckPriorCatalogue } = await import('./catalogue-offer-recheck-20261204-scope.mjs')
   const artist = SOFIA_CATALOGUE.find(row => row.id === 'sofia-jaklin-petrova-studentski')
   assert.equal(artist.services.filter(service => service.appointmentModel === 'home_visit').length, 2)
   assert.ok(artist.services.filter(service => service.appointmentModel === 'home_visit')
@@ -903,7 +904,7 @@ test('new education and beauty rows preserve true delivery, package totals and p
   assert.equal(robotics.services[0].price.amount, 160)
   assert.equal(robotics.services[0].price.unit, 'месец')
   assert.match(robotics.services[0].description, /материали включени/)
-  const course = SOFIA_CATALOGUE.find(row => row.id === 'sofia-maxplus-triaditsa-courses')
+  const course = offerRecheckPriorCatalogue(SOFIA_CATALOGUE).find(row => row.id === 'sofia-maxplus-triaditsa-courses')
   assert.ok(course.services.every(service => service.price.unit === 'курс' && service.price.validUntil === '2026-12-01'))
   const studio = SOFIA_CATALOGUE.find(row => row.id === 'sofia-desislava-eftimova-darvenitsa')
   assert.equal(studio.coordinates.source, 'https://desislavabb.com/kontakti/')

@@ -10,6 +10,8 @@ import { SIGNUP_HOURS_BASE, SIGNUP_HOURS_CHANGED, SIGNUP_HOURS_ADDED,
   businessSignupHoursAllowsFileChange, businessSignupHoursAllowsNewFile,
   businessSignupHoursAllowsPath, businessSignupHoursPriorSource } from './business-signup-hours-scope.mjs'
 
+import { offerRecheckWorkingTreePaths } from './catalogue-offer-recheck-20261204-scope.mjs'
+
 const cwd = new URL('../', import.meta.url)
 const git = (...args) => execFileSync('git', args, { cwd, maxBuffer: 8 * 1024 * 1024 })
 const sha = source => createHash('sha256').update(source).digest('hex')
@@ -45,8 +47,8 @@ test('the signup successor seals each reviewed file against the actual Nov 27 de
   assert.equal(receipt.baseline, SIGNUP_HOURS_BASE)
   assert.deepEqual(Object.keys(receipt.changed).sort(), [...SIGNUP_HOURS_CHANGED].sort())
   assert.deepEqual(Object.keys(receipt.added).sort(), [...SIGNUP_HOURS_ADDED].sort())
-  const observed = new Set([...paths(git('diff', '--name-only', '--no-renames', '-z', SIGNUP_HOURS_BASE, '--')),
-    ...paths(git('ls-files', '--others', '--exclude-standard', '-z'))])
+  const observed = new Set(offerRecheckWorkingTreePaths(new Set([...paths(git('diff', '--name-only', '--no-renames', '-z', SIGNUP_HOURS_BASE, '--')),
+    ...paths(git('ls-files', '--others', '--exclude-standard', '-z'))]), SIGNUP_HOURS_BASE))
   const previous = new Set(paths(git('diff', '--name-only', '--no-renames', '-z', SIGNUP_HOURS_BASE, SIGNUP_BOOKING_PHONES_BASE, '--')))
   for (const path of observed) {
     if (!previous.has(path) && (path === 'tests/fixtures/signup-booking-phones-approval.json'

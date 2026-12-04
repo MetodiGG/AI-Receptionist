@@ -7,7 +7,8 @@ import dental003 from '../lib/discovery/catalogue-data/neighborhood-dental-2000-
 import home008 from '../lib/discovery/catalogue-data/neighborhood-home-education-2000-008-20261113.mjs'
 import identities from '../lib/discovery/catalogue-data/neighborhood-reviewed-identities-20261113.json' with { type: 'json' }
 import points from '../public/catalogue-official-address-points-2000-20261113.json' with { type: 'json' }
-import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
+import { SOFIA_CATALOGUE as currentCatalogue } from '../lib/discovery/sofia-catalogue.mjs'
+import { bookingWavePriorCatalogue } from './catalogue-booking-wave-01-scope.mjs'
 import { NEIGHBORHOOD_20261113_REVIEWS as reviews } from '../lib/discovery/catalogue-data/neighborhood-expansion-20261113.mjs'
 import { assessPricingReview } from '../lib/discovery/catalogue-pricing-review.mjs'
 import { approvedCatalogueRecord } from '../lib/discovery/catalogue-policy.mjs'
@@ -21,6 +22,7 @@ import { discoverBusinesses } from '../lib/discovery/search.mjs'
 import { discoveryConfig } from '../lib/discovery/config.mjs'
 import { discoverySearchInput } from '../lib/discovery/search-ui.mjs'
 
+const SOFIA_CATALOGUE = bookingWavePriorCatalogue(currentCatalogue)
 const now = Date.parse('2026-11-13T23:45:00Z')
 const sources = [auto005, auto006, beauty006, dental003, home008].flatMap(batch => batch.records)
 const row = id => SOFIA_CATALOGUE.find(item => item.id === id)

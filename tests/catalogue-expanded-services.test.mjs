@@ -3,8 +3,10 @@ import assert from 'node:assert/strict'
 import { DateTime } from 'luxon'
 import { discoverBusinesses } from '../lib/discovery/search.mjs'
 import { discoveryConfig } from '../lib/discovery/config.mjs'
-import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
+import { SOFIA_CATALOGUE as currentCatalogue } from '../lib/discovery/sofia-catalogue.mjs'
+import { bookingWavePriorCatalogue } from './catalogue-booking-wave-01-scope.mjs'
 import { normalizeCatalogueBusinesses } from '../lib/discovery/catalogue-search.mjs'
+const SOFIA_CATALOGUE = bookingWavePriorCatalogue(currentCatalogue)
 const now = DateTime.fromISO('2026-11-06T12:00:00Z')
 const forbidden = () => assert.fail('Catalogue expansion must not call a metered provider or create an appointment')
 const deps = { now, config: discoveryConfig({ DISCOVERY_ENABLED: 'true' }), readInternal: async () => [],

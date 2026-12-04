@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import auto from '../lib/discovery/catalogue-data/neighborhood-auto-sport-2000-009-20261113.mjs'
 import beauty from '../lib/discovery/catalogue-data/neighborhood-beauty-2000-008-20261113.mjs'
 import home from '../lib/discovery/catalogue-data/neighborhood-home-education-2000-009-20261113.mjs'
-import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
+import { SOFIA_CATALOGUE as currentCatalogue } from '../lib/discovery/sofia-catalogue.mjs'
+import { bookingWavePriorCatalogue } from './catalogue-booking-wave-01-scope.mjs'
 import { NEIGHBORHOOD_20261113_REVIEWS as reviews } from '../lib/discovery/catalogue-data/neighborhood-expansion-20261113.mjs'
 import { assessPricingReview } from '../lib/discovery/catalogue-pricing-review.mjs'
 import { catalogueOnboardingDetail, searchCatalogueForOnboarding } from '../lib/catalogue-onboarding.mjs'
@@ -11,6 +12,7 @@ import { catalogueServicePhotoFields } from '../lib/catalogue-service-photo-keys
 import { serviceThumbnail } from '../lib/service-thumbnail.mjs'
 import { reportBusinessType } from '../scripts/catalogue-expansion-report.mjs'
 
+const SOFIA_CATALOGUE = bookingWavePriorCatalogue(currentCatalogue)
 const now = Date.parse('2026-11-14T12:00:00Z')
 const row = id => SOFIA_CATALOGUE.find(item => item.id === id)
 const photo = (business, index = 0) => serviceThumbnail({ ...business.services[index], ...catalogueServicePhotoFields(business.services[index], business) }, { business })

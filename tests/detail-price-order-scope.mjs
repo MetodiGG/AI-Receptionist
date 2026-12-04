@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync } from 'node:fs'
 import receipt from './fixtures/detail-price-order-scope.json' with { type: 'json' }
+import { bookingWavePriorSource, bookingWaveWorkingTreePaths } from './catalogue-booking-wave-01-scope.mjs'
 
 export const DETAIL_PRICE_ORDER_BASE = '5107b041b8608ed9e8db1fc2351781eb21232375'
 export const DETAIL_PRICE_ORDER_RECEIPT_PATH = 'tests/fixtures/detail-price-order-scope.json'
@@ -38,7 +39,7 @@ function exactMatch(path, source) {
   try {
     const url = new URL(path, root), mode = lstatSync(url)
     if (!mode.isFile() || (mode.mode & 0o111)) return false
-    const bytes = readFileSync(url)
+    const bytes = bookingWavePriorSource(path, readFileSync(url))
     return (source === undefined || bytes.equals(Buffer.from(source))) && digest(bytes) === file.after
   } catch {
     return false
@@ -51,6 +52,7 @@ export const detailPriceOrderAllowsFileChange = path => Boolean(entry(path)?.bef
 // This independent test-only receipt reverses reviewed bytes, never data or
 // a path pattern. Old tests still enforce their exact original snapshots.
 export function detailPriceOrderPriorSource(path, source) {
+  source = bookingWavePriorSource(path, source)
   const expected = entry(path)?.before
   if (!expected || !exactMatch(path, source)) return source
   if (!originals.has(path)) {
@@ -79,7 +81,7 @@ export function detailPriceOrderWorkingTreePaths(pathList, historicalBase) {
       '-z', historicalBase, DETAIL_PRICE_ORDER_BASE, '--').toString('utf8').split('\0')))
   }
   const earlier = historicalPaths.get(historicalBase)
-  return [...pathList].filter(path => earlier.has(path) || (
+  return bookingWaveWorkingTreePaths(pathList, historicalBase).filter(path => earlier.has(path) || (
     path === DETAIL_PRICE_ORDER_RECEIPT_PATH ? !detailPriceOrderReleaseReceiptMatches() : !exactMatch(path)
   ))
 }

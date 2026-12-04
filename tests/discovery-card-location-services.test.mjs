@@ -1,9 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import { businessLocationBadge, distanceBadge, discoveryDistanceOrigin } from '../lib/discovery/distance-origin.mjs'
-import { railServiceItems, railDirections } from '../lib/discovery/rail.mjs'
+import { orderCardServicesByPrice, railServiceItems, railDirections } from '../lib/discovery/rail.mjs'
 import { businessDetailServices, detailPriceLabel } from '../lib/discovery/business-details.mjs'
+import { compactDiscoveryRow } from '../lib/discovery/preview.mjs'
+import {
+  HOME_SERVICE_PRICE_ORDER_BASE, HOME_SERVICE_PRICE_ORDER_RUNTIME, HOME_SERVICE_PRICE_ORDER_VALIDATION_FILES,
+  HOME_SERVICE_PRICE_ORDER_VALIDATION_RECEIPT, homeServicePriceOrderMatches, homeServicePriceOrderPriorSource,
+  priceOrderValidationReceiptMatches,
+} from './home-service-price-order-scope.mjs'
 import { normalizeCatalogueBusinesses } from '../lib/discovery/catalogue-search.mjs'
 import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
 import { approvedCatalogueRecord } from '../lib/discovery/catalogue-policy.mjs'
@@ -88,13 +95,68 @@ test('unknown/malformed prices are never displayed as a free service', () => {
   }
 })
 
+test('homepage cards sort only their two relevant services; menus and compact data keep their original order', () => {
+  const services = [
+    { name: 'Selected A', price: 30 },
+    { name: 'Selected B', price: 7 },
+    { name: 'Another service', price: 1 },
+  ]
+  for (const source of ['catalogue', 'gorez']) {
+    const row = { source, services }
+    for (const value of [row, compactDiscoveryRow(row)]) {
+      const selected = Object.freeze(railServiceItems(value))
+      assert.deepEqual(orderCardServicesByPrice(selected).map(service => service.price), [7, 30])
+      assert.deepEqual(selected.map(service => service.price), [30, 7])
+    }
+    assert.deepEqual(businessDetailServices(row).map(service => service.price), [30, 7, 1])
+  }
+})
+
+test('card ordering compares displayed amounts, handles starting prices and ranges, and keeps missing prices last', () => {
+  const eur = { price: 20, currency: 'EUR' }
+  const lev = { price: 30, currency: 'BGN', priceKind: 'from' }
+  const invalidRange = { ...eur, price: 1, priceKind: 'range' }
+  const validRange = { ...eur, price: 10, priceKind: 'range', priceMaximum: 25 }
+  const free = { ...eur, price: 0 }
+  const unknown = { ...eur, price: null }
+  assert.deepEqual(orderCardServicesByPrice([eur, lev]), [lev, eur])
+  assert.deepEqual(orderCardServicesByPrice([eur, validRange]), [validRange, eur])
+  assert.deepEqual(orderCardServicesByPrice([invalidRange, free]), [free, invalidRange])
+  assert.deepEqual(orderCardServicesByPrice([unknown, eur]), [eur, unknown])
+  const tie = [eur, { ...eur, priceKind: 'from' }]
+  assert.equal(orderCardServicesByPrice(tie), tie)
+  const differentCurrency = [eur, { price: 7, currency: 'GBP' }]
+  assert.equal(orderCardServicesByPrice(differentCurrency), differentCurrency)
+})
+
+test('the price-order receipt only recognizes the two exact frontend source changes', async () => {
+  const cwd = new URL('../', import.meta.url)
+  const gitPaths = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).split('\0').filter(Boolean)
+  const changedPaths = new Set([
+    ...gitPaths('diff', '--name-only', '--no-renames', '-z', HOME_SERVICE_PRICE_ORDER_BASE, '--'),
+    ...gitPaths('ls-files', '--others', '--exclude-standard', '-z'),
+  ])
+  assert.deepEqual([...changedPaths].sort(), [
+    ...HOME_SERVICE_PRICE_ORDER_RUNTIME, ...HOME_SERVICE_PRICE_ORDER_VALIDATION_FILES, HOME_SERVICE_PRICE_ORDER_VALIDATION_RECEIPT,
+  ].sort())
+  assert.equal(priceOrderValidationReceiptMatches(), true)
+  for (const path of ['components/discovery-business-card.js', 'lib/discovery/rail.mjs']) {
+    const bytes = await read(path)
+    assert.equal(homeServicePriceOrderMatches(path, bytes), true)
+    assert.notEqual(homeServicePriceOrderPriorSource(path, bytes), bytes)
+    assert.equal(homeServicePriceOrderPriorSource(path, bytes + '\n'), bytes + '\n')
+  }
+  assert.equal(homeServicePriceOrderMatches('lib/booking-engine.mjs'), false)
+  assert.equal(homeServicePriceOrderMatches('lib/discovery/sofia-catalogue.mjs'), false)
+})
+
 test('compact card provides one real distance badge, two relevant service invitations and shared navigation', async () => {
   const card = await read('components/discovery-business-card.js'), badge = await read('components/discovery-distance-badge.js'), css = await read('app/discovery-home.css')
   assert.match(card, /locale=\{locale\} business=\{row\}/)
   assert.doesNotMatch(card, /fallbackKm=/)
   assert.match(badge, /businessLocationBadge\(business, locale\)/)
   assert.match(badge, /<Icon name="pin"\//)
-  assert.match(card, /const services = railServiceItems\(row\)/)
+  assert.match(card, /const services = orderCardServicesByPrice\(railServiceItems\(row\)\)/)
   assert.match(card, /className="home-business-service-preview"/)
   assert.match(card, /detailPriceLabel\(\{ \.\.\.service, priceUnit: '' \}, locale, \{ compact: true \}\)/)
   assert.match(card, /className="home-business-preview-price">\{price\}/)

@@ -14,6 +14,7 @@ import { approvedCatalogueRecord } from '../lib/discovery/catalogue-policy.mjs'
 import { assessPricingReview } from '../lib/discovery/catalogue-pricing-review.mjs'
 import { PUBLIC_CATALOGUE, PUBLIC_CATALOGUE_PRICE_REVIEWS } from '../lib/discovery/public-catalogue.mjs'
 import { cataloguePublicationState } from '../scripts/check-sofia-catalogue.mjs'
+import { priceOrderWorkingTreePaths } from './home-service-price-order-scope.mjs'
 
 const root = new URL('../', import.meta.url)
 const git = (...args) => execFileSync('git', args, { cwd: root, maxBuffer: 8 * 1024 * 1024 })
@@ -29,8 +30,9 @@ function byId(values) { return new Map(values.map(row => [row.id, row])) }
 
 test('December 4 price recheck seals exact files, full row variants and the historical data preimages', () => {
   assert.equal(offerRecheckReleaseReceiptMatches(), true)
-  const observed = [...new Set([...split(git('diff', '--name-only', '--no-renames', '-z', OFFER_RECHECK_BASE, '--')),
-    ...split(git('ls-files', '--others', '--exclude-standard', '-z'))])].filter(path => path !== OFFER_RECHECK_RECEIPT_PATH).sort()
+  const observed = priceOrderWorkingTreePaths(new Set([...split(git('diff', '--name-only', '--no-renames', '-z', OFFER_RECHECK_BASE, '--')),
+    ...split(git('ls-files', '--others', '--exclude-standard', '-z'))]), OFFER_RECHECK_BASE)
+    .filter(path => path !== OFFER_RECHECK_RECEIPT_PATH).sort()
   assert.deepEqual(observed, [...Object.keys(receipt.runtime), ...Object.keys(receipt.validation)].sort())
   for (const [path, { before }] of Object.entries(receipt.runtime)) {
     const current = readFileSync(new URL(path, root))

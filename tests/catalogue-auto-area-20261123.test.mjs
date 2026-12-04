@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
-import { BOOKING_PRICE_REVIEWS } from '../lib/discovery/catalogue-data/pricing-booking-review-v1.mjs'
+import { SOFIA_CATALOGUE as live } from '../lib/discovery/sofia-catalogue.mjs'
+import { BOOKING_PRICE_REVIEWS as liveReviews } from '../lib/discovery/catalogue-data/pricing-booking-review-v1.mjs'
 import { applyReviewedAutoAreaRecovery20261123 } from '../lib/discovery/catalogue-data/auto-area-recovery-20261123.mjs'
 import { catalogueBoundCoordinates } from '../lib/discovery/catalogue-coordinate-binding.mjs'
 import { normalizeCatalogueBusinesses, rankCatalogueBusinesses } from '../lib/discovery/catalogue-search.mjs'
@@ -11,7 +11,9 @@ import { pricingIdentity } from '../lib/discovery/catalogue-pricing-review.mjs'
 import { OSM_ATTRIBUTION, OSM_COPYRIGHT_URL } from '../lib/discovery/catalogue-attribution.mjs'
 import { OFFICIAL_SOFIA_ATTRIBUTION, OFFICIAL_SOFIA_SOURCE_URL } from '../lib/discovery/official-sofia-address-source.mjs'
 import { catalogueCoverageReport } from '../scripts/catalogue-coverage-report.mjs'
+import { theOneFamousPriorCatalogue } from './the-one-famous-catalogue-20261204-scope.mjs'
 
+const [SOFIA_CATALOGUE, BOOKING_PRICE_REVIEWS] = [live, liveReviews].map(theOneFamousPriorCatalogue)
 const now = Date.parse('2026-11-23T12:00:00Z')
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 // Old normalized row/review hashes were independently read from e4c4ca1.

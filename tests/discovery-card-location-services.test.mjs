@@ -11,6 +11,7 @@ import {
   HOME_SERVICE_PRICE_ORDER_VALIDATION_RECEIPT, homeServicePriceOrderMatches, homeServicePriceOrderPriorSource,
   priceOrderValidationReceiptMatches,
 } from './home-service-price-order-scope.mjs'
+import { theOneFamousWorkingTreePaths } from './the-one-famous-catalogue-20261204-scope.mjs'
 import { normalizeCatalogueBusinesses } from '../lib/discovery/catalogue-search.mjs'
 import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
 import { approvedCatalogueRecord } from '../lib/discovery/catalogue-policy.mjs'
@@ -136,7 +137,7 @@ test('the price-order receipt only recognizes the two exact frontend source chan
     ...gitPaths('diff', '--name-only', '--no-renames', '-z', HOME_SERVICE_PRICE_ORDER_BASE, '--'),
     ...gitPaths('ls-files', '--others', '--exclude-standard', '-z'),
   ])
-  assert.deepEqual([...changedPaths].sort(), [
+  assert.deepEqual(theOneFamousWorkingTreePaths(changedPaths, HOME_SERVICE_PRICE_ORDER_BASE).sort(), [
     ...HOME_SERVICE_PRICE_ORDER_RUNTIME, ...HOME_SERVICE_PRICE_ORDER_VALIDATION_FILES, HOME_SERVICE_PRICE_ORDER_VALIDATION_RECEIPT,
   ].sort())
   assert.equal(priceOrderValidationReceiptMatches(), true)

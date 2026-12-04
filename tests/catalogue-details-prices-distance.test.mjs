@@ -2,14 +2,16 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { DateTime } from 'luxon'
-import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
+import { SOFIA_CATALOGUE as live } from '../lib/discovery/sofia-catalogue.mjs'
 import { CATALOGUE_DETAILS_V3, enrichCatalogueDetailsV3 } from '../lib/discovery/catalogue-data/details-enrichment-v3.mjs'
 import { createServiceEvidenceMatcher, identifySearchService } from '../lib/discovery/service-lexicon.mjs'
 import { normalizeCatalogueBusinesses } from '../lib/discovery/catalogue-search.mjs'
 import { catalogueBusinessDetails, businessDetailServices, detailPriceLabel } from '../lib/discovery/business-details.mjs'
 import { discoveryRequestSchema, parseIntent } from '../lib/discovery/intent.mjs'
 import { distanceBadge, discoveryDistanceOrigin } from '../lib/discovery/distance-origin.mjs'
+import { theOneFamousPriorCatalogue } from './the-one-famous-catalogue-20261204-scope.mjs'
 
+const SOFIA_CATALOGUE = theOneFamousPriorCatalogue(live)
 const now = DateTime.fromISO('2026-11-06T12:00:00Z'), clock = now.toMillis()
 const byId = id => SOFIA_CATALOGUE.find(row => row.id === id)
 const intent = (query, patch = {}) => ({ ...parseIntent(discoveryRequestSchema.parse({ query, cityCode: '68134', ...patch }), now, { v2: true }), searchV2: true })

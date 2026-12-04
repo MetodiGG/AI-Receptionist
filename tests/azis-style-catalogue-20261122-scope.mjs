@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { offerRecheckPriorSource } from './catalogue-offer-recheck-20261204-scope.mjs'
 
 // Separate two-premises manual-confirmation intake. Historical authorization
 // maps, price/source receipts and original assets are never rebaselined.
@@ -188,7 +189,7 @@ const sourceEdits = {
 const sha256 = source => createHash('sha256').update(source).digest('hex')
 const exactFile = (path, hashes) => {
   if (!Object.hasOwn(hashes, path)) return false
-  try { return sha256(readFileSync(new URL('../' + path, import.meta.url))) === hashes[path] } catch { return false }
+  try { return sha256(offerRecheckPriorSource(path, readFileSync(new URL('../' + path, import.meta.url)))) === hashes[path] } catch { return false }
 }
 export const azisCatalogueAllowsFileChange = path => exactFile(path, AZIS_CATALOGUE_HASHES)
 export const azisCatalogueAllowsNewFile = path => exactFile(path, AZIS_CATALOGUE_NEW_HASHES)

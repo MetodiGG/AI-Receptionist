@@ -16,6 +16,7 @@ import { sportsMobilePhotoFitAllowsFileChange } from './sports-mobile-photo-fit-
 import { BOOKING_PRICE_REVIEWS } from '../lib/discovery/catalogue-data/pricing-booking-review-v1.mjs'
 import education from '../lib/discovery/catalogue-data/neighborhood-home-education-2000-006-20261113.mjs'
 import { SOFIA_CATALOGUE as currentCatalogue } from '../lib/discovery/sofia-catalogue.mjs'
+import { offerRecheckPriorCatalogue } from './catalogue-offer-recheck-20261204-scope.mjs'
 
 // The receipt revalidation stage predates the separately hash-bound Suhodol intake.
 const SOFIA_CATALOGUE=suhodolIntakePriorCatalogue(currentCatalogue)
@@ -102,7 +103,7 @@ test('the 43 selected G Point menus preserve all 1772 exact current EUR amounts,
   const women=arrayLiteral(basePriceSource,'gpointWomen'),men=arrayLiteral(basePriceSource,'gpointMen')
   const maleSlugs=JSON.parse(basePriceSource.match(/const gpointMaleIntimate = new Set\((\[[^\n]+\])\)/u)[1].replaceAll("'",'"'))
   assert.equal(maleSlugs.length,9)
-  const reviews=BOOKING_PRICE_REVIEWS.filter(row=>gpointIds.includes(row.id))
+  const reviews=offerRecheckPriorCatalogue(BOOKING_PRICE_REVIEWS).filter(row=>gpointIds.includes(row.id))
   assert.deepEqual(reviews.map(row=>row.id).sort(),gpointIds)
   let facts=0
   for(const review of reviews){

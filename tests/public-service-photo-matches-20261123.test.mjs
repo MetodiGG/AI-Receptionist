@@ -8,6 +8,7 @@ import { DISCOVERY_SUBCATEGORIES } from '../lib/discovery/subcategories.mjs'
 import { serviceThumbnail } from '../lib/service-thumbnail.mjs'
 import { visiblePublicServices } from '../lib/public-service-eligibility.mjs'
 import { auditServicePhotoCoverage } from '../scripts/audit-service-photo-coverage.mjs'
+import { offerRecheckPriorCatalogue } from './catalogue-offer-recheck-20261204-scope.mjs'
 
 const electricalAssets = ['sx-home-electrical-inspect', 'sx-home-electrical-inspect', 'sx-home-cable-route',
   'sx-home-electrical-panel-equipment', 'sx-home-switch-socket-install', 'sx-home-appliance-repair']
@@ -48,7 +49,7 @@ test('the live-reported eight services resolve to their reviewed scenes across l
 })
 
 test('all checked-in public services and the 21 Nov partner snapshot resolve without a notebook', () => {
-  const report = auditServicePhotoCoverage(PUBLIC_CATALOGUE, { now: Date.parse('2026-11-23T12:00:00Z') })
+  const report = auditServicePhotoCoverage(offerRecheckPriorCatalogue(PUBLIC_CATALOGUE), { now: Date.parse('2026-11-23T12:00:00Z') })
   assert.ok(report.approvedBusinesses >= 1700)
   assert.ok(report.totals.services.total >= 10000)
   assert.equal(report.specificComplete, true)

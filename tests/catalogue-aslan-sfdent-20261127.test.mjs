@@ -33,8 +33,8 @@ test('exact scope permits one new school and a coordinate-only fix without other
   const touched = new Set([git('diff','--name-only','--no-renames','-z',receipt.baseline,'--'),
     git('ls-files','--others','--exclude-standard','-z')].flatMap(x=>x.toString().split('\0').filter(Boolean)))
   const reviewedPaths = new Set([...changed,...added])
-  assert.deepEqual([...touched].filter(path=>path!=='node_modules'&&!path.startsWith('tests/') && !publishedBaselineMatches(path) &&
-    (reviewedPaths.has(path)||!(nextChange(path)||nextNew(path)))).sort(),[...reviewedPaths].sort())
+  assert.deepEqual([...touched].filter(path=>path!=='node_modules'&&!path.startsWith('tests/') &&
+    (reviewedPaths.has(path)||!(publishedBaselineMatches(path)||nextChange(path)||nextNew(path)))).sort(),[...reviewedPaths].sort())
   for (const path of changed) {
     const before = git('show',receipt.baseline+':'+path), bytes=nextPriorSource(path,readFileSync(new URL(path,root)))
     assert.equal(sha(before),receipt.changed[path].before,path)

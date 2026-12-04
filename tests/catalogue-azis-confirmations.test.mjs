@@ -25,6 +25,7 @@ import { CATALOGUE_SERVICE_PHOTO_ASSOCIATIONS_AZIS_20261122 } from '../lib/catal
 import { serviceThumbnail } from '../lib/service-thumbnail.mjs'
 import { presentPublicService } from '../lib/locale/public-content-server.mjs'
 import { serviceDisplayName, serviceDisplayUnit } from '../lib/locale/public-content.mjs'
+import { offerRecheckPriorCatalogue } from './catalogue-offer-recheck-20261204-scope.mjs'
 
 const now = Date.parse('2026-11-22T12:00:00Z')
 const ids = ['lom-azis-stil-krum-pastarmadzhiev7', 'brusartsi-azis-stil-septemvri8']
@@ -46,8 +47,8 @@ test('only the two explicitly confirmed premises append after all 1735 unchanged
   assert.deepEqual(originalPublicCatalogue.slice(0, originalCatalogue.length), originalCatalogue)
   assert.deepEqual(originalPublicCatalogue.slice(originalCatalogue.length).map(row => row.id), ids)
   assert.equal(originalPublicCatalogue.length, 1737)
-  assert.deepEqual(REGIONAL_CATALOGUE.slice(0, originalRegional.length), originalRegional)
-  assert.deepEqual(PUBLIC_CATALOGUE_PRICE_REVIEWS, [...REGIONAL_PRICE_REVIEWS, ...LOM_GPOINT_PRICE_REVIEWS, ...AZIS_PRICE_REVIEWS])
+  assert.deepEqual(offerRecheckPriorCatalogue(REGIONAL_CATALOGUE.slice(0, originalRegional.length)), originalRegional)
+  assert.deepEqual(offerRecheckPriorCatalogue(PUBLIC_CATALOGUE_PRICE_REVIEWS), [...REGIONAL_PRICE_REVIEWS, ...LOM_GPOINT_PRICE_REVIEWS, ...AZIS_PRICE_REVIEWS])
   assert.deepEqual(PLATFORM_CATALOGUE_CONFIRMATIONS.map(row => row.id), ids)
   assert.deepEqual(AZIS_RAW_RECORDS.map(row => row.id), ids)
   assert.equal(new Set(PUBLIC_CATALOGUE.map(row => row.id)).size, PUBLIC_CATALOGUE.length)

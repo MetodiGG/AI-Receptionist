@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { BOOKING_PRICE_REVIEWS } from '../lib/discovery/catalogue-data/pricing-booking-review-v1.mjs'
 import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
 import { assessPricingReview } from '../lib/discovery/catalogue-pricing-review.mjs'
+import { offerRecheckPriorCatalogue } from './catalogue-offer-recheck-20261204-scope.mjs'
 
 // Compared independently with every selected-branch rendered menu on
 // 2026-11-22 (owner booking version 6.10.111), not a chain-wide teaser tariff.
@@ -27,7 +28,8 @@ const maleIntimateIds = [
   'sofia-gpoint-manastirski-zapad', 'sofia-gpoint-nadezhda-5',
   'sofia-gpoint-suhata-reka', 'sofia-gpoint-zona-b19',
 ].sort()
-const reviews = BOOKING_PRICE_REVIEWS.filter(row => row.id.startsWith('sofia-gpoint-'))
+const reviews = offerRecheckPriorCatalogue(BOOKING_PRICE_REVIEWS).filter(row => row.id.startsWith('sofia-gpoint-'))
+const priorCatalogue = offerRecheckPriorCatalogue(SOFIA_CATALOGUE)
 const bookingUrl = 'https://gpoint.bg/запазване-час'
 
 test('fresh G Point receipts cover exactly 43 branch inventories and 1772 observed price facts', () => {
@@ -73,7 +75,7 @@ test('male intimate is present only in the nine directly observed menus', () => 
 
 test('freshly bound G Point inventories are pending before review and reviewed only on or after November 22', () => {
   for (const review of reviews) {
-    const row = SOFIA_CATALOGUE.find(value => value.id === review.id)
+    const row = priorCatalogue.find(value => value.id === review.id)
     assert.ok(row, review.id)
     assert.deepEqual(assessPricingReview(row, review, Date.parse('2026-11-11T12:00:00Z')), {
       id: review.id, state: 'pending', reason: 'source_review_expired_or_invalid',

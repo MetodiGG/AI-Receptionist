@@ -111,6 +111,7 @@ import { MOPART_INTAKE_20261127_REVIEWS } from '../lib/discovery/catalogue-data/
 import { VERIFIED_LYULIN_BATCH_20261127_REVIEWS } from '../lib/discovery/catalogue-data/neighborhood-verified-lyulin-batch-20261127.mjs'
 import { VERIFIED_SOFIA_CROSS_QUARTER_20261127_REVIEWS } from '../lib/discovery/catalogue-data/neighborhood-verified-sofia-cross-quarter-20261127.mjs'
 import { pricedGrowthPriorCatalogue } from './catalogue-priced-growth-20261123-scope.mjs'
+import { offerRecheckPriorCatalogue } from './catalogue-offer-recheck-20261204-scope.mjs'
 const now = Date.parse('2026-11-11T12:00:00Z')
 const record = () => structuredClone(SOFIA_CATALOGUE.find(row => row.id === 'sofia-cut-n-chill'))
 const review = () => structuredClone(BOOKING_PRICE_REVIEWS.find(row => row.id === 'sofia-cut-n-chill'))
@@ -163,7 +164,8 @@ test('the existing catalogue stays available and unresolved records remain expli
   // additions are exercised against their own current source receipts. The
   // 43 G Point inventories revalidated on November 22 are likewise not their
   // old November 11 state; their past/fresh assessment is tested separately.
-  const revalidatedGPointIds = new Set(BOOKING_PRICE_REVIEWS.filter(row =>
+  const priorReviews = offerRecheckPriorCatalogue(BOOKING_PRICE_REVIEWS)
+  const revalidatedGPointIds = new Set(priorReviews.filter(row =>
     row.id.startsWith('sofia-gpoint-') && row.website === 'https://gpoint.bg/' && row.checkedOn === '2026-11-22'
   ).map(row => row.id))
   assert.equal(revalidatedGPointIds.size, 43)
@@ -171,7 +173,7 @@ test('the existing catalogue stays available and unresolved records remain expli
     row.verification.checkedOn <= '2026-11-11' && !revalidatedGPointIds.has(row.id))
   const ids = new Set(historical.map(row => row.id))
   const waveHistory = NEIGHBORHOOD_20261111_REVIEWS.find(row => row.id === 'sofia-wave-studio-lyulin7-nails')
-  const historicalReviews = BOOKING_PRICE_REVIEWS.filter(row => ids.has(row.id)).map(row => row.id === waveHistory.id ? waveHistory : row)
+  const historicalReviews = priorReviews.filter(row => ids.has(row.id)).map(row => row.id === waveHistory.id ? waveHistory : row)
   const result = auditCataloguePricing(historical, baseline, historicalReviews, now)
   assert.equal(result.summary.total, historical.length)
   assert.equal(result.blocking.length, 0)

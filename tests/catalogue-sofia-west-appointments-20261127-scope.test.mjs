@@ -5,12 +5,14 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { RAW_SOFIA_CATALOGUE, SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
+import { RAW_SOFIA_CATALOGUE as raw, SOFIA_CATALOGUE as live } from '../lib/discovery/sofia-catalogue.mjs'
 import { catalogueCoverageReport } from '../scripts/catalogue-coverage-report.mjs'
 import { priorCatalogue, priorSource } from './catalogue-sofia-west-appointments-20261127-scope.mjs'
 import receipt from './fixtures/catalogue-sofia-west-appointments-20261127.json' with { type: 'json' }
 import { providerRolePhotosPriorSource } from './provider-role-photo-scope.mjs'
+import { offerRecheckPriorCatalogue, offerRecheckPriorSource } from './catalogue-offer-recheck-20261204-scope.mjs'
 
+const [RAW_SOFIA_CATALOGUE, SOFIA_CATALOGUE] = [raw, live].map(offerRecheckPriorCatalogue)
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const digest = value => sha(JSON.stringify(value))
 const pairs = [
@@ -38,7 +40,7 @@ test('the exact five new operators leave the entire previous catalogue and unrel
   const changed = new Set([...files(git('diff', '--name-only', '-z', receipt.baseline, '--')), ...files(git('ls-files', '--others', '--exclude-standard', '-z'))])
   assert.deepEqual([...changed].sort(), [...Object.keys(receipt.changed), ...Object.keys(receipt.added)].sort())
   for (const [path, fingerprint] of Object.entries(receipt.changed)) {
-    const current = providerRolePhotosPriorSource(path, readFileSync(new URL('../' + path, import.meta.url)))
+    const current = providerRolePhotosPriorSource(path, offerRecheckPriorSource(path, readFileSync(new URL('../' + path, import.meta.url))))
     assert.equal(sha(current), fingerprint.after, path)
     assert.equal(sha(priorSource(path, current)), fingerprint.before, path)
   }

@@ -8,6 +8,7 @@ import { businessSignupHoursAllowsNewFile, businessSignupHoursPriorSource } from
 import { signupBookingPhonesAllowsPath, signupBookingPhonesPriorSource } from './signup-booking-phones-scope.mjs'
 import { searchLocationContactAllowsPath } from './search-location-contact-scope.mjs'
 import { preparedPhotosPriorSource } from './mobile-details-prepared-photos-scope.mjs'
+import { offerRecheckAllowsFileChange, offerRecheckAllowsNewFile, offerRecheckPriorSource, offerRecheckValidationPriorSource } from './catalogue-offer-recheck-20261204-scope.mjs'
 
 // Immutable verification anchors for the two independent, tested histories.
 // A historical test may ignore only the exact unchanged blob from the other
@@ -44,7 +45,8 @@ function matches(path, hash, mode) {
   try {
     const st = lstatSync(file)
     if (!st.isFile() || (st.mode & 0o111 ? '100755' : '100644') !== mode) return false
-    const bytes = providerRolePhotosPriorSource(path, businessOnboardingSofiaPriorSource(path, signupBookingPhonesPriorSource(path, readFileSync(file))))
+    const current = offerRecheckValidationPriorSource(path, offerRecheckPriorSource(path, readFileSync(file)))
+    const bytes = providerRolePhotosPriorSource(path, businessOnboardingSofiaPriorSource(path, signupBookingPhonesPriorSource(path, current)))
     return createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex') === hash
   } catch {
     return false
@@ -65,6 +67,7 @@ export function releaseRuleMatches(path, source) {
 // reviewed, test-only rules adapter. Neither changed input nor changed disk
 // bytes/mode can gain an exemption merely from the helper pathname.
 export function standingRuleHistoryPriorSource(path, source) {
+  source = offerRecheckValidationPriorSource(path, source)
   const change = standingRuleHistoryAdapters.get(path)
   if (!change || !matches(path, change.after, '100644')) return source
   const bytes = Buffer.from(source)
@@ -100,13 +103,24 @@ function onboardingPreimageMatchesSnapshot(path, commit) {
   } catch { return false }
 }
 
+function offerRecheckPreimageMatchesSnapshot(path, commit) {
+  if (!offerRecheckAllowsFileChange(path)) return false
+  try {
+    const current = readFileSync(new URL('../' + path, import.meta.url))
+    const original = offerRecheckPriorSource(path, current)
+    return !original.equals(current) && original.equals(git('show', commit + ':' + path))
+  } catch { return false }
+}
+
 export const publishedBaselineMatches = path => {
   const snapshot = publishedRuntime.get(path)
-  return searchLocationContactAllowsPath(path) || signupBookingPhonesAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
+  return offerRecheckAllowsNewFile(path) || offerRecheckPreimageMatchesSnapshot(path, publishedBaseline) ||
+    (path === 'lib/discovery/catalogue-expired-offer-holds.mjs' && offerRecheckPreimageMatchesSnapshot(path, verifiedCatalogueTip)) ||
+    searchLocationContactAllowsPath(path) || signupBookingPhonesAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
     Boolean(snapshot && matches(path, snapshot.hash, snapshot.mode)) || roleMatchedPreimageMatchesSnapshot(path, publishedBaseline) || onboardingPreimageMatchesSnapshot(path, publishedBaseline)
 }
 export const approvedCatalogueMatches = path => {
   const snapshot = approvedCatalogueRuntime.get(path)
-  return searchLocationContactAllowsPath(path) || signupBookingPhonesAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
+  return offerRecheckAllowsNewFile(path) || offerRecheckPreimageMatchesSnapshot(path, verifiedCatalogueTip) || searchLocationContactAllowsPath(path) || signupBookingPhonesAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
     Boolean(snapshot && matches(path, snapshot.hash, snapshot.mode)) || roleMatchedPreimageMatchesSnapshot(path, verifiedCatalogueTip) || onboardingPreimageMatchesSnapshot(path, verifiedCatalogueTip)
 }

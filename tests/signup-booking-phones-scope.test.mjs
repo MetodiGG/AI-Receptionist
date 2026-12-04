@@ -10,6 +10,8 @@ import {
   signupBookingPhonesAllowsNewFile, signupBookingPhonesAllowsFileChange, signupBookingPhonesPriorSource,
 } from './signup-booking-phones-scope.mjs'
 
+import { offerRecheckWorkingTreePaths } from './catalogue-offer-recheck-20261204-scope.mjs'
+
 const cwd = new URL('../', import.meta.url)
 const git = (...args) => execFileSync('git', args, { cwd, maxBuffer: 8 * 1024 * 1024 })
 const sha = data => createHash('sha256').update(data).digest('hex')
@@ -19,8 +21,8 @@ const receiptPath = 'tests/fixtures/signup-booking-phones-approval.json'
 test('the signup booking-phone change stays within its exact runtime and validation scope', () => {
   assert.equal(receipt.base, SIGNUP_BOOKING_PHONES_BASE)
   const priorRelease = new Set(paths(git('diff', '--name-only', '--no-renames', '-z', receipt.base, SEARCH_LOCATION_CONTACT_BASE, '--')))
-  const observed = [...new Set([...paths(git('diff', '--name-only', '--no-renames', '-z', receipt.base, '--')),
-    ...paths(git('ls-files', '--others', '--exclude-standard', '-z'))])]
+  const observed = offerRecheckWorkingTreePaths(new Set([...paths(git('diff', '--name-only', '--no-renames', '-z', receipt.base, '--')),
+    ...paths(git('ls-files', '--others', '--exclude-standard', '-z'))]), receipt.base)
     .filter(path => path !== receiptPath && path !== 'tests/fixtures/search-location-contact-approval.json'
       && (priorRelease.has(path) || !searchLocationContactAllowsPath(path))).sort()
   assert.deepEqual(observed, Object.keys(receipt.files).sort())

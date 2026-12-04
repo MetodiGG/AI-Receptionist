@@ -24,7 +24,7 @@ test('the exact Robotika approval changes one physical branch and its scoped ser
   const touched = new Set([git('diff', '--name-only', '--no-renames', '-z', receipt.baseline, '--'),
     git('ls-files', '--others', '--exclude-standard', '-z')].flatMap(x => x.toString().split('\0').filter(Boolean)))
   const changed = Object.keys(receipt.changed), added = Object.keys(receipt.added)
-  assert.deepEqual([...touched].filter(p => p !== 'node_modules' && !p.startsWith('tests/') && !publishedBaselineMatches(p) &&
+  assert.deepEqual([...touched].filter(p => p !== 'node_modules' && !p.startsWith('tests/') && (changed.includes(p) || !publishedBaselineMatches(p)) &&
     (changed.includes(p) || added.includes(p) || !(laterChange(p) || laterNew(p)))).sort(), [...changed, ...added].sort())
   for (const path of changed) {
     const baselineBytes = git('show', receipt.baseline + ':' + path)

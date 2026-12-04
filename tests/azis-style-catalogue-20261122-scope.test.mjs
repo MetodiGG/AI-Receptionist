@@ -82,11 +82,12 @@ test('the literal newest forward deltas restore every previous byte and reject e
   assert.equal(azisCataloguePriorSource(path, await read(path)), before(path), 'unlisted source remains a normal complete comparison input')
 })
 
-test('all 1735 earlier normalized records and original regional receipts remain exact and only the two full-facts-bound premises append', () => {
+test('all 1735 earlier normalized records and original regional receipts remain exact and only the two full-facts-bound premises append', async () => {
+  const { offerRecheckPriorCatalogue } = await import('./catalogue-offer-recheck-20261204-scope.mjs')
   const earlier = [...SOFIA_CATALOGUE, ...validateCatalogue([...REGIONAL_RAW_RECORDS, ...LOM_GPOINT_RAW_RECORDS])]
-  assert.equal(earlier.length, 1735); assert.deepEqual(PUBLIC_CATALOGUE.slice(0, earlier.length), earlier)
+  assert.equal(earlier.length, 1735); assert.deepEqual(offerRecheckPriorCatalogue(PUBLIC_CATALOGUE.slice(0, earlier.length)), earlier)
   assert.deepEqual(PUBLIC_CATALOGUE.slice(earlier.length), validateCatalogue(AZIS_RAW_RECORDS))
-  assert.deepEqual(PUBLIC_CATALOGUE_PRICE_REVIEWS.slice(0, 3), [...REGIONAL_PRICE_REVIEWS, ...LOM_GPOINT_PRICE_REVIEWS])
+  assert.deepEqual(offerRecheckPriorCatalogue(PUBLIC_CATALOGUE_PRICE_REVIEWS.slice(0, 3)), [...REGIONAL_PRICE_REVIEWS, ...LOM_GPOINT_PRICE_REVIEWS])
   assert.equal(PUBLIC_CATALOGUE_PRICE_REVIEWS.length, 5)
   assert.equal(sha256(JSON.stringify(locationRecoveryPriorCatalogue(nearbyPointsPriorCatalogue(SOFIA_CATALOGUE)))), 'e0af5db43c503050ffcbdfc7061a6e8c8c609aa6eb353babfa2f4c79f544098c')
 })

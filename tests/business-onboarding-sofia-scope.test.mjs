@@ -12,6 +12,8 @@ import { businessSignupHoursAllowsNewFile, businessSignupHoursPredecessorMatches
 import { signupBookingPhonesAllowsPath } from './signup-booking-phones-scope.mjs'
 import { searchLocationContactAllowsPath } from './search-location-contact-scope.mjs'
 
+import { offerRecheckWorkingTreePaths } from './catalogue-offer-recheck-20261204-scope.mjs'
+
 const cwd = new URL('../', import.meta.url)
 const git = (...args) => execFileSync('git', args, { cwd, maxBuffer: 8 * 1024 * 1024 })
 const sha = source => createHash('sha256').update(source).digest('hex')
@@ -27,8 +29,8 @@ test('the Sofia onboarding and owner/profile successor seals exactly eleven revi
   assert.equal(receipt.baseline, '5c118d4f000b6a9bfdb11c581174f7839bc15ab6')
   assert.deepEqual(Object.keys(receipt.changed), changed)
   assert.deepEqual(Object.keys(receipt.added), added)
-  const observed = [...new Set([...files(git('diff', '--name-only', '--no-renames', '-z', receipt.baseline, '--')),
-    ...files(git('ls-files', '--others', '--exclude-standard', '-z'))])]
+  const observed = offerRecheckWorkingTreePaths(new Set([...files(git('diff', '--name-only', '--no-renames', '-z', receipt.baseline, '--')),
+    ...files(git('ls-files', '--others', '--exclude-standard', '-z'))]), receipt.baseline)
     .filter(path => path !== 'node_modules' && !path.startsWith('tests/') && !businessSignupHoursAllowsNewFile(path)
       && !businessSignupHoursPredecessorMatches(path, receipt.baseline)
       && (changed.includes(path) || added.includes(path) || !signupBookingPhonesAllowsPath(path) && !searchLocationContactAllowsPath(path))).sort()

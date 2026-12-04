@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { detailPriceOrderPriorSource, detailPriceOrderWorkingTreePaths } from './detail-price-order-scope.mjs'
 import receipt from './fixtures/the-one-famous-catalogue-20261204-scope.json' with { type: 'json' }
 import {
   THE_ONE_FAMOUS_BASE, THE_ONE_FAMOUS_ID, THE_ONE_FAMOUS_RECEIPT_PATH,
@@ -57,8 +58,9 @@ const liveView = row => normalizeCatalogueBusinesses([row], { cityCode: row.city
 
 test('the combined release seals only explicitly reviewed listings and exact files', () => {
   assert.equal(theOneFamousReleaseReceiptMatches(), true)
-  const observed = [...new Set([...split(git('diff', '--name-only', '--no-renames', '-z', THE_ONE_FAMOUS_BASE, '--')),
-    ...split(git('ls-files', '--others', '--exclude-standard', '-z'))])].filter(path => path !== THE_ONE_FAMOUS_RECEIPT_PATH).sort()
+  const observed = detailPriceOrderWorkingTreePaths(new Set([...split(git('diff', '--name-only', '--no-renames', '-z', THE_ONE_FAMOUS_BASE, '--')),
+    ...split(git('ls-files', '--others', '--exclude-standard', '-z'))]), THE_ONE_FAMOUS_BASE)
+    .filter(path => path !== THE_ONE_FAMOUS_RECEIPT_PATH).sort()
   assert.deepEqual(observed, Object.keys(receipt.files).sort())
   assert.deepEqual(observed.filter(path => !path.startsWith('tests/')), [
     'docs/catalogue-pricing/booking-and-ranges-20261204.md',
@@ -72,7 +74,7 @@ test('the combined release seals only explicitly reviewed listings and exact fil
     'scripts/audit-catalogue-booking-and-ranges.mjs',
   ])
   for (const [path, { before }] of Object.entries(receipt.files)) {
-    const bytes = readFileSync(new URL(path, root))
+    const bytes = detailPriceOrderPriorSource(path, readFileSync(new URL(path, root)))
     assert.equal(before === null ? theOneFamousAllowsNewFile(path) : theOneFamousAllowsFileChange(path), true, path)
     if (before) assert.deepEqual(theOneFamousPriorSource(path, bytes), git('show', THE_ONE_FAMOUS_BASE + ':' + path), path)
     const tampered = Buffer.concat([bytes, Buffer.from('\n')])

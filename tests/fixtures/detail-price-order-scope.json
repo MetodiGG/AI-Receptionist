@@ -1,0 +1,41 @@
+{
+  "base": "5107b041b8608ed9e8db1fc2351781eb21232375",
+  "files": {
+    "components/discovery-business-details.js": {
+      "before": "a17220294df6cb9e4f87badd0924f2e35442e612bfa8f65013159c5c3d8c35f3",
+      "after": "79ded595858984e930a6e27bbe5cb479037c928c629b17925fb7c6181305cd4b"
+    },
+    "components/public-service-menu.js": {
+      "before": "716415092746c5b4aee5686b689b9a6ae41db257edf90fc3b4913892b8b9da42",
+      "after": "5c4b7b30cb6d3f926ab76d75b968dfabf5ce445cfa8c539a2b06a5d9de4cffed"
+    },
+    "lib/discovery/detail-price-order.mjs": {
+      "before": null,
+      "after": "f62993ca9df27a9eaca1b7601bb3dbd42947c26e82a37995b351be74324b42e3"
+    },
+    "tests/catalogue-offer-recheck-20261204-scope.mjs": {
+      "before": "b471733500d70052e9150c12240fbf56f7bc9660193be4a2515cad20f745fa5c",
+      "after": "6091245ce6f20d7a39b90644dea419ace4e14273f7367def908eae8a75c2544c"
+    },
+    "tests/detail-price-order-scope.mjs": {
+      "before": null,
+      "after": "b648db45cd0646bd47b6182e344a1bf30546bd60b2229420cb9e5ea03908ec65"
+    },
+    "tests/detail-price-order-scope.test.mjs": {
+      "before": null,
+      "after": "d64e05d8adfbeaa25a97e90fe4f65dfbc994f722f932efa4394a1efc74ad3fd1"
+    },
+    "tests/discovery-detail-price-order.test.mjs": {
+      "before": null,
+      "after": "10c6866796b8843cf5680f5f10ee5f4e3f498dbc3766c5598f29e74f54a86283"
+    },
+    "tests/the-one-famous-catalogue-20261204-scope.mjs": {
+      "before": "e66b51541bd69987ee90ed3d72420479b18d902b5f64505c3f9055d395e2f240",
+      "after": "b1960d1a845fea841027c7d9e3d98529059f9e640d5d692ac2f9865b30c135c8"
+    },
+    "tests/the-one-famous-catalogue-20261204.test.mjs": {
+      "before": "d7cf306f8689bffb509bce264bd1692dab2f60ea9865155e35890f71dc2b1c60",
+      "after": "97fb4fa93da77f70a14b58db72f99f40b00cb730ef6fb8597f2e3366a826750e"
+    }
+  }
+}

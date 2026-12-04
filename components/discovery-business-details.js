@@ -74,7 +74,7 @@ export function DiscoveryBusinessDetails({ row, locale = 'bg', preview = false, 
     <header><div>{row.source === 'gorez' && <p>{copy.partner}</p>}<h2 id={`${id}-title`}>{row.name}</h2><p className="business-details-category">{railCategory(business, locale)}</p></div></header>
     {previewServices.length > 0 && <section aria-labelledby={`${id}-services-preview`}>
       <h3 id={`${id}-services-preview`}>{copy.servicesPrices}</h3>
-      <PublicServiceMenu services={previewServices} locale={locale} copy={copy}/>
+      <PublicServiceMenu services={previewServices} locale={locale} copy={copy} ascendingPrices/>
     </section>}
     {status === 'loading' && <div className="business-details-status"><BrandLoading locale={locale} label={copy.loadingDetails}/></div>}
     {status === 'error' && <div className="business-details-status" role="alert"><p>{copy.detailsError}</p><button className="secondary-button" type="button" onClick={() => setAttempt(value => value + 1)}>{copy.retryDetails}</button></div>}
@@ -83,7 +83,7 @@ export function DiscoveryBusinessDetails({ row, locale = 'bg', preview = false, 
       {business.provenance?.kind === 'platform_owner_confirmed' && <p className="business-details-note">{copy.platformConfirmedSource}</p>}
       {description && <p className="business-details-description">{description}</p>}
       <section aria-labelledby={`${id}-services`}><h3 id={`${id}-services`}>{copy.servicesPrices}</h3>
-        {services.length ? <PublicServiceMenu services={services} photoCandidates={business.detailServicePhotos} coverSources={coverSources} locale={locale} copy={copy}/> : <p>{copy.noServices}</p>}
+        {services.length ? <PublicServiceMenu services={services} photoCandidates={business.detailServicePhotos} coverSources={coverSources} locale={locale} copy={copy} ascendingPrices/> : <p>{copy.noServices}</p>}
         {row.source === 'catalogue' && hasPrices && <p className="business-details-note">{copy.pricesNote}</p>}
       </section>
       <section className="business-details-hours-section" aria-labelledby={`${id}-hours`}>

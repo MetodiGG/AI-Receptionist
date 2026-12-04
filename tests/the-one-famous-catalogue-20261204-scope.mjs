@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync } from 'node:fs'
 import receipt from './fixtures/the-one-famous-catalogue-20261204-scope.json' with { type: 'json' }
+import { detailPriceOrderPriorSource, detailPriceOrderWorkingTreePaths } from './detail-price-order-scope.mjs'
 
 export const THE_ONE_FAMOUS_BASE = 'c7e0fba53953b70b3c31003b15d99970ceb0bd93'
 export const THE_ONE_FAMOUS_ID = 'sofia-the-one-famous'
@@ -25,8 +26,8 @@ function exactMatch(path, source) {
     const url = new URL(path, root)
     const info = lstatSync(url)
     if (!info.isFile() || (info.mode & 0o111)) return false
-    const bytes = readFileSync(url)
-    return (source === undefined || bytes.equals(Buffer.from(source))) && digest(bytes) === file.after
+    const bytes = detailPriceOrderPriorSource(path, readFileSync(url))
+    return (source === undefined || bytes.equals(Buffer.from(detailPriceOrderPriorSource(path, source)))) && digest(bytes) === file.after
   } catch {
     return false
   }
@@ -36,6 +37,7 @@ export const theOneFamousAllowsNewFile = path => entry(path)?.before === null &&
 export const theOneFamousAllowsFileChange = path => Boolean(entry(path)?.before) && exactMatch(path)
 
 export function theOneFamousPriorSource(path, source) {
+  source = detailPriceOrderPriorSource(path, source)
   const expected = entry(path)?.before
   if (!expected || !exactMatch(path, source)) return source
   if (!originals.has(path)) {
@@ -61,7 +63,7 @@ export function theOneFamousWorkingTreePaths(pathList, historicalBase) {
   // Do not hide a prior release's own path just because this successor
   // subsequently changed the same file.
   const historicalPaths = new Set(git('diff', '--name-only', '--no-renames', '-z', historicalBase, THE_ONE_FAMOUS_BASE, '--').toString('utf8').split('\0'))
-  return [...pathList].filter(path => historicalPaths.has(path) || (
+  return detailPriceOrderWorkingTreePaths(pathList, historicalBase).filter(path => historicalPaths.has(path) || (
     path === THE_ONE_FAMOUS_RECEIPT_PATH ? !theOneFamousReleaseReceiptMatches() : !exactMatch(path)
   ))
 }

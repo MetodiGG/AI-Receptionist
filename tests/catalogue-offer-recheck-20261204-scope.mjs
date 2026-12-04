@@ -4,6 +4,7 @@ import { lstatSync, readFileSync } from 'node:fs'
 import receipt from './fixtures/catalogue-offer-recheck-20261204-scope.json' with { type: 'json' }
 import { homeServicePriceOrderValidationPriorSource, priceOrderWorkingTreePaths } from './home-service-price-order-scope.mjs'
 import { theOneFamousAllowsNewFile, theOneFamousPriorCatalogue, theOneFamousPriorSource } from './the-one-famous-catalogue-20261204-scope.mjs'
+import { DETAIL_PRICE_ORDER_RUNTIME, detailPriceOrderAllowsNewFile } from './detail-price-order-scope.mjs'
 
 export const OFFER_RECHECK_BASE = 'a71fc0a511fd5d678107900bfd91ca3af636d8c4'
 export const OFFER_RECHECK_RECEIPT_PATH = 'tests/fixtures/catalogue-offer-recheck-20261204-scope.json'
@@ -48,7 +49,8 @@ function predecessor(path, source, entries) {
 }
 
 export const offerRecheckAllowsFileChange = path => releaseMatches(path, receipt.runtime, true)
-export const offerRecheckAllowsNewFile = path => releaseMatches(path, receipt.runtime, false) || (!path.startsWith('tests/') && theOneFamousAllowsNewFile(path))
+export const offerRecheckAllowsNewFile = path => releaseMatches(path, receipt.runtime, false) || (!path.startsWith('tests/') && theOneFamousAllowsNewFile(path)) ||
+  DETAIL_PRICE_ORDER_RUNTIME.includes(path) && detailPriceOrderAllowsNewFile(path)
 export const offerRecheckAllowsPath = path => releaseMatches(path, receipt.runtime)
 export const offerRecheckPriorSource = (path, source) => predecessor(path, theOneFamousPriorSource(path, source), receipt.runtime)
 export const offerRecheckValidationPriorSource = (path, source) =>

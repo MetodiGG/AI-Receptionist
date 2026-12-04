@@ -1,6 +1,7 @@
 import { Icon } from './icon'
 import { PreparedServiceThumbnail } from './prepared-service-thumbnail'
 import { detailPriceLabel, groupDetailServices } from '../lib/discovery/business-details.mjs'
+import { orderDetailServicesByPrice } from '../lib/discovery/detail-price-order.mjs'
 import { serviceDisplayFacts, servicePresentation } from '../lib/discovery/service-presentation.mjs'
 import { serviceDescriptionDisclosure } from '../lib/discovery/service-description-disclosure.mjs'
 import { matchesBusinessCoverPhoto } from '../lib/public-business-cover-photo.mjs'
@@ -9,11 +10,13 @@ import styles from './public-service-menu.module.css'
 
 // One source-preserving menu for public details and the catalogue profile.
 // Native disclosures need no state, network request or booking interaction.
-export function PublicServiceMenu({ services, photoCandidates, coverSources, locale = 'bg', copy = DISCOVERY_COPY[locale] || DISCOVERY_COPY.bg, serviceAnchors = null, groupHeading: GroupHeading = 'h4' }) {
-  const groups = groupDetailServices(services)
+export function PublicServiceMenu({ services, photoCandidates, coverSources, locale = 'bg', copy = DISCOVERY_COPY[locale] || DISCOVERY_COPY.bg, serviceAnchors = null, groupHeading: GroupHeading = 'h4', ascendingPrices = false }) {
+  // In discovery details the customer compares the whole tariff. Category
+  // blocks would restart ordering midway through a mixed-category menu.
+  const groups = ascendingPrices ? [{ key: 'price-order', title: null, services: orderDetailServicesByPrice(services) }] : groupDetailServices(services)
   const detailsLabel = copy.viewDetailsLower || DISCOVERY_COPY[locale]?.viewDetailsLower || DISCOVERY_COPY.bg.viewDetailsLower
   const optionalDetails = detailsLabel.charAt(0).toLocaleUpperCase(locale) + detailsLabel.slice(1)
-  // Grouping rearranges the menu but preserves the original service objects.
+  // Grouping and sorting rearrange the menu but preserve the service objects.
   // Name-based lookup would be ambiguous for same-named offers or branches.
   const photosByService = Array.isArray(photoCandidates) && photoCandidates.length === services.length
     ? new Map(services.map((service, index) => [service, photoCandidates[index]])) : null

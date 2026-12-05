@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync } from 'node:fs'
 import receipt from './fixtures/winter-decoration-release-scope.json' with { type: 'json' }
+import { searchSuggestionReleasePriorSource, searchSuggestionWorkingTreePaths } from './search-suggestion-release-scope.mjs'
 
 export const WINTER_RELEASE_BASE = '2c54a04ab7248455e6f375ef00c0a050df3b6e78'
 export const WINTER_RELEASE_RECEIPT_PATH = 'tests/fixtures/winter-decoration-release-scope.json'
@@ -47,8 +48,10 @@ function exactMatch(path, source) {
   const file = entry(path)
   if (!file) return false
   try {
-    const bytes = regularBytes(path)
-    return Boolean(bytes && (source === undefined || bytes.equals(Buffer.from(source))) && digest(bytes) === file.after)
+    const current = regularBytes(path)
+    if (!current) return false
+    const bytes = searchSuggestionReleasePriorSource(path, current)
+    return (source === undefined || bytes.equals(Buffer.from(source))) && digest(bytes) === file.after
   } catch {
     return false
   }
@@ -61,6 +64,7 @@ export const winterReleaseAllowsPath = path => exactMatch(path)
 // Only exact reviewed successor bytes can replay the previous version.
 // Unknown paths, changed buffers, symlinks, and drifted files stay visible.
 export function winterReleasePriorSource(path, source) {
+  source = searchSuggestionReleasePriorSource(path, source)
   const expected = entry(path)?.before
   if (!expected || !exactMatch(path, source)) return source
   if (!originals.has(path)) {
@@ -85,7 +89,7 @@ export function winterReleaseWorkingTreePaths(pathList, historicalBase) {
   if (!historicalPaths.has(historicalBase)) historicalPaths.set(historicalBase, new Set(git('diff', '--name-only', '--no-renames',
     '-z', historicalBase, WINTER_RELEASE_BASE, '--').toString('utf8').split('\0')))
   const earlier = historicalPaths.get(historicalBase)
-  return [...pathList].filter(path => earlier.has(path) || (
+  return searchSuggestionWorkingTreePaths(pathList, historicalBase).filter(path => earlier.has(path) || (
     path === WINTER_RELEASE_RECEIPT_PATH ? !winterReleaseReceiptMatches() : !exactMatch(path)
   ))
 }

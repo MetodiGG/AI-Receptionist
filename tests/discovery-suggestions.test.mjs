@@ -4,7 +4,7 @@ import { createClient } from '@supabase/supabase-js'
 import { SOFIA_CATALOGUE } from '../lib/discovery/sofia-catalogue.mjs'
 import { approvedCatalogueRecord } from '../lib/discovery/catalogue-policy.mjs'
 import { discoverySuggestions, createDiscoverySuggestionsHandler, parseDiscoverySuggestionInput } from '../lib/discovery/suggestions.mjs'
-import { createSuggestionInteractionCache, validSuggestionResponse } from '../lib/discovery/suggestions-ui.mjs'
+import { createSuggestionInteractionCache, DISCOVERY_SUGGESTION_STREAM_TYPE, readSuggestionResponse, validSuggestionResponse } from '../lib/discovery/suggestions-ui.mjs'
 import { PUBLIC_SEARCH_INDEX_FIELDS, completeSearchServices, readPublishedSearchInventory, readPublishedSearchCandidates, readPublishedSuggestionInventory } from '../lib/discovery/public-search-inventory.mjs'
 
 const now = () => Date.parse('2026-11-14T12:00:00Z')
@@ -83,6 +83,66 @@ test('catalogue duplicates use independently matching public identity rather tha
 })
 
 function request(body, headers = {}) { return new Request('https://gorez.example/api/public/discovery/suggestions', { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) }) }
+const acceptsStream = { Accept: DISCOVERY_SUGGESTION_STREAM_TYPE }
+
+test('one protected request streams checked catalogue services before the pending partner read, then returns the same final result as JSON', async () => {
+  const stale = partner({ name: 'Маникюр Проверяван салон' })
+  let release, releaseRevalidation, reads = 0, rateChecks = 0
+  const inventory = new Promise(resolve => { release = resolve })
+  const revalidated = new Promise(resolve => { releaseRevalidation = resolve })
+  const handler = createDiscoverySuggestionsHandler({ config: { enabled: true }, catalogue: SOFIA_CATALOGUE, sofiaOnly: true, now,
+    allowAttempt: async () => { rateChecks++; return true }, readInventory: () => { reads++; return inventory }, revalidatePartners: () => revalidated })
+  const payload = { query: 'маникюр' }
+  const streamed = await handler(request(payload, acceptsStream))
+  assert.match(streamed.headers.get('cache-control'), /private, no-store.*no-transform/)
+  const pipe = streamed.body.getReader()
+  const decode = chunk => JSON.parse(new TextDecoder().decode(chunk.value))
+  const first = decode(await pipe.read())
+  assert.equal(first.phase, 'catalogue')
+  assert.ok(first.result.total && flattened(first.result).every(item => ['service', 'category'].includes(item.kind)))
+  assert.deepEqual(first.result.alternatives, [])
+  assert.equal(reads, 1); assert.equal(rateChecks, 1)
+  release([stale])
+  let complete = false
+  const next = pipe.read().then(chunk => { complete = true; return decode(chunk) })
+  await new Promise(resolve => setImmediate(resolve))
+  assert.equal(complete, false, 'must still wait for stale partner revalidation')
+  releaseRevalidation([])
+  const final = await next
+  assert.equal(final.phase, 'complete')
+  assert.ok(flattened(final.result).every(item => item.source !== 'gorez'))
+  assert.equal((await pipe.read()).done, true)
+  const json = await (await handler(request(payload))).json()
+  assert.deepEqual(final.result, json)
+})
+
+test('stream negotiation cannot bypass the Sofia, validation or rate limits; unmatched input emits only the final frame', async () => {
+  let reads = 0, blocked = false
+  const handler = createDiscoverySuggestionsHandler({ config: { enabled: true }, catalogue: [], sofiaOnly: true, now,
+    allowAttempt: async () => !blocked, readInventory: async () => { reads++; return [] }, revalidatePartners: async () => [] })
+  const outside = await handler(request({ query: 'маникюр', cityCode: '56784' }, acceptsStream))
+  assert.equal((await outside.json()).total, 0)
+  assert.equal((await handler(request({ query: 'м' }, acceptsStream))).status, 422)
+  blocked = true
+  assert.equal((await handler(request({ query: 'ма' }, acceptsStream))).status, 429)
+  assert.equal(reads, 0)
+  blocked = false
+  const final = await readSuggestionResponse(await handler(request({ query: 'zzz unknown' }, acceptsStream)), () => assert.fail('no preview'))
+  assert.equal(final.total, 0)
+  assert.equal(reads, 1)
+})
+
+test('browser reader handles a split Cyrillic character and rejects a business in the preliminary frame', async () => {
+  const result = { groups: [{ kind: 'service', label: 'Услуги', items: [{ id: 'm', kind: 'service', label: 'Маникюр', query: 'маникюр' }] }], total: 1, alternatives: [], partial: false }
+  const encode = (phase, value) => new TextEncoder().encode(JSON.stringify({ phase, result: value }) + '\n')
+  const response = chunks => new Response(new ReadableStream({ start(pipe) { chunks.forEach(chunk => pipe.enqueue(chunk)); pipe.close() } }), { headers: { 'Content-Type': DISCOVERY_SUGGESTION_STREAM_TYPE } })
+  const first = encode('catalogue', result), split = first.findIndex(byte => byte >= 128) + 1
+  const seen = []
+  assert.deepEqual(await readSuggestionResponse(response([first.slice(0, split), first.slice(split), encode('complete', result)]), item => seen.push(item)), result)
+  assert.deepEqual(seen, [result])
+  const prematureBusiness = { ...result, groups: [{ kind: 'business', label: 'Бизнеси', items: [{ id: 'n', kind: 'business', label: 'Test', href: '/book/test?lang=bg' }] }] }
+  await assert.rejects(readSuggestionResponse(response([encode('catalogue', prematureBusiness)]), () => assert.fail('unsafe preview')), /SUGGESTIONS_UNAVAILABLE/)
+})
 test('suggestion HTTP boundary validates before DB work and rejects GPS, duplicate unknown fields and cross-site requests', async () => {
   let reads = 0
   const handler = createDiscoverySuggestionsHandler({ config: { enabled: true }, catalogue: SOFIA_CATALOGUE, allowAttempt: async () => true, readInventory: async () => { reads++; return [] }, revalidatePartners: async () => [], now })

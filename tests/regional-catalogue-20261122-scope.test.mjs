@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { REGIONAL_CATALOGUE } from '../lib/discovery/public-catalogue.mjs'
 import { pricingIdentity } from '../lib/discovery/catalogue-pricing-review.mjs'
+import { searchSuggestionReleasePriorSource } from './search-suggestion-release-scope.mjs'
 import {
   REGIONAL_CATALOGUE_BASE, REGIONAL_CATALOGUE_HASHES, REGIONAL_CATALOGUE_NEW_HASHES,
   regionalCatalogueAllowsFileChange, regionalCatalogueAllowsNewFile, regionalCataloguePriorSource,
@@ -58,7 +59,7 @@ test('every other production, original asset, Sofia source/receipt/baseline, UI,
   const frozen = tree.filter(record => !sofiaIntegrityAllowsFileChange(record.path) && !regionalCatalogueAllowsFileChange(record.path) && !azisCatalogueAllowsFileChange(record.path) && !priority30ReportAllowsFileChange(record.path) && !suhodolIntakeAllowsFileChange(record.path) && !nearbyPointsAllowsFileChange(record.path) && !locationRecoveryAllowsFileChange(record.path))
   for (let offset = 0; offset < frozen.length; offset += 32) await Promise.all(frozen.slice(offset, offset + 32).map(async record => {
     const path = new URL('../' + record.path, import.meta.url)
-    const bytes = record.mode === '120000' ? Buffer.from(await readlink(path)) : await readFile(path)
+    const bytes = record.mode === '120000' ? Buffer.from(await readlink(path)) : searchSuggestionReleasePriorSource(record.path, await readFile(path))
     assert.equal(createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex'), record.oid, record.path + ' stays byte-identical to ' + REGIONAL_CATALOGUE_BASE)
   }))
   const baselinePaths = new Set(tree.map(record => record.path))

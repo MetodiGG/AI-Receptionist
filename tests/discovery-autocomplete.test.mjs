@@ -50,7 +50,12 @@ function fixture(props = {}) {
   const time = clock(), requests = [], selections = [], all = [], changes = [], listeners = new Map(), inside = {}, scrolls = []
   globalThis.document = { addEventListener: (name, fn) => listeners.set(name, fn), removeEventListener: (name, fn) => { if (listeners.get(name) === fn) listeners.delete(name) }, getElementById: id => ({ scrollIntoView: options => scrolls.push({ id, options }) }) }
   globalThis.setTimeout = (fn, ms) => time.set(fn, ms); globalThis.clearTimeout = id => time.clear(id)
-  const fetcher = (url, init) => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no }); requests.push({ url, init, respond: (body = response(), ok = true) => resolve({ ok, json: async () => body }), reject, pendingBody() { let complete; const body = new Promise(yes => { complete = yes }); resolve({ ok: true, json: () => body }); return complete } }); return promise }
+  const fetcher = (url, init) => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no }); requests.push({ url, init, respond: (body = response(), ok = true) => resolve({ ok, json: async () => body }), reject, pendingBody() { let complete; const body = new Promise(yes => { complete = yes }); resolve({ ok: true, json: () => body }); return complete }, stream() {
+    let pipe
+    const body = new ReadableStream({ start(controller) { pipe = controller } })
+    resolve(new Response(body, { headers: { 'Content-Type': ui.DISCOVERY_SUGGESTION_STREAM_TYPE } }))
+    return { send(phase, result) { pipe.enqueue(new TextEncoder().encode(JSON.stringify({ phase, result }) + '\n')) }, close: () => pipe.close() }
+  } }); return promise }
   const h = harness({ id: 'qa-query', value: '', locale: 'bg', cityCode: '68134', fetcher, onChange: value => changes.push(value), onSelect: item => selections.push(item), onAll: () => all.push(true), ...props })
   h.tree.props.ref.current = { contains: target => target === inside }
   const f = { h, requests, selections, all, changes, listeners, scrolls,
@@ -68,21 +73,61 @@ function fixture(props = {}) {
   return f
 }
 
-test('actual component waits for focus and two characters, debounces250ms and posts only local non-GPS context', async () => {
+test('actual component waits for focus and two characters, debounces typing and posts only local non-GPS context', async () => {
   const f = fixture()
   try {
     f.type('ма'); f.advance(300); assert.equal(f.requests.length, 0)
     f.focus(); f.type('м'); f.advance(300); assert.equal(f.requests.length, 0)
-    f.type('ма'); f.advance(249); assert.equal(f.requests.length, 0)
+    f.type('ма'); f.advance(ui.DISCOVERY_SUGGESTION_DEBOUNCE_MS - 1); assert.equal(f.requests.length, 0)
     f.advance(1); assert.equal(f.requests.length, 1)
     assert.equal(f.requests[0].url, '/api/public/discovery/suggestions')
     assert.equal(f.requests[0].init.method, 'POST')
+    assert.equal(f.requests[0].init.headers.Accept, ui.DISCOVERY_SUGGESTION_STREAM_TYPE)
     assert.deepEqual(JSON.parse(f.requests[0].init.body), { query: 'ма', locale: 'bg', cityCode: '68134', neighborhood: '' })
     assert.equal(f.input().props.disabled, undefined, 'network work never freezes typing')
     f.requests[0].respond(); await f.settle()
     assert.equal(f.input().props['aria-expanded'], true)
     assert.match(f.html(), /Услуги/); assert.match(f.html(), /Бизнеси/); assert.match(f.html(), /Категории/)
     assert.match(f.html(), /Виж всички резултати/)
+  } finally { f.close() }
+})
+
+test('catalogue suggestions are usable before the final list; reordering keeps the selected item by identity', async () => {
+  const f = fixture()
+  try {
+    f.focus(); f.type('ма'); f.advance(ui.DISCOVERY_SUGGESTION_DEBOUNCE_MS)
+    const stream = f.requests[0].stream(), final = response(), first = { ...final, groups: [final.groups[0], final.groups[2]], total: 2 }
+    stream.send('catalogue', first); await f.settle()
+    assert.match(f.html(), /Маникюр/)
+    assert.doesNotMatch(f.html(), /QA Partner|Няма точни предложения/)
+    f.key('ArrowDown'); f.key('ArrowDown')
+    assert.match(f.input().props['aria-activedescendant'], /option-1$/)
+    stream.send('complete', final); stream.close(); await f.settle()
+    assert.match(f.html(), /QA Partner/)
+    assert.match(f.input().props['aria-activedescendant'], /option-3$/)
+    f.key('Enter'); assert.equal(f.selections[0].kind, 'category')
+    assert.equal(f.requests.length, 1)
+  } finally { f.close() }
+})
+
+test('a late stream cannot show an old query; an incomplete current stream retains only usable catalogue suggestions', async () => {
+  const f = fixture()
+  try {
+    f.focus(); f.type('ма'); f.advance(ui.DISCOVERY_SUGGESTION_DEBOUNCE_MS)
+    const old = f.requests[0].stream(), oldResult = response('СТАРА УСЛУГА')
+    f.type('пе'); f.advance(ui.DISCOVERY_SUGGESTION_DEBOUNCE_MS)
+    old.send('catalogue', { ...oldResult, groups: [oldResult.groups[0]], total: 1 })
+    old.send('complete', oldResult); old.close()
+    await f.settle()
+    assert.doesNotMatch(f.html(), /СТАРА УСЛУГА/)
+    const stream = f.requests[1].stream(), final = response('Педикюр')
+    stream.send('catalogue', { ...final, groups: [final.groups[0]], total: 1 }); stream.close()
+    await f.settle()
+    assert.match(f.html(), /Педикюр/)
+    assert.match(f.html(), /Предложенията от партньори временно не са достъпни/)
+    assert.doesNotMatch(f.html(), /QA Partner/)
+    f.type('мо'); f.type('пе'); f.advance(ui.DISCOVERY_SUGGESTION_DEBOUNCE_MS)
+    assert.equal(f.requests.length, 3, 'an incomplete response must not enter the interaction cache')
   } finally { f.close() }
 })
 

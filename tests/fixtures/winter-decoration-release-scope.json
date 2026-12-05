@@ -45,6 +45,10 @@
       "before": "94cbd2ac4609f374f319795fd2b626981237b27722d12a97c8021220beeca43c",
       "after": "a8c8e3989e14bb7ca6cc6fb02023b31f50c2249c345ac1385faabb120d5b2e9d"
     },
+    "tests/discovery-entry.test.mjs": {
+      "before": "35421278bb016a992540f6cbe043f9cec1a91212e9534d7bc6f0a3a57da6ac89",
+      "after": "59d587a48f558960607e19957b8d5eedf2b1858f79674985be7482b9c3ab3d31"
+    },
     "tests/discovery-performance-scope.mjs": {
       "before": "95785a15c5b1ff3fb9d11a7d2252387c4aa3cd623cec1adc40664b0907c53f68",
       "after": "f938d1b491a8c07efc09520cb360a21746e94559a03c5bd6cba0243afcf5960e"
@@ -55,7 +59,7 @@
     },
     "tests/winter-decoration-release-scope.mjs": {
       "before": null,
-      "after": "e31fcf17da50e74568d313a4c768a925803f2207ca0b813943bc5087606bdda0"
+      "after": "c76314bbd7e1528d5e093077af96a806b3bbc575e0f6eb9f5e39345a24b98957"
     },
     "tests/winter-theme.test.mjs": {
       "before": null,

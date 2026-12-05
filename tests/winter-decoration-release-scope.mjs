@@ -20,6 +20,7 @@ const permittedPaths = new Set([
   ...WINTER_RELEASE_RUNTIME,
   'tests/catalogue-booking-wave-01-scope.mjs',
   'tests/catalogue-only-release-scope.mjs',
+  'tests/discovery-entry.test.mjs',
   'tests/discovery-performance-scope.mjs',
   'tests/discovery-performance-scope.test.mjs',
   'tests/winter-decoration-release-scope.mjs',

@@ -18,6 +18,30 @@ import { businessSignupHoursAllowsPath } from './business-signup-hours-scope.mjs
 import { signupBookingPhonesAllowsPath } from './signup-booking-phones-scope.mjs'
 import { searchLocationContactAllowsPath } from './search-location-contact-scope.mjs'
 import { homeServicePriceOrderMatches } from './home-service-price-order-scope.mjs'
+import {
+  WINTER_RELEASE_BASE, WINTER_RELEASE_RECEIPT_PATH, WINTER_RELEASE_RUNTIME,
+  winterReleaseAllowsPath, winterReleasePriorSource, winterReleaseReceiptMatches, winterReleaseWorkingTreePaths,
+} from './winter-decoration-release-scope.mjs'
+import winterReceipt from './fixtures/winter-decoration-release-scope.json' with { type: 'json' }
+
+test('the winter snapshot changes only reviewed ornaments and rejects unrelated edits', async () => {
+  const cwd = fileURLToPath(new URL('../', import.meta.url))
+  const git = (...args) => execFileSync('git', args, { cwd })
+  const entries = bytes => bytes.toString('utf8').split('\0').filter(Boolean)
+  const observed = new Set([...entries(git('diff', '--name-only', '--no-renames', '-z', WINTER_RELEASE_BASE, '--')),
+    ...entries(git('ls-files', '--others', '--exclude-standard', '-z'))])
+  assert.equal(winterReleaseReceiptMatches(), true)
+  assert.deepEqual([...observed].sort(), [...Object.keys(winterReceipt.files), WINTER_RELEASE_RECEIPT_PATH].sort())
+  assert.deepEqual([...observed].filter(path => !path.startsWith('tests/')).sort(), [...WINTER_RELEASE_RUNTIME].sort())
+
+  const homepage = 'app/page.js'
+  const current = await readFile(new URL('../' + homepage, import.meta.url))
+  const tampered = Buffer.concat([current, Buffer.from('\n')])
+  assert.deepEqual(winterReleasePriorSource(homepage, current), git('show', WINTER_RELEASE_BASE + ':' + homepage))
+  assert.equal(winterReleasePriorSource(homepage, tampered), tampered)
+  const outOfScope = ['components/public-booking-page.js', 'lib/booking-engine.mjs', 'vercel.json', 'AGENTS.md']
+  assert.deepEqual(winterReleaseWorkingTreePaths([...observed, ...outOfScope], WINTER_RELEASE_BASE), outOfScope)
+})
 
 test('the performance patch does not change booking, settings, catalogue records or original photography', async () => {
   const cwd = fileURLToPath(new URL('../', import.meta.url))
@@ -32,7 +56,7 @@ test('the performance patch does not change booking, settings, catalogue records
   assert.deepEqual([...Object.keys(receipt.changed), ...Object.keys(receipt.added)].sort(), expected)
   const paths = new Set([...split(git('diff', '--name-only', '-z', receipt.baseline, '--')),
     ...split(git('ls-files', '--others', '--exclude-standard', '-z'))])
-  for (const path of paths) if (homeServicePriceOrderMatches(path)) paths.delete(path)
+  for (const path of paths) if (homeServicePriceOrderMatches(path) || !expected.includes(path) && winterReleaseAllowsPath(path)) paths.delete(path)
   assert.deepEqual([...paths].filter(path => path !== 'node_modules' && !path.startsWith('tests/') && !businessSignupHoursAllowsPath(path) && !businessOnboardingSofiaAllowsPath(path) && !providerRolePhotosAllowsNewFile(path) && !releaseRuleMatches(path) && (expected.includes(path) || (!searchLocationContactAllowsPath(path) && !signupBookingPhonesAllowsPath(path) && !catalogueIntakeAllowsPath(path) && !detailPreviewAllowsPath(path) && !preparedPhotosAllowsPath(path) && !staticWebpCacheCpuAllowsFileChange(path) && !mobileDiscoveryFirstPaintAllowsFileChange(path) && !homepageBrowseStartAllowsPath(path)))).sort(), expected)
   for (const path of expected) assert.ok(discoveryPerformanceAllowsPath(path), path)
   for (const path of [...Object.keys(receipt.changed), ...Object.keys(receipt.adapters)]) {

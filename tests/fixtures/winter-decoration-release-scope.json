@@ -1,0 +1,69 @@
+{
+  "base": "2c54a04ab7248455e6f375ef00c0a050df3b6e78",
+  "files": {
+    "app/page.js": {
+      "before": "df799445000d49b22554c69effc4cf778d5101733e60a18ed712d816d4357f95",
+      "after": "59cb817d8c8b9abb84fcff51dcc892d66b08e25259c1c4ec777359afd6b119c6"
+    },
+    "components/discovery-page.js": {
+      "before": "e02c29647bf8836cba90d649654992da480ae659cb26db962030f087c6dbb33b",
+      "after": "3cd207ccee09589ab207fb3af87b5e971699a42d324103231a1a20d65c4839e6"
+    },
+    "components/discovery-search.js": {
+      "before": "4b9b0985a51bac96cda550987da47e6a76e8867fde9c268f69a003b68bcda5d8",
+      "after": "204e4f2843a092bd4fe6eceba4b6b376a9556acfa9e1b50583cda10c641eb3b3"
+    },
+    "components/home-page.js": {
+      "before": "ff1b9372d2e64fa0418399175e36b1d0efc1c93381e5829ea7009be6e866f6cf",
+      "after": "02ea229f182fa6f77c71312ce2ef1ae7811ef933f768d76238d74d5d021165cf"
+    },
+    "components/marketing-navigation.js": {
+      "before": "800a299722a970397305d930a4105961ddd95638553c4881c0135141cd8eaea1",
+      "after": "d94d4338fd935cd0b4a7bd437c0a6cf5bba544f640e4b68d3af5e60e401a8d1b"
+    },
+    "components/winter-atelier-tree.js": {
+      "before": null,
+      "after": "eb7de868985563aa9a13da026a79635a5687f7e42f35e5d10f90ab5dddfcca30"
+    },
+    "components/winter-ornaments.js": {
+      "before": null,
+      "after": "0fcb0142e7ad89bfbed19ce891dd89b532499ba011ee173d183471242eba8811"
+    },
+    "components/winter-ornaments.module.css": {
+      "before": null,
+      "after": "17a19f31470698584a6e132ad51790d1d8c63aa58505d94f1ef064e6f025ba14"
+    },
+    "lib/winter-theme.mjs": {
+      "before": null,
+      "after": "04fb98897e452f24d2df2e50771fede1075f4c07b2cffbb64336c3c8b2961ffd"
+    },
+    "tests/catalogue-booking-wave-01-scope.mjs": {
+      "before": "48e037aa145bd37357875e8955f9857e1724e787c5e65212c6201ee12eaafce5",
+      "after": "61d18c285bbdd0cd274190ad3c1f46f141510551942baa18b5b8e391c4aee018"
+    },
+    "tests/catalogue-only-release-scope.mjs": {
+      "before": "94cbd2ac4609f374f319795fd2b626981237b27722d12a97c8021220beeca43c",
+      "after": "a8c8e3989e14bb7ca6cc6fb02023b31f50c2249c345ac1385faabb120d5b2e9d"
+    },
+    "tests/discovery-entry.test.mjs": {
+      "before": "35421278bb016a992540f6cbe043f9cec1a91212e9534d7bc6f0a3a57da6ac89",
+      "after": "59d587a48f558960607e19957b8d5eedf2b1858f79674985be7482b9c3ab3d31"
+    },
+    "tests/discovery-performance-scope.mjs": {
+      "before": "95785a15c5b1ff3fb9d11a7d2252387c4aa3cd623cec1adc40664b0907c53f68",
+      "after": "f938d1b491a8c07efc09520cb360a21746e94559a03c5bd6cba0243afcf5960e"
+    },
+    "tests/discovery-performance-scope.test.mjs": {
+      "before": "e5ec54e0131bd91053dbd84b6a9efe553f249a5370d123ca0cf3a224ab2394bf",
+      "after": "ab6ed38c91d81118cb4c24fb7e1bc0ff6b573ce1c37ada25450c8b8149d10282"
+    },
+    "tests/winter-decoration-release-scope.mjs": {
+      "before": null,
+      "after": "c76314bbd7e1528d5e093077af96a806b3bbc575e0f6eb9f5e39345a24b98957"
+    },
+    "tests/winter-theme.test.mjs": {
+      "before": null,
+      "after": "f40cf0daeb4fca65cef69aead6251da554bd12881f24965cc8fb11e7a521c789"
+    }
+  }
+}

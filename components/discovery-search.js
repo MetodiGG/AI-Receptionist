@@ -41,7 +41,7 @@ function readInlineNavigation(search) {
   const selection = readGuidedNavigation(params)
   return selection ? { ...selection, stage: 'results' } : null
 }
-export function DiscoverySearch({ locale = 'bg', compact = false, preview = false, cataloguePreview = false, locationProvider = requestDiscoveryLocation, home = false, directoryData, previewSearchEndpoint }) {
+export function DiscoverySearch({ locale = 'bg', compact = false, preview = false, cataloguePreview = false, locationProvider = requestDiscoveryLocation, home = false, directoryData, previewSearchEndpoint, heroDecoration, dividerDecoration }) {
   const copy = DISCOVERY_COPY[locale], en = locale === 'en', router = useRouter()
   const navigationParams = useSearchParams()
   const linkedNavigation = home && !compact ? readInlineNavigation(navigationParams?.toString() || '') : null
@@ -408,6 +408,7 @@ export function DiscoverySearch({ locale = 'bg', compact = false, preview = fals
   const inlinePanelOpen = Boolean(category)
   return <section className={`discovery-search ${compact ? 'discovery-compact' : ''}${home ? ' discovery-home' : ''}`} aria-labelledby={compact ? 'home-discovery-title' : 'discovery-title'}>
     <SearchPanel {...(home ? { className: 'home-search-panel' } : {})}>
+    {heroDecoration}
     <header className={home ? 'home-discovery-heading' : compact ? '' : 'discovery-hero'}>
       <div className="discovery-intro"><Title id={compact ? 'home-discovery-title' : 'discovery-title'}>{home ? homeCopy.title : copy.title}</Title>{!compact && !home && <p className="discovery-intro-hint">{copy.intro}</p>}</div>
       {!compact && !home && <DiscoveryRouteArt locale={locale}/>}
@@ -439,6 +440,7 @@ export function DiscoverySearch({ locale = 'bg', compact = false, preview = fals
       <span className="sr-only" aria-live="polite">{settledQuery.length >= 2 && !loading ? (en ? 'Press Find to search.' : 'Натисни Намери за търсене.') : ''}</span>
     </form>
     </SearchPanel>
+    {dividerDecoration}
     {home && filtersOpen && <DiscoveryFilterSheet id={filterId} initialValues={homeFilters} locale={locale} onApply={applyFilters} onClose={() => setFiltersOpen(false)} triggerRef={filterTrigger}/>}
     {home && !compact && <InlineCategoryGrid locale={locale} category={category} onSelect={chooseInlineCategory}/>}
     {home && !compact && <InlineDiscoveryPanel open={inlinePanelOpen}>{inlinePanelOpen ? <DiscoverySubcategories inline category={category} title={categoryById(category)?.[locale]} options={inlineOptions} selected={subcategory} selectedLabel={subcategoryById(subcategory)?.[locale]} locale={locale} loading={loading} onSelect={chooseInlineService} onClearCategory={clearInlineCategory} navigationRef={subcategoriesRef}/> : null}</InlineDiscoveryPanel>}

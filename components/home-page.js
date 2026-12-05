@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { DiscoveryPage } from './discovery-page'
 
-export function HomePage({ initialLocale = 'bg', identity = {}, preview = null, discoveryEnabled = false }) {
+export function HomePage({ initialLocale = 'bg', identity = {}, preview = null, discoveryEnabled = false, winterDecor = null }) {
   const router = useRouter(), [accountDeleted, setAccountDeleted] = useState(false)
   useEffect(() => {
     const url = new URL(window.location.href)
@@ -13,5 +13,5 @@ export function HomePage({ initialLocale = 'bg', identity = {}, preview = null, 
     if (url.hash === '#business') router.replace(`/login${url.search || `?lang=${initialLocale}`}`)
     if (['#clients', '#find-appointment', '#how'].includes(url.hash)) router.replace(`/?lang=${initialLocale}#ai-query`)
   }, [router, initialLocale])
-  return <DiscoveryPage initialLocale={initialLocale} identity={identity} preview={Boolean(preview)} enabled={discoveryEnabled} accountDeleted={accountDeleted} home directoryData={preview?.directory}/>
+  return <DiscoveryPage initialLocale={initialLocale} identity={identity} preview={Boolean(preview)} enabled={discoveryEnabled} accountDeleted={accountDeleted} home directoryData={preview?.directory} winterDecor={winterDecor}/>
 }

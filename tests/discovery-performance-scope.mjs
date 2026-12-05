@@ -19,6 +19,7 @@ import { signupBookingPhonesAllowsFileChange, signupBookingPhonesAllowsNewFile, 
 import { searchLocationContactAllowsFileChange, searchLocationContactAllowsNewFile } from './search-location-contact-scope.mjs'
 import { homeServicePriceOrderMatches, homeServicePriceOrderPriorSource } from './home-service-price-order-scope.mjs'
 import { WINTER_RELEASE_RUNTIME, winterReleaseAllowsFileChange, winterReleaseAllowsNewFile, winterReleasePriorSource } from './winter-decoration-release-scope.mjs'
+import { searchSuggestionReleaseAllowsRuntime } from './search-suggestion-release-scope.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -32,7 +33,7 @@ function currentHash(path, digest, priorSource = (_, source) => source) {
   } catch { return false }
 }
 
-export const discoveryPerformanceAllowsFileChange = path => WINTER_RELEASE_RUNTIME.includes(path) && winterReleaseAllowsFileChange(path) ||
+export const discoveryPerformanceAllowsFileChange = path => searchSuggestionReleaseAllowsRuntime(path) || WINTER_RELEASE_RUNTIME.includes(path) && winterReleaseAllowsFileChange(path) ||
   homeServicePriceOrderMatches(path) || searchLocationContactAllowsFileChange(path) || signupBookingPhonesAllowsFileChange(path) || businessSignupHoursAllowsFileChange(path) || businessOnboardingSofiaAllowsFileChange(path) || releaseRuleMatches(path) || catalogueIntakeAllowsFileChange(path) || publicFirstLoadAllowsFileChange(path) || homepageBrowseStartAllowsFileChange(path) || mobileDiscoveryFirstPaintAllowsFileChange(path) || staticWebpCacheCpuAllowsFileChange(path) || preparedPhotosAllowsFileChange(path) || detailPreviewAllowsFileChange(path) || currentHash(path, receipt.changed[path]?.after)
 // The original cover-only module was NEW here and later acquired one sealed
 // branch illustration. Verify its exact preimage, not just a known pathname.

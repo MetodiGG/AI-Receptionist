@@ -1,0 +1,57 @@
+{
+  "base": "e2a5360e1e98e5d70533b561431e5d120383203a",
+  "files": {
+    "components/discovery-autocomplete.js": {
+      "before": "b0aa9b4dc28f40fc8b13c3b9c98afaca0b9d58d43a9e1a886a481e37fb1a4a54",
+      "after": "92da14da7a4cbff0c75db12998fd9cbe2e7834f12ea544b5d09156d8bb4b72d0"
+    },
+    "lib/discovery/suggestions-ui.mjs": {
+      "before": "491d3c72fca76d2dc8f82c07c11c608b98fdb4deab2a7df6db3ce302456b1521",
+      "after": "f25e10d576cbe0f1c9cc1ed5cb1f61f39fde60ea1ee075e7e3cce51edd29a1a9"
+    },
+    "lib/discovery/suggestions.mjs": {
+      "before": "5228a2a6729877ea6750bd9619bc5b27317025602c0f533285b0768d570a5d7d",
+      "after": "18cf4e499dc07477b417f22231f4cb5b175c439608ce79839fbd8748978c7f32"
+    },
+    "tests/discovery-autocomplete.test.mjs": {
+      "before": "3c14a5ad78328f7b9177e13e35c77c49e7f43b531d876a96559cfb18cd901cf9",
+      "after": "c15233a080fd1142984a962dc894f0ccb275a30d94bb06aa78c045072037832d"
+    },
+    "tests/discovery-performance-scope.mjs": {
+      "before": "f938d1b491a8c07efc09520cb360a21746e94559a03c5bd6cba0243afcf5960e",
+      "after": "9df3166522a111d3989e93ba0957b90e94f85ca4cb2a11c68915cc5f0a81bc09"
+    },
+    "tests/discovery-performance-scope.test.mjs": {
+      "before": "ab6ed38c91d81118cb4c24fb7e1bc0ff6b573ce1c37ada25450c8b8149d10282",
+      "after": "cc21e90ec4664173afa859fa83a19c7890b561d79c433dcce87560c2d02e3ebe"
+    },
+    "tests/discovery-suggestions.test.mjs": {
+      "before": "732e77019fca1106c2f44846a7d2ae4e8a648d8f4177ceb45bbf200935e83c3a",
+      "after": "d360aa7a42f1ad5e23da4af50f5a11a41f80e84db9c8491bd1d5afeb27933688"
+    },
+    "tests/public-english-scope.test.mjs": {
+      "before": "ae77185d494e45b743b55bc25d511407f0d7010858e0ee696d1090990a094469",
+      "after": "b98b2607f98f232a445c9c4134fa56cd1ff5ad32de6b468b3749abd58e8b6039"
+    },
+    "tests/regional-catalogue-20261122-scope.mjs": {
+      "before": "1d1e51c78ff4ba96ab0792b2441207ea3945098ffa917ec967fed0dc377d287e",
+      "after": "03267252f18cf91d559237de38e28dca5b9b945aaf455989401ef4a5dd88d96c"
+    },
+    "tests/regional-catalogue-20261122-scope.test.mjs": {
+      "before": "f9f5a16f44e21de0b56e116a8784f6541fa93680ecf98c9201b61a7e9dd31342",
+      "after": "f7428bf61e0c07eb1512d53ce27be86801a85edbaf06172e3ea7962450f87d8e"
+    },
+    "tests/search-suggestion-release-scope.mjs": {
+      "before": null,
+      "after": "be76bc51a9d81a317e2beb805cc62dcfa7e450f5e4d759dc3a935be0ff8f944e"
+    },
+    "tests/search-suggestion-release-scope.test.mjs": {
+      "before": null,
+      "after": "8bf3da4764ffb6a95cdfebbba6040580108e9db1ef9f0fd7460cdd2475871d45"
+    },
+    "tests/winter-decoration-release-scope.mjs": {
+      "before": "c76314bbd7e1528d5e093077af96a806b3bbc575e0f6eb9f5e39345a24b98957",
+      "after": "d500605e242bb03318eb20a9b6c5c21e9a5afd8e3091ec620c401cbb8b4a7793"
+    }
+  }
+}

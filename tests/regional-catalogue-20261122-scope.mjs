@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { searchSuggestionReleasePriorSource } from './search-suggestion-release-scope.mjs'
 
 // Separate reviewed multi-city stage. Never rewrite historical scope maps or
 // catalogue/price/photo baselines to admit new regional sources.
@@ -248,7 +249,7 @@ const sourceEdits = {
 const sha256 = source => createHash('sha256').update(source).digest('hex')
 function exactFile(path, hashes) {
   if (!Object.hasOwn(hashes, path)) return false
-  try { return sha256(readFileSync(new URL('../' + path, import.meta.url))) === hashes[path] } catch { return false }
+  try { return sha256(searchSuggestionReleasePriorSource(path, readFileSync(new URL('../' + path, import.meta.url)))) === hashes[path] } catch { return false }
 }
 export const regionalCatalogueAllowsFileChange = path => exactFile(path, REGIONAL_CATALOGUE_HASHES)
 export const regionalCatalogueAllowsNewFile = path => exactFile(path, REGIONAL_CATALOGUE_NEW_HASHES)
@@ -256,6 +257,7 @@ export const regionalCatalogueAllowsNewFile = path => exactFile(path, REGIONAL_C
 // Undo only the sealed, literal reviewed hunks; never discard a selector,
 // function or file wholesale. A changed byte or duplicated hunk fails closed.
 export function regionalCataloguePriorSource(path, source) {
+  source = searchSuggestionReleasePriorSource(path, source)
   if (!Object.hasOwn(priorHashes, path)) return source
   if (sha256(source) === priorHashes[path]) return source
   if (sha256(source) !== REGIONAL_CATALOGUE_HASHES[path]) throw Error('Unreviewed regional source delta: ' + path)

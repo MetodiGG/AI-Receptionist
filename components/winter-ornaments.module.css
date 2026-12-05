@@ -1,0 +1,323 @@
+:global(.marketing-page.customer-home) .navigation:global(.launch-navigation) {
+  --winter-header-gap: clamp(7px, 1.65vw, 24px);
+  column-gap: var(--winter-header-gap);
+}
+
+.brand {
+  position: relative;
+}
+
+.brand > .hat {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: -4px;
+  inset-block-start: 50%;
+  inline-size: 32px;
+  block-size: auto;
+  transform-origin: 74% 70%;
+  transform: translateY(-119%) rotate(-22deg);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.garland {
+  --wire-brown: #75412c;
+  --wire-sheen: #e4ad7e;
+  --glass-halo-opacity: .65;
+  --winter-theme-anchor: 19px;
+  flex: 1 1 0%;
+  display: grid;
+  align-items: center;
+  min-inline-size: 0;
+  block-size: 54px;
+  /* The wordmark has 4px of right padding. The moon's upper horn is 19px
+     inside the 44px theme button; neither attachment owns pointer events. */
+  margin-inline: calc(-6px - var(--winter-header-gap, 8px)) calc(-1 * (var(--winter-theme-anchor) + var(--winter-header-gap, 8px)));
+  pointer-events: none;
+}
+
+.garlandFrame {
+  inline-size: 100%;
+  justify-self: center;
+  position: relative;
+  block-size: 46px;
+}
+
+.garlandFrame > .wire { display: block; position: absolute; inset: 0; inline-size: 100%; block-size: 40px; overflow: visible; fill: none; }
+.wireShadow { stroke: var(--wire-brown); stroke-width: 1.35; }
+.wireCopper { stroke: var(--wire-sheen); stroke-width: .52; transform: translateY(-.55px); opacity: .8; }
+.shortWire { display: none; }
+
+.brandFastener, .themeFastener {
+  position: absolute;
+  z-index: 1;
+  inline-size: 4px;
+  block-size: 4px;
+  border: 1px solid var(--wire-brown);
+  border-radius: 50%;
+  background: var(--wire-sheen);
+  transform: translate(-50%, -50%);
+}
+
+.brandFastener { inset-inline-start: 0; inset-block-start: 19px; }
+.themeFastener { inset-inline-start: 100%; inset-block-start: 14px; }
+
+.lamp {
+  position: absolute;
+  inset-inline-start: var(--lamp-x);
+  inset-block-start: var(--lamp-y);
+  inline-size: 10px;
+  block-size: 20px;
+  transform: translateX(-50%) rotate(var(--lamp-lean));
+  transform-origin: center 0;
+}
+
+.honey { --glass-core: #fff3bb; --glass-fill: #ffc859; --glass-edge: #b57523; --glass-halo: #e9a84570; }
+.apricot { --glass-core: #ffe3c3; --glass-fill: #f4a16d; --glass-edge: #ac542e; --glass-halo: #ee915f76; }
+.moss { --glass-core: #e4efcc; --glass-fill: #a4bc87; --glass-edge: #647d55; --glass-halo: #acc88470; }
+.cream { --glass-core: #fffbee; --glass-fill: #f4deb2; --glass-edge: #ab8753; --glass-halo: #efc57c78; }
+.cedar { --glass-core: #ffddc6; --glass-fill: #df896b; --glass-edge: #98513d; --glass-halo: #e98f786f; }
+
+.socket {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline: 23%;
+  block-size: 5px;
+  border: 1px solid #724734;
+  border-radius: 2px 2px 1.5px 1.5px;
+  background: linear-gradient(90deg, #7d4c37, #d19b72 40%, #a46848 68%, #704332);
+  box-shadow: inset 0 1px #ffdbb270;
+}
+
+.glass {
+  display: block;
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline: 0;
+  block-size: 14px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 45% 45% 58% 58% / 36% 36% 66% 66%;
+  background: radial-gradient(ellipse at 38% 36%, var(--glass-core) 13%, var(--glass-fill) 59%, var(--glass-edge) 100%);
+  box-shadow: 0 0 8px var(--glass-halo), inset 0 -1px 2px var(--glass-edge);
+}
+
+.glass::before,
+.glass::after { content: ''; position: absolute; }
+.glass::before {
+  inset: -10px -11px;
+  opacity: var(--glass-halo-opacity);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--glass-halo), transparent 68%);
+}
+.glass::after {
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 2px;
+  block-size: 5px;
+  border-radius: 50%;
+  rotate: 14deg;
+  background: #fffaf0db;
+}
+
+:global(html[data-theme='dark']) .garland {
+  --wire-brown: #a27051;
+  --wire-sheen: #edb282;
+  --glass-halo-opacity: 1;
+  --winter-theme-anchor: 16px;
+}
+
+/* During dark mode the control is a sun. Follow its upper-left ray. */
+:global(html[data-theme='dark']) .themeFastener { inset-block-start: 17px; }
+:global(html[data-theme='dark']) .themeFastener::before {
+  content: '';
+  position: absolute;
+  block-size: 4px;
+  border-inline-start: 1px solid var(--wire-brown);
+  inset-inline-start: -1px;
+  inset-block-end: 2px;
+  rotate: -22deg;
+}
+
+.seasonal {
+  --winter-fir-tip: #6d8d6a;
+  --winter-fir-mid: #3e6450;
+  --winter-fir-shadow: #203d34;
+  --winter-fir-ground: #936c4545;
+  --winter-fir-lamp: #fff1bd;
+}
+
+:global(html[data-theme='dark']) .seasonal {
+  --winter-fir-tip: #8caf84;
+  --winter-fir-mid: #547b60;
+  --winter-fir-shadow: #2a473c;
+  --winter-fir-ground: #c58f594f;
+  --winter-fir-lamp: #ffedb2;
+}
+
+.seasonal > .treeDefinition {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.heroAnchor, .dividerAnchor, .footerAnchor {
+  position: relative;
+  pointer-events: none;
+}
+
+.heroAnchor {
+  block-size: 0;
+  z-index: 0;
+}
+
+.heroAnchor + :global(.home-discovery-heading) {
+  display: flex;
+  align-items: center;
+  min-block-size: 56px;
+  padding-inline-end: 102px;
+}
+
+.heroVignette {
+  position: absolute;
+  inset-inline-end: 12px;
+  inset-block-start: -27px;
+  inline-size: 73px;
+}
+
+.heroVignette::before {
+  content: '';
+  position: absolute;
+  inset: 12% -22% 0;
+  border-radius: 50%;
+  opacity: .8;
+  background: radial-gradient(ellipse at 50% 70%, #e8ad7233, transparent 70%);
+}
+
+.heroVignette > .heroTree {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.snow {
+  position: absolute;
+  inset-inline: -8px;
+  inset-block-start: -24px;
+  block-size: 96px;
+  overflow: clip;
+}
+
+.snow i {
+  position: absolute;
+  inset-inline-start: var(--flake-x);
+  inset-block-start: var(--flake-y);
+  inline-size: var(--flake-size);
+  block-size: var(--flake-size);
+  opacity: 0;
+  animation: winter-fall 4.2s ease-out var(--flake-delay) 1 both;
+}
+
+:global(html[data-theme='dark']) .snow { --flake-outline: #3a251f8c; }
+
+.snow > .crystalDefinitions {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+}
+
+.snow i > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+@keyframes winter-fall {
+  0% { opacity: 0; transform: translate3d(-4px, -12px, 0) rotate(-12deg); }
+  22% { opacity: .98; }
+  70% { opacity: .75; }
+  100% { opacity: 0; transform: translate3d(var(--flake-drift), 55px, 0) rotate(25deg); }
+}
+
+.dividerAnchor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-block-start: 3px;
+}
+.dividerAnchor > i {
+  inline-size: min(14%, 70px);
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, #bc835378);
+}
+.dividerAnchor > i:last-child { transform: scaleX(-1); }
+.dividerAnchor > .dividerTree {
+  display: block;
+  inline-size: 35px;
+  block-size: auto;
+}
+
+.footerAnchor {
+  inline-size: min(1120px, calc(100% - 36px));
+  block-size: 70px;
+  margin-inline: auto;
+}
+
+.footerCopse {
+  position: absolute;
+  inset-inline-end: 24px;
+  inset-block-end: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  isolation: isolate;
+}
+
+.footerCopse::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 14% -13% 0;
+  background: radial-gradient(ellipse at 50% 88%, #cf8d4842, transparent 71%);
+}
+
+.footerCopse > .footerTree { inline-size: 77px; block-size: auto; }
+.footerCopse > .footerTreeOuter { inline-size: 53px; block-size: auto; opacity: .74; }
+.footerTreeOuter:first-child { margin-inline-end: -7px; transform: translateY(-6px) scaleX(-1); }
+.footerTreeOuter:last-child { margin-inline-start: -10px; }
+
+@media (max-width: 720px) {
+  .brand > .hat { inset-inline-start: -3px; inline-size: 30px; transform: translateY(-123%) rotate(-22deg); }
+  .heroAnchor + :global(.home-discovery-heading) { min-block-size: 46px; padding-inline-end: 66px; }
+  .heroVignette { inline-size: 53px; inset-inline-end: 4px; inset-block-start: -12px; }
+  .dividerAnchor > .dividerTree { inline-size: 28px; }
+  .wideFlake, .footerTreeOuter { display: none; }
+  .footerAnchor { block-size: 54px; }
+  .footerCopse { inset-inline-end: 6px; }
+  .footerCopse > .footerTree { inline-size: 53px; }
+}
+
+@media (max-width: 570px) {
+  .lamp:not(.lampNarrow) { display: none; }
+  .archedWire { display: none; }
+  .shortWire { display: inline; }
+  .lamp { inline-size: 8px; inset-block-start: var(--lamp-short-y); }
+  .glass { block-size: 12px; }
+  .glass::before { inset: -7px -6px; }
+}
+
+@media (max-width: 350px) {
+  :global(.marketing-page.customer-home) .navigation:global(.launch-navigation) { --winter-header-gap: 5px; }
+  .brand > .hat { inline-size: 28px; transform: translateY(-129%) rotate(-22deg); }
+  .lampPhone { display: none; }
+  .heroVignette { inline-size: 47px; inset-block-start: -5px; }
+  .heroAnchor + :global(.home-discovery-heading) { padding-inline-end: 57px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+  .snow i { animation: none; }
+}

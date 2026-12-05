@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { lstatSync, readFileSync } from 'node:fs'
 import receipt from './fixtures/catalogue-booking-wave-01-scope.json' with { type: 'json' }
+import { winterReleaseAllowsNewFile, winterReleasePriorSource, winterReleaseWorkingTreePaths } from './winter-decoration-release-scope.mjs'
 
 export const BOOKING_WAVE_BASE = '67df4786bf141c46a87e0adccf557a25269d2e69'
 export const BOOKING_WAVE_RECEIPT_PATH = 'tests/fixtures/catalogue-booking-wave-01-scope.json'
@@ -44,7 +45,7 @@ function exactMatch(path, source) {
   try {
     const url = new URL(path, root), mode = lstatSync(url)
     if (!mode.isFile() || (mode.mode & 0o111)) return false
-    const bytes = readFileSync(url)
+    const bytes = winterReleasePriorSource(path, readFileSync(url))
     return (source === undefined || bytes.equals(Buffer.from(source))) && digest(bytes) === file.after
   } catch {
     return false
@@ -52,6 +53,7 @@ function exactMatch(path, source) {
 }
 
 export function bookingWavePriorSource(path, source) {
+  source = winterReleasePriorSource(path, source)
   const expected = entry(path)?.before
   if (!expected || !exactMatch(path, source)) return source
   if (!originals.has(path)) {
@@ -72,13 +74,13 @@ export function bookingWaveReceiptMatches() {
   })
 }
 
-export const bookingWaveAllowsNewFile = path => entry(path)?.before === null && exactMatch(path)
+export const bookingWaveAllowsNewFile = path => entry(path)?.before === null && exactMatch(path) || winterReleaseAllowsNewFile(path)
 
 export function bookingWaveWorkingTreePaths(pathList, historicalBase) {
   if (!historicalPaths.has(historicalBase)) historicalPaths.set(historicalBase, new Set(git('diff', '--name-only', '--no-renames',
     '-z', historicalBase, BOOKING_WAVE_BASE, '--').toString('utf8').split('\0')))
   const earlier = historicalPaths.get(historicalBase)
-  return [...pathList].filter(path => earlier.has(path) || (
+  return winterReleaseWorkingTreePaths(pathList, historicalBase).filter(path => earlier.has(path) || (
     path === BOOKING_WAVE_RECEIPT_PATH ? !bookingWaveReceiptMatches() : !exactMatch(path)
   ))
 }

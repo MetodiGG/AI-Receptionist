@@ -11,6 +11,7 @@ export const SEARCH_SUGGESTION_RELEASE_RUNTIME = Object.freeze([
   'lib/discovery/suggestions.mjs',
 ])
 export const SEARCH_SUGGESTION_RELEASE_TESTS = Object.freeze([
+  'tests/catalogue-only-release-scope.mjs',
   'tests/discovery-autocomplete.test.mjs',
   'tests/discovery-performance-scope.mjs',
   'tests/discovery-performance-scope.test.mjs',

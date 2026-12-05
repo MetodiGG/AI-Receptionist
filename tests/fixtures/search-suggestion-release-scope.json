@@ -13,6 +13,10 @@
       "before": "5228a2a6729877ea6750bd9619bc5b27317025602c0f533285b0768d570a5d7d",
       "after": "18cf4e499dc07477b417f22231f4cb5b175c439608ce79839fbd8748978c7f32"
     },
+    "tests/catalogue-only-release-scope.mjs": {
+      "before": "a8c8e3989e14bb7ca6cc6fb02023b31f50c2249c345ac1385faabb120d5b2e9d",
+      "after": "403900213b8e1e4c897010c00970007b5981f432b1e88de88984836789838cb8"
+    },
     "tests/discovery-autocomplete.test.mjs": {
       "before": "3c14a5ad78328f7b9177e13e35c77c49e7f43b531d876a96559cfb18cd901cf9",
       "after": "c15233a080fd1142984a962dc894f0ccb275a30d94bb06aa78c045072037832d"
@@ -43,7 +47,7 @@
     },
     "tests/search-suggestion-release-scope.mjs": {
       "before": null,
-      "after": "be76bc51a9d81a317e2beb805cc62dcfa7e450f5e4d759dc3a935be0ff8f944e"
+      "after": "a2fccb3b2a37be4fba3918d1aac48b6b302615be92c1baf3967e07876da98018"
     },
     "tests/search-suggestion-release-scope.test.mjs": {
       "before": null,

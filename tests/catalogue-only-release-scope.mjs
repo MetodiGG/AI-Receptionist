@@ -12,6 +12,7 @@ import { offerRecheckAllowsFileChange, offerRecheckAllowsNewFile, offerRecheckPr
 import { homeServicePriceOrderMatches, homeServicePriceOrderPriorSource } from './home-service-price-order-scope.mjs'
 import { DETAIL_PRICE_ORDER_RUNTIME, detailPriceOrderAllowsFileChange, detailPriceOrderPriorSource } from './detail-price-order-scope.mjs'
 import { WINTER_RELEASE_RUNTIME, winterReleaseAllowsPath } from './winter-decoration-release-scope.mjs'
+import { searchSuggestionReleaseAllowsRuntime } from './search-suggestion-release-scope.mjs'
 
 // Immutable verification anchors for the two independent, tested histories.
 // A historical test may ignore only the exact unchanged blob from the other
@@ -136,7 +137,7 @@ function detailPriceOrderPreimageMatchesSnapshot(path, commit) {
 
 export const publishedBaselineMatches = path => {
   const snapshot = publishedRuntime.get(path)
-  return WINTER_RELEASE_RUNTIME.includes(path) && winterReleaseAllowsPath(path) ||
+  return searchSuggestionReleaseAllowsRuntime(path) || WINTER_RELEASE_RUNTIME.includes(path) && winterReleaseAllowsPath(path) ||
     priceOrderPreimageMatchesSnapshot(path, publishedBaseline) || offerRecheckAllowsNewFile(path) || offerRecheckPreimageMatchesSnapshot(path, publishedBaseline) ||
     (path === 'lib/discovery/catalogue-expired-offer-holds.mjs' && offerRecheckPreimageMatchesSnapshot(path, verifiedCatalogueTip)) ||
     searchLocationContactAllowsPath(path) || signupBookingPhonesAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
@@ -144,7 +145,7 @@ export const publishedBaselineMatches = path => {
 }
 export const approvedCatalogueMatches = path => {
   const snapshot = approvedCatalogueRuntime.get(path)
-  return WINTER_RELEASE_RUNTIME.includes(path) && winterReleaseAllowsPath(path) ||
+  return searchSuggestionReleaseAllowsRuntime(path) || WINTER_RELEASE_RUNTIME.includes(path) && winterReleaseAllowsPath(path) ||
     priceOrderPreimageMatchesSnapshot(path, verifiedCatalogueTip) || detailPriceOrderPreimageMatchesSnapshot(path, verifiedCatalogueTip) || offerRecheckAllowsNewFile(path) || offerRecheckPreimageMatchesSnapshot(path, verifiedCatalogueTip) || searchLocationContactAllowsPath(path) || signupBookingPhonesAllowsPath(path) || businessSignupHoursAllowsNewFile(path) || businessOnboardingSofiaAllowsNewFile(path) || providerRolePhotosAllowsNewFile(path) || releaseRuleMatches(path) ||
     Boolean(snapshot && matches(path, snapshot.hash, snapshot.mode)) || roleMatchedPreimageMatchesSnapshot(path, verifiedCatalogueTip) || onboardingPreimageMatchesSnapshot(path, verifiedCatalogueTip)
 }
